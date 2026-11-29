@@ -315,6 +315,7 @@
 .demo-tile:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 .demo-tag{position:absolute;left:.4rem;bottom:.4rem;display:inline-flex;align-items:center;gap:.35rem;padding:.22rem .55rem .22rem .45rem;border-radius:999px;font-size:.7rem;font-weight:700;color:#14110a;background:var(--gold);box-shadow:0 3px 12px rgba(0,0,0,.35)}
 .demos-one{grid-template-columns:1.15fr 1fr;align-items:center}
+.demos-ba .demo-credit{grid-column:1/-1}
 .demo-credit{margin:0;font-size:.78rem;line-height:1.45;color:var(--faint)}
 .demo-tag svg{width:.85rem;height:.85rem}
 .demo-tag .live{width:.5rem;height:.5rem;border-radius:50%;background:#1f8a4c;box-shadow:0 0 0 2px rgba(31,138,76,.25)}
@@ -939,20 +940,29 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
           <li><span>LLM taunts (Groq)</span><b>&lt;500 ms</b></li>
         </ul>
         <p class="art-desc">PPO boss agent trained with a 3-stage curriculum, exported to ONNX and run in Unity Sentis. Real-time taunts come from Groq behind NeMo Guardrails.</p>
-        <div class="demos demos-one" data-title="Nemesis">
-          <button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/nemesis-demo-hd" data-url="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" data-kind="Legacy 1.0" data-link="Version history" data-note="Version 1.0 (legacy, April 2026): white boss and hunter in the original arena." aria-label="See the Nemesis legacy 1.0 clip">
+        <div class="demos demos-ba" data-title="Nemesis">
+          <button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/nemesis-demo-hd" data-url="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" data-kind="Before: legacy 1.0" data-link="Version history" data-note="Version 1.0 (legacy, April 2026): white boss and hunter in the original arena." aria-label="See the Nemesis legacy 1.0 clip">
             <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/nemesis-poster.jpg" width="640" height="360">
               <source src="assets/video/nemesis-loop.mp4" type="video/mp4">
               <source src="assets/video/nemesis-loop.webm" type="video/webm">
             </video>
-            <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Legacy 1.0</span>
+            <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Before · 1.0</span>
           </button>
-          <p class="demo-credit">Version 1.0 (legacy, April 2026): white boss and hunter in the original arena.</p>
+          <button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/nemesis3-demo-hd" data-url="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" data-kind="After: version 3.0" data-link="Version history" data-note="Version 3.0 (November 2026): the shipped boss against the RL hunter it trained with, two seeded fights. The boss wins the first with 10 of 300 HP left; the hunter wins the second with 10 of 100 HP left." aria-label="See the Nemesis 3.0 clip">
+            <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/nemesis3-poster.jpg" width="640" height="360">
+              <source src="assets/video/nemesis3-loop.mp4" type="video/mp4">
+              <source src="assets/video/nemesis3-loop.webm" type="video/webm">
+            </video>
+            <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>After · 3.0</span>
+          </button>
+          <p class="demo-credit">Before and after: version 1.0 (April 2026) against version 3.0 (November 2026), where the boss and an RL hunter learn against each other.</p>
         </div>
-        <p class="flow"><span>Curriculum PPO</span><span>RLlib ×8</span><span>ONNX</span><span>Unity Sentis</span></p>
-        <div class="art-links">
-          <a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" target="_blank" rel="noopener">Version history <span class="arrow" aria-hidden="true">↗</span></a>
+        <div class="art-side">
+          <p class="flow"><span>Curriculum PPO</span><span>RLlib ×8</span><span>ONNX</span><span>Unity Sentis</span></p>
+          <div class="art-links">
+            <a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" target="_blank" rel="noopener">Version history <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
 
