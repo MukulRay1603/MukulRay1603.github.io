@@ -540,7 +540,7 @@ document.documentElement.classList.add('ready');
   function open(tile, name) {
     last = tile; body.innerHTML = ''; note.hidden = true;
     if (tile.dataset.open === 'video') {
-      title.innerHTML = name + ' <small>Overview video · 2:20</small>';
+      title.innerHTML = name + ' <small>Video' + (tile.dataset.len ? ' · ' + tile.dataset.len : '') + '</small>';
       link.href = 'https://youtu.be/' + tile.dataset.yt; link.innerHTML = 'Watch on YouTube <span aria-hidden="true">↗</span>';
       var fr = document.createElement('iframe');
       fr.src = 'https://www.youtube-nocookie.com/embed/' + tile.dataset.yt + '?autoplay=1&rel=0';
