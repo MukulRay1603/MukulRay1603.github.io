@@ -372,8 +372,10 @@ document.documentElement.classList.add('ready');
   }, { passive: true });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.3 }).observe(cover);
   else seen = true;
-  window.addEventListener('resize', arrange);
-  arrange(); restart();
+  function fit() { var h = 0; cards.forEach(function (c) { h = Math.max(h, c.offsetHeight); }); if (h) cover.style.setProperty('--cover-h', h + 'px'); }
+  window.addEventListener('resize', function () { fit(); arrange(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit(); arrange(); restart();
 })();
 
 /* headline numbers count up the first time they appear; magnetic hero buttons */

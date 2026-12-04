@@ -138,6 +138,7 @@ strong{color:var(--text);font-weight:700}
   .nav-ind{display:none}
 }
 @media (max-width:420px){.nav-cta{padding:0 .85rem;font-size:.85rem}.tg{width:38px;height:38px}.logo{font-size:1.15rem}}
+@media (max-width:360px){.nav-in{gap:.5rem}.nav-tools{gap:.3rem;margin-right:.35rem}.nav-cta{padding:0 .7rem;font-size:.8rem;min-height:36px}.tg{width:36px;height:36px}.nav-toggle{width:40px;height:40px}}
 
 /* command palette (keyboard: Ctrl/⌘ K or /) */
 dialog.cmdk{width:min(36rem,calc(100% - 2rem));max-height:none;margin:12vh auto auto;padding:0;border:1px solid var(--line-2);border-radius:18px;background:var(--surface-2);color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}

@@ -580,6 +580,32 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
 .js:not(.ready) .layers{visibility:hidden;opacity:0}
 @media (prefers-reduced-motion:reduce){.hero h1 span.sweep,.foil.sweep{animation:none}}
 
+
+/* phones: nothing spills past the screen or gets cut off */
+/* Beyond: the box grows to the tallest card (set in home.js), cards sit at the top, controls below */
+.cover{height:calc(var(--cover-h,22.5rem) + 4.5rem)}
+.cover .hobby{top:1rem;translate:-50% 0}
+@media (max-width:600px){
+  .cover{height:calc(var(--cover-h,26rem) + 4rem)}
+  .cover .hobby{width:calc(100% - .5rem);padding:1.6rem 1.2rem}
+  .cover-btn{top:auto;bottom:.15rem;margin-top:0;width:38px;height:38px;font-size:1rem}
+  .cover-prev{left:.25rem}.cover-next{right:.25rem}
+  .cover-dots{bottom:.6rem;gap:.1rem}
+}
+/* project carousel on phones: one whole card at a time, no slice of the next one */
+@media (max-width:860px) and (orientation:portrait){
+  .stage>.art,.stage>.art:not(.is-on){flex:0 0 100%}
+}
+/* landscape side list: the page label wraps instead of running under the arrows */
+@media (max-width:960px) and (orientation:landscape) and (max-height:560px){
+  .pg-label{letter-spacing:.05em;white-space:normal;text-align:center;text-wrap:balance}
+}
+/* small phones: a little less padding so text gets the room */
+@media (max-width:380px){
+  .card-id{padding:1.2rem 1rem}
+  .card-id .stat{padding:.6rem .65rem}
+  .stage>.art{padding:1rem .9rem 1.1rem}
+}
 </style>
 </head>
 <body>
