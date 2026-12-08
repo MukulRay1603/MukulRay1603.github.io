@@ -133,6 +133,20 @@ dialog.read[open]{animation:pop .25s ease}
     <article class="panel corners post">
       <div class="post-thumb">
         <picture>
+          <source type="image/webp" srcset="assets/images/Blogs/PromiseLedger_2026/pl-cover-thumb.webp">
+          <img src="assets/images/Blogs/PromiseLedger_2026/pl-cover-thumb.jpg" alt="" width="800" height="450" decoding="async">
+        </picture>
+      </div>
+      <div class="post-body">
+        <p class="meta"><span class="new-pill">New</span><time datetime="2026-12-07">December 7, 2026</time><span class="tag">Civic Tech</span><span class="tag">LLMs</span><span class="tag">Evaluation</span></p>
+        <h2><button class="post-open" type="button" data-open="read-promise" aria-haspopup="dialog">Promise Ledger: A Receipt for Every Housing Promise</button></h2>
+        <p>Affordable-housing promises get scattered across years of public records. Promise Ledger turns them into one checked receipt, with the page that proves each line. AI reads, code checks, people decide.</p>
+        <span class="more" aria-hidden="true">Read more →</span>
+      </div>
+    </article>
+    <article class="panel corners post">
+      <div class="post-thumb">
+        <picture>
           <source type="image/webp" srcset="assets/images/Blogs/Nemesis_2026/nemesis-legacy-thumb.webp">
           <img src="assets/images/Blogs/Nemesis_2026/nemesis-legacy-thumb.jpg" alt="" width="800" height="450" decoding="async">
         </picture>
@@ -140,7 +154,7 @@ dialog.read[open]{animation:pop .25s ease}
       <div class="post-body">
         <p class="meta"><span class="new-pill">New</span><time datetime="2026-11-26">November 26, 2026</time><span class="tag">Reinforcement Learning</span><span class="tag">Game AI</span><span class="tag">Unity</span></p>
         <h2><button class="post-open" type="button" data-open="read-nemesis" aria-haspopup="dialog">Nemesis: What Testing My RL Boss in the Real Game Showed</button></h2>
-        <p>My boss AI looked good in a Python copy of the fight. Measured inside the actual game, a boss that always attacks did almost as well. Here is what I learned from it.</p>
+        <p>My boss AI looked good in a Python copy of the fight. Measured inside the actual game, a boss that always attacks did almost as well. Updated for version 3.1: a hole in the rules, a retrain, and an open study with real players.</p>
         <span class="more" aria-hidden="true">Read more →</span>
       </div>
     </article>
@@ -265,6 +279,57 @@ dialog.read[open]{animation:pop .25s ease}
   <div class="back"><a class="btn btn-line" href="index.html"><span aria-hidden="true">←</span> Back to portfolio</a></div>
 </main>
 
+<!-- ══ Promise Ledger ══ -->
+<dialog class="read" id="read-promise" aria-labelledby="read-promise-title">
+  <button class="read-close" type="button" aria-label="Close">✕</button>
+  <article class="read-in">
+    <p class="meta"><time datetime="2026-12-07">December 7, 2026</time><span class="tag">Civic Tech</span><span class="tag">LLMs</span><span class="tag">Evaluation</span></p>
+    <h2 id="read-promise-title">Promise Ledger: A Receipt for Every Housing Promise</h2>
+    <div class="read-body">
+      <p>When a housing project gets a tax break or other public support, the developer promises affordable homes in return. Those promises end up scattered across staff reports, letters, slides and meeting minutes. The terms run 15 to 30 years or more, staff change, and the original commitment gets hard to find.</p>
+      <p>Promise Ledger turns those PDFs into one checked receipt: how many homes, for whom, for how long, with the exact page that says so. <a class="text-link" href="https://promise-ledger.web.app" target="_blank" rel="noopener">Try it here</a>. The first version was built in four days for the GDG AI for Good 2026: Housing coding jam, and the latest release, v1.3.0, shipped on December 4.</p>
+      <figure class="photo">
+        <picture><source type="image/webp" srcset="assets/images/Blogs/PromiseLedger_2026/pl-cover.webp"><img src="assets/images/Blogs/PromiseLedger_2026/pl-cover.jpg" alt="Promise Ledger home page: Public support should come with a receipt, beside a promise receipt marked Checked, with wording flags and a Flagged for human review stamp (sample demo data)" width="1600" height="900" loading="lazy" decoding="async"></picture>
+      </figure>
+      <p class="cap">The home page with a sample receipt. Demo deals use made-up data; deals marked Real record are public records.</p>
+      <h3>The idea: a receipt, not a summary</h3>
+      <p>A summary asks you to trust it. A receipt shows its work. Promise Ledger is for city and county housing staff, compliance officers and council aides, and a shared receipt is read-only, so residents and reporters can read the same one.</p>
+      <h3>The concept: AI reads, code checks, people decide</h3>
+      <ul>
+        <li><b>AI reads.</b> Gemini proposes candidate quotes for each term, such as home count, income limit, term and signers, in a fixed format, four pages at a time.</li>
+        <li><b>Code checks.</b> A quote stays only if it appears word for word on the page it cites. A quote found on another page gets its page corrected, and one found nowhere is dropped. Code rules, not the model, decide how far each promise got: proposed, supported, signed or delivered. "Signed" needs a completed signature line under that party's name, on a record not marked draft.</li>
+        <li><b>People decide.</b> Reviewers mark each item Confirm, Needs follow-up or Disputed, with a note, a name and a time. Their decisions never rewrite a claim.</li>
+      </ul>
+      <p>When the records disagree, the receipt says so. "Wording differs" means code read different values, such as the home count or the term, from different quotes. "Not located" means no record states that term. The chat features, Ask a deal and Ask the county, cite only checked quotes, and code drops any sentence the quotes don't back.</p>
+      <figure class="photo">
+        <video muted loop playsinline controls preload="none" poster="assets/images/promise-ledger-poster.webp" width="1920" height="1080">
+          <source src="assets/video/promise-ledger-demo-hd.mp4" type="video/mp4">
+          <source src="assets/video/promise-ledger-demo-hd.webm" type="video/webm">
+        </video>
+      </figure>
+      <p class="cap">A walk through the live app.</p>
+      <h3>Real records</h3>
+      <p>To test it on real records, I pulled every PILOT agreement the Prince George's County Council in Maryland has considered since 2023, from the Council's public Legistar API.</p>
+      <ul>
+        <li><b>21 agreements, 156 council records, 811 pages,</b> read once for $0.59. By hand, at 2 minutes a page, that is about 27 hours.</li>
+        <li><b>2,888 affordable homes</b> stated across 20 agreements, checked against a hand-made answer file by a test for every agreement.</li>
+        <li><b>17 agreements</b> have terms where the records differ, and 6 contain unfilled template text. Each is flagged with its quote, for a person to look at.</li>
+      </ul>
+      <h3>What I learned</h3>
+      <ul>
+        <li><b>Recall breaks on unfamiliar wording.</b> On one real county record checked by hand, before the recall work it found 15 of 31 labeled statements. Three changes took it to 29 of 31: term rules written in ordinary drafting words, a prompt that says where terms usually sit, and reading four pages at a time, because a model given 20 pages at once skips whole sections.</li>
+        <li><b>A right quote can still be read wrong.</b> The first real run said 50 homes where the records said 95. The sentence was "95 affordable rental units, 50 units in Building 1", and the parser took the second number. Number reading is now tested on real drafting, like "twenty (20) years".</li>
+        <li><b>One rule, in one place.</b> The rule for counting homes lived in two places, and each copy was wrong on some real agreements: one counted the whole building, the other picked up a sentence repeated from another deal. v1.3.0 made it one rule: count only homes the records call affordable, take the furthest-along record, and show "Records differ" instead of averaging.</li>
+        <li><b>A fallback keeps you running, not sharp.</b> When the main model hit its quota, the fallback model kept the app up but found 23 of 31 statements instead of 29.</li>
+        <li><b>Grade your own attacks honestly.</b> 8 of 8 prompt-injection attacks we planted now have no effect, up from 5 of 8. We wrote those attacks ourselves, so it is a regression test, not proof.</li>
+      </ul>
+      <p>Two limits are still open: a resolution template that begins "BE IT RESOLVED" still reads like a vote, and handwriting is not read. Public support should come with a receipt. 🧾</p>
+    </div>
+    <p class="read-tags"><span class="tag">🧾 Live demo</span><span class="tag">811 real pages</span><span class="tag">Gemini · FastAPI · Cloud Run</span><span class="tag">Apache-2.0</span></p>
+    <p class="read-links"><a class="text-link" href="https://promise-ledger.web.app" target="_blank" rel="noopener">Try Promise Ledger <span class="arrow" aria-hidden="true">↗</span></a> &nbsp;·&nbsp; <a class="text-link" href="https://www.youtube.com/watch?v=3b3ajUkLolA" target="_blank" rel="noopener">Overview video <span class="arrow" aria-hidden="true">↗</span></a> &nbsp;·&nbsp; <a class="text-link" href="https://github.com/MukulRay1603/promise-ledger" target="_blank" rel="noopener">Source on GitHub <span class="arrow" aria-hidden="true">↗</span></a></p>
+  </article>
+</dialog>
+
 <!-- ══ Irminsul v1 ══ -->
 <!-- ══ Nemesis ══ -->
 <dialog class="read" id="read-nemesis" aria-labelledby="read-nemesis-title">
@@ -306,10 +371,36 @@ dialog.read[open]{animation:pop .25s ease}
         <li><b>Against the strongest learned hunter,</b> it wins 71 of 200.</li>
         <li><b>The special attack</b> is now about half of its choices against hunters, down from 93% for the 2.2 boss against bots.</li>
       </ul>
-      <p>The boss no longer wins with one trick, and it no longer wins every fight. It has not been playtested by people yet, so that is the next real test.</p>
+      <p>The boss no longer wins with one trick, and it no longer wins every fight.</p>
+      <h3>Version 3.1: the rule had a hole</h3>
+      <p>Reading the game code showed the special attack was cheaper than it looked: a miss cost nothing, and in the last phase it skipped the stamina check entirely. The boss had been leaning on a gap in the rules. In 3.1 the special costs 30 stamina at its wind-up, hit or miss, in every phase.</p>
+      <p>The 3.0 boss could not cope with the new rule. It stood idle 80% of the time and won only 5% of fights against its old sparring partner. Three more hours of league training, boss and hunter together, turned that idle time into normal attacks, with the special down to about a fifth of its choices.</p>
+      <figure class="photo">
+        <video muted loop playsinline controls preload="none" poster="assets/images/nemesis31-poster.webp" width="1920" height="1080">
+          <source src="assets/video/nemesis31-demo-hd.mp4" type="video/mp4">
+          <source src="assets/video/nemesis31-demo-hd.webm" type="video/webm">
+        </video>
+      </figure>
+      <p class="cap">Version 3.1 (December 2026): the shipped boss against the learned hunter it trained with, two seeded fights.</p>
+      <p>I reviewed it against the 3.0 boss with 600 seeded fights for each learned-hunter matchup, with 95% intervals, plus 400 fights for the exploit test and 200 for the slowed hunters:</p>
+      <ul>
+        <li><b>Stronger:</b> it beats the strongest 3.0 hunter in 48% of fights, up from 35%, and the intervals do not overlap.</li>
+        <li><b>Harder to exploit:</b> a fresh hunter trained for 30 minutes against it alone still loses 26% of fights, against 18% for the 3.0 boss.</li>
+        <li><b>Fairer to slower players:</b> with the hunter's reactions slowed to 0.30 to 0.50 seconds, closer to a person, the 3.0 boss won 98 to 100% of fights. 3.1 wins 71 to 77%.</li>
+        <li><b>Not more varied:</b> it uses two moves where 3.0 used three, and neither version dodges. My first 3.1 notes said otherwise, so I corrected them.</li>
+      </ul>
+      <h3>What I learned</h3>
+      <ul>
+        <li><b>Test where it ships.</b> A copy of the game is a guess about the game. The build is the evidence.</li>
+        <li><b>An exploit is a bug report.</b> When an agent leans on one move, check the rules before blaming the agent.</li>
+        <li><b>New rules, new training.</b> A policy is fitted to its rules. Change them and it can collapse, as 3.0 did to 5%.</li>
+        <li><b>One run can mislead.</b> The same matchup moved by up to 25 wins in 200 between seeds, so I report 600 fights with intervals.</li>
+      </ul>
+      <h3>Next: real players</h3>
+      <p>No one has played it in a study yet, and bots are only a stand-in for people. The browser build now asks once whether you want to help tune the boss. If you say yes, it shares anonymous fight data (moves, hits, fight length) and two quick ratings to compare two boss versions. No name, account or IP address, and switching it off in Settings deletes what was sent. The menu camera also holds steady side-on shots now instead of circling.</p>
     </div>
-    <p class="read-tags"><span class="tag">🎮 Legacy 1.0</span><span class="tag">600 fights per test</span><span class="tag">Self-play league</span></p>
-    <p class="read-links"><a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a> &nbsp;·&nbsp; <a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" target="_blank" rel="noopener">Version history <span class="arrow" aria-hidden="true">↗</span></a></p>
+    <p class="read-tags"><span class="tag">🎮 Play in browser</span><span class="tag">600 fights per test</span><span class="tag">Self-play league</span><span class="tag">3.1 stamina rule</span></p>
+    <p class="read-links"><a class="text-link" href="nemesis/" target="_blank" rel="noopener">Play in browser <span class="arrow" aria-hidden="true">↗</span></a> &nbsp;·&nbsp; <a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a> &nbsp;·&nbsp; <a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" target="_blank" rel="noopener">Version history <span class="arrow" aria-hidden="true">↗</span></a></p>
   </article>
 </dialog>
 
