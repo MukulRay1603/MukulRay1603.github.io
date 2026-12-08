@@ -980,14 +980,14 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
         <div class="art-top"><span class="el el-electro">Reinforcement learning</span></div>
         <h3>Nemesis</h3>
         <p class="art-sub">A Unity boss whose every move comes from a PPO policy, trained in a self-play league against an RL hunter</p>
-        <div class="main-stat"><svg class="mi" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle r="44" stroke-dasharray="6 9" stroke-opacity=".6" class="mi-spin"/><path d="M-40 0Q0 -34 40 0Q0 34 -40 0Z"/><circle r="11" fill="currentColor" class="mi-pulse"/><path d="M-54 -42l10 10M54 -42l-10 10M-54 42l10-10M54 42l-10-10" stroke-opacity=".7"/></g></svg><b>70% → 50%</b><span>roughly how often the boss used its special attack against the same learned hunters, before and after self-play league training</span></div>
+        <div class="main-stat"><svg class="mi" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle r="44" stroke-dasharray="6 9" stroke-opacity=".6" class="mi-spin"/><path d="M-40 0Q0 -34 40 0Q0 34 -40 0Z"/><circle r="11" fill="currentColor" class="mi-pulse"/><path d="M-54 -42l10 10M54 -42l-10 10M-54 42l10-10M54 42l-10-10" stroke-opacity=".7"/></g></svg><b>35% → 48%</b><span>boss wins against the strongest 3.0 learned hunter, before and after the 3.1 stamina rule, 600 seeded fights each</span></div>
         <ul class="subs">
           <li><span>Wins vs scripted hard bot</span><b class="nw">200 / 200</b></li>
-          <li><span>Wins vs strongest learned hunter</span><b class="nw">71 / 200</b></li>
-          <li><span>Hunter shortcuts found and fixed</span><b>2</b></li>
-          <li><span>Inference per decision (Sentis CPU, median)</span><b class="nw">0.35 ms</b></li>
+          <li><span>Wins vs the newest learned hunter (3.0 boss: 33%)</span><b class="nw">34%</b></li>
+          <li><span>Wins vs a hunter trained 30 min to beat it (3.0 boss: 18%)</span><b class="nw">26%</b></li>
+          <li><span>Inference per decision (Sentis CPU, median, measured on an earlier model)</span><b class="nw">0.35 ms</b></li>
         </ul>
-        <p class="art-desc">The policy is exported to ONNX and runs inside the game with Unity Sentis. In version 3.0 the boss trains in a self-play league against an RL hunter that has the player's moves. Each hunter first found a shortcut no person could use: stalling to the time limit, then timing its dashes off the exact wind-up countdown. A 0.16 to 0.30 s reaction delay and a hidden countdown closed both, and only then did the boss learn to mix its moves. Results are measured in the real game build, 200 seeded fights per matchup.</p>
+        <p class="art-desc">The policy is exported to ONNX and runs inside the game with Unity Sentis. It trains in a self-play league against an RL hunter that has the player's moves and reacts 0.16 to 0.30 s late, like a person. Version 3.1 makes the special attack cost stamina, hit or miss, so the boss had to relearn its fight: it is stronger against the 3.0 hunter, harder to exploit, and fairer to a player who reacts late. It still leans on two moves and never dodges. In the browser build a heat map shows each choice live, and how sure it was.</p>
         <div class="demos demos-ba" data-title="Nemesis">
           <button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/nemesis-demo-hd" data-url="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" data-kind="Before: legacy 1.0" data-link="Version history" data-note="Version 1.0 (legacy, April 2026): white boss and hunter in the original arena." aria-label="See the Nemesis legacy 1.0 clip">
             <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/nemesis-poster.jpg" width="640" height="360">
@@ -996,14 +996,14 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
             </video>
             <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Before · 1.0</span>
           </button>
-          <button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/nemesis3-demo-hd" data-url="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" data-kind="After: version 3.0" data-link="Version history" data-note="Version 3.0 (November 2026): the shipped boss against the RL hunter it trained with, two seeded fights. The boss wins the first with 10 of 300 HP left; the hunter wins the second with 10 of 100 HP left." aria-label="See the Nemesis 3.0 clip">
-            <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/nemesis3-poster.jpg" width="640" height="360">
-              <source src="assets/video/nemesis3-loop.mp4" type="video/mp4">
-              <source src="assets/video/nemesis3-loop.webm" type="video/webm">
+          <button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/nemesis31-demo-hd" data-url="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" data-kind="After: version 3.1" data-link="Version history" data-note="Version 3.1 (December 2026): the shipped boss against the AI hunter it trained with, two seeded fights. The boss wins the first with 10 of 300 HP left; the hunter wins the second with 10 of 100 HP left." aria-label="See the Nemesis 3.1 clip">
+            <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/nemesis31-poster.jpg" width="960" height="540">
+              <source src="assets/video/nemesis31-loop.mp4" type="video/mp4">
+              <source src="assets/video/nemesis31-loop.webm" type="video/webm">
             </video>
-            <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>After · 3.0</span>
+            <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>After · 3.1</span>
           </button>
-          <p class="demo-credit">Before and after: version 1.0 (April 2026) against version 3.0 (November 2026), where the boss and an RL hunter learn against each other.</p>
+          <p class="demo-credit">Before and after: version 1.0 (April 2026) against version 3.1 (December 2026), where the boss and an RL hunter learn against each other.</p>
         </div>
         <details class="older">
           <summary>Legacy build (v1.0)</summary>

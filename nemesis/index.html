@@ -161,20 +161,32 @@
     <section id="results">
       <h2>MEASURED RESULTS</h2>
       <p>Measured in the game build, headless, fights capped at 90 s. Same seed gives byte-identical results.</p>
-      <h3>Against learned hunters (3.0)</h3>
+      <h3>Special attack rule change (3.1)</h3>
+      <p class="note">Before 3.1 a special attack that missed cost nothing, and in phase 3 it needed no stamina at all. Now it costs 30 stamina when the wind-up starts, hit or miss. The boss and hunter were then trained together for another 3 hours. Boss win rate; each boss plays under its own rule, 600 fights per cell.</p>
+      <div class="card" style="padding:8px 10px">
+        <table>
+          <thead><tr><th>BOSS</th><th>VS EARLIER HUNTER</th><th>VS 3.0 HUNTER</th><th>VS NEW HUNTER</th><th>VS SLOWED HUNTERS</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td>League v10, new rule (shipped)</td><td class="num">92%</td><td class="num">48%</td><td class="num">34%</td><td class="num">71-77%</td></tr>
+            <tr><td>League v8, old rule (3.0)</td><td class="num">86%</td><td class="num">35%</td><td class="num">33%</td><td class="num">98-100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Without retraining, v8 would wait for stamina about 80% of the time and lose. Retrained, v10 is as strong or stronger against every learned hunter, and fairer to a player who reacts late: hunters slowed to 0.30 to 0.50 s win about a quarter of their fights against it and almost none against the 3.0 boss. It uses the special for about a fifth of its moves, down from about half, and fills the rest with normal attacks; it does not idle or dodge.</p>
+      <h3 style="margin-top:22px">Against learned hunters (3.0, old special rule)</h3>
       <p class="note">Boss wins out of 200 fights. Both hunters play with the reaction delay.</p>
       <div class="card" style="padding:8px 10px">
         <table>
           <thead><tr><th>BOSS</th><th>VS HARD BOT</th><th>VS EARLIER HUNTER</th><th>VS STRONGEST HUNTER</th></tr></thead>
           <tbody>
-            <tr class="hl"><td>League v8 (shipped)</td><td class="num">200</td><td class="num">178</td><td class="num">71</td></tr>
+            <tr><td>League v8 (shipped in 3.0)</td><td class="num">200</td><td class="num">178</td><td class="num">71</td></tr>
             <tr><td>League v9</td><td class="num">200</td><td class="num">193</td><td class="num">60</td></tr>
             <tr><td>v5, trained against scripted bots</td><td class="num">200</td><td class="num">72</td><td class="num">19</td></tr>
             <tr><td>Original policy (v3)</td><td class="num">163</td><td class="num">130</td><td class="num">37</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">v8 and v9 are about equally strong. v8 ships because it mixes its moves more: it uses its special attack about half the time against hunters, where v9 uses it 71% to 77% of the time. Against the strongest hunter, v8 loses most fights but the hunter ends with about 20 of 100 HP on average.</p>
+      <p class="note">v8 and v9 are about equally strong. v8 shipped in 3.0 because it mixes its moves more: it uses its special attack about half the time against hunters, where v9 uses it 71% to 77% of the time. Against the strongest hunter, v8 loses most fights but the hunter ends with about 20 of 100 HP on average.</p>
       <h3 style="margin-top:22px">Against the scripted bot (2.x)</h3>
       <p class="note">600 fights per row (3 seeds x 200).</p>
       <div class="card" style="padding:8px 10px">
@@ -197,8 +209,13 @@
     </section>
   </main>
 
-  <footer>Nemesis by Mukul Rayana. Unity 2022.3, Unity Sentis 1.2, URP.</footer>
+  <footer>Nemesis by Mukul Rayana. Unity 2022.3, Unity Sentis 1.2, URP. Some sound effects generated with Woosh (Sony AI), CC BY-NC 4.0, non-commercial.</footer>
 
+  <script>
+    // Player study (docs/PLAYER_STUDY.md): set this to the study endpoint to show the opt-in offer.
+    // Empty = the study is off and nothing is collected.
+    window.NEMESIS_STUDY_URL = "";
+  </script>
   <script>
     var canvas = document.querySelector("#unity-canvas");
     var loading = document.querySelector("#loading");
