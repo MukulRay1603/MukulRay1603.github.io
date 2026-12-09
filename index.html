@@ -629,6 +629,56 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
   .stage>.art{padding:1rem .9rem 1.1rem}
 }
 .subs b.nw{white-space:nowrap;flex:none}
+/* project cards with a name card: two columns that stack on their own (.art-a story, .art-b name card and numbers).
+   Below desktop the wrappers vanish and the original reading order comes back. */
+.art-a,.art-b{display:contents}
+.art-b>.art-banner{order:1}.art-a>.art-top{order:2}.art-a>h3{order:3}.art-a>.art-sub{order:4}.art-b>.main-stat{order:5}.art-b>.subs{order:6}
+.art-a>.art-desc{order:7}.art-a>.demos{order:8}.art-b>.older{order:9}.art-b>.art-side{order:10}.art:has(>.art-b)>.m-more{order:11;align-self:flex-start}
+@media (max-width:860px) and (orientation:portrait){.stage>.art:has(>.art-b){display:flex;flex-direction:column}}
+@media (min-width:1100px){
+  .stage>.art:not(.art-feat){padding:clamp(1.25rem,1.9vw,1.9rem);align-content:start}
+  .stage>.art:has(>.art-b){align-items:start}
+  .stage>.art:not(.art-feat)>.art-a,.stage>.art:not(.art-feat)>.art-b{display:flex;flex-direction:column;grid-row:1;min-width:0}
+  .stage>.art:not(.art-feat)>.art-b{grid-column:2}
+  .art-b>.art-banner{margin:0 0 1rem}
+  .art-b>.main-stat{margin-top:0}
+  .art-b>.art-side{margin-top:1rem}
+  .art-b>.older{order:11;margin-top:.9rem;align-self:flex-start}
+  .art-a>.demos{margin-top:1rem}
+  .art-feat{padding:clamp(1.25rem,1.8vw,1.75rem)}
+}
+/* shorter desktop screens: tighter type and spacing, nothing removed */
+@media (min-width:1100px) and (max-height:940px){
+  .stage>.art h3{margin-top:.7rem}
+  .stage>.art .art-desc{margin-top:.7rem;font-size:.9rem;line-height:1.62}
+  .stage>.art .main-stat{padding-block:.7rem}
+  .stage>.art .main-stat b{font-size:1.65rem}
+  .stage>.art .subs li{padding:.34rem 0}
+  .stage>.art .demos{margin-top:.8rem}
+  .stage>.art .demo-credit{font-size:.76rem;line-height:1.4}
+  .art-feat .subs{display:none}
+  .art-feat{gap:1.5rem}
+  .art-feat .main-stat{margin-top:.8rem;padding:.65rem .9rem}
+  .art-feat .main-stat b{font-size:1.5rem}
+}
+/* phones: bigger type and a full-width clip in each card */
+@media (max-width:860px) and (orientation:portrait){
+  .stage>.art h3{font-size:1.45rem}
+  .stage>.art .art-sub{font-size:1rem}
+  .stage>.art .main-stat b{font-size:2rem}
+  .stage>.art .main-stat span{font-size:.95rem;line-height:1.5}
+  .stage>.art .art-desc{font-size:1rem;line-height:1.65}
+  .stage>.art .subs li,.stage>.art .subs b{font-size:.95rem}
+  .stage>.art .flow{font-size:.86rem}
+  .stage>.art .demo-credit{font-size:.86rem}
+  .stage>.art .demo-tag{font-size:.82rem}
+  .stage>.art:not(.m-open) .demos-one .demo-tile{max-height:none}
+  .stage>.art .demos-one{grid-template-columns:1fr}
+  .stage>.art .art-banner{margin-bottom:.9rem}
+  .m-more{font-size:.88rem}
+  .m-hint{font-size:.84rem}
+  .m-chip span{font-size:.82rem}
+}
 </style>
 </head>
 <body>
@@ -888,38 +938,42 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
       <!-- Promise Ledger -->
       <div class="panel corners art" role="tabpanel" id="proj-7" aria-labelledby="tab-7" inert style="--c:var(--gold)">
         <span class="art-num" aria-hidden="true">02</span>
-        <figure class="art-banner"><img src="assets/images/promise-ledger-banner.webp" width="1920" height="567" alt="Promise Ledger name card: Civic tech, live demo. Public support should come with a receipt. Beside it, the Promise Ledger home page with a checked promise receipt (sample demo data)." loading="lazy" decoding="async"></figure>
-        <div class="art-top"><span class="el">Civic document AI</span><span class="art-rank">GDG AI for Good 2026: Housing</span></div>
-        <h3>Promise Ledger</h3>
-        <p class="art-sub">Turns a housing deal's public records into one checked receipt of its affordable-home promises</p>
-        <div class="main-stat"><svg class="mi" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-32 -42H32V42H-32Z" fill="var(--surface)"/><path d="M-20 -26H20M-20 -12H20M-20 2H6" stroke-opacity=".5"/><path d="M-6 22L4 32L24 10" stroke-width="3"/></g></svg><b>811 pages</b><span>of real county records: all 21 Prince George's County, MD PILOT agreements since 2023</span></div>
-        <ul class="subs">
-          <li><span>Commitments found on a real Howard County record, checked by hand</span><b class="nw">29 of 31</b></li>
-          <li><span>Planted attacks held (not blind)</span><b>8 of 8</b></li>
-          <li><span>Wrong "signed" or "delivered" labels</span><b>0</b></li>
-          <li><span>Approved agreements still holding template blanks</span><b>6</b></li>
-          <li><span>Model cost, all 811 pages</span><b>$0.59</b></li>
-        </ul>
-        <p class="art-desc">When a county gives a housing developer a tax break, the developer promises affordable homes in return. Promise Ledger reads the deal's public records and lists every promise with the exact quote and page that proves it. The final build adds a night 3D map with a column of light at each address, and "Ask the county", which answers one question across every deal: Gemini writes, code checks every number and date, and each sentence links to its source.</p>
-        <div class="demos" data-title="Promise Ledger">
-          <button class="demo-tile" type="button" data-open="video" data-yt="3b3ajUkLolA" data-len="3:09" aria-label="Watch the Promise Ledger video (3:09)">
-            <img src="assets/images/promise-ledger-jam-thumb.jpg" width="640" height="360" alt="" loading="lazy" decoding="async">
-            <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Video · 3:09</span>
-          </button>
-          <button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/promise-ledger-demo-hd" data-url="https://promise-ledger.web.app" data-note="Real Prince George's County records: every agreement, where the homes are, and one deal's checked promises. A quote is kept only if it appears word for word on the page it cites." aria-label="See the Promise Ledger demo">
-            <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/promise-ledger-poster.webp" width="960" height="540">
-              <source src="assets/video/promise-ledger-loop.mp4" type="video/mp4">
-              <source src="assets/video/promise-ledger-loop.webm" type="video/webm">
-            </video>
-            <span class="demo-tag"><span class="live" aria-hidden="true"></span>Live demo</span>
-          </button>
+        <div class="art-a">
+          <div class="art-top"><span class="el">Civic document AI</span><span class="art-rank">GDG AI for Good 2026: Housing</span></div>
+          <h3>Promise Ledger</h3>
+          <p class="art-sub">Turns a housing deal's public records into one checked receipt of its affordable-home promises</p>
+          <p class="art-desc">When a county gives a housing developer a tax break, the developer promises affordable homes in return. Promise Ledger reads the deal's public records and lists every promise with the exact quote and page that proves it. The final build adds a night 3D map with a column of light at each address, and "Ask the county", which answers one question across every deal: Gemini writes, code checks every number and date, and each sentence links to its source.</p>
+          <div class="demos" data-title="Promise Ledger">
+            <button class="demo-tile" type="button" data-open="video" data-yt="3b3ajUkLolA" data-len="3:09" aria-label="Watch the Promise Ledger video (3:09)">
+              <img src="assets/images/promise-ledger-jam-thumb.jpg" width="640" height="360" alt="" loading="lazy" decoding="async">
+              <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Video · 3:09</span>
+            </button>
+            <button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/promise-ledger-demo-hd" data-url="https://promise-ledger.web.app" data-note="Real Prince George's County records: every agreement, where the homes are, and one deal's checked promises. A quote is kept only if it appears word for word on the page it cites." aria-label="See the Promise Ledger demo">
+              <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/promise-ledger-poster.webp" width="960" height="540">
+                <source src="assets/video/promise-ledger-loop.mp4" type="video/mp4">
+                <source src="assets/video/promise-ledger-loop.webm" type="video/webm">
+              </video>
+              <span class="demo-tag"><span class="live" aria-hidden="true"></span>Live demo</span>
+            </button>
+          </div>
         </div>
-        <div class="art-side">
-          <p class="flow"><span>Python</span><span>FastAPI</span><span>Gemini</span><span>Cloud Run</span><span>Firestore</span></p>
-          <div class="art-links">
-            <a class="text-link cta cta-live" href="https://promise-ledger.web.app" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Live demo <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://youtu.be/3b3ajUkLolA" target="_blank" rel="noopener">Video <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://github.com/MukulRay1603/promise-ledger" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+        <div class="art-b">
+          <figure class="art-banner"><img src="assets/images/promise-ledger-banner.webp" width="1920" height="567" alt="Promise Ledger name card: Civic tech, live demo. Public support should come with a receipt. Beside it, the Promise Ledger home page with a checked promise receipt (sample demo data)." loading="lazy" decoding="async"></figure>
+          <div class="main-stat"><svg class="mi" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-32 -42H32V42H-32Z" fill="var(--surface)"/><path d="M-20 -26H20M-20 -12H20M-20 2H6" stroke-opacity=".5"/><path d="M-6 22L4 32L24 10" stroke-width="3"/></g></svg><b>811 pages</b><span>of real county records: all 21 Prince George's County, MD PILOT agreements since 2023</span></div>
+          <ul class="subs">
+            <li><span>Commitments found on a real Howard County record, checked by hand</span><b class="nw">29 of 31</b></li>
+            <li><span>Planted attacks held (not blind)</span><b>8 of 8</b></li>
+            <li><span>Wrong "signed" or "delivered" labels</span><b>0</b></li>
+            <li><span>Approved agreements still holding template blanks</span><b>6</b></li>
+            <li><span>Model cost, all 811 pages</span><b>$0.59</b></li>
+          </ul>
+          <div class="art-side">
+            <p class="flow"><span>Python</span><span>FastAPI</span><span>Gemini</span><span>Cloud Run</span><span>Firestore</span></p>
+            <div class="art-links">
+              <a class="text-link cta cta-live" href="https://promise-ledger.web.app" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Live demo <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://youtu.be/3b3ajUkLolA" target="_blank" rel="noopener">Video <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/MukulRay1603/promise-ledger" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </div>
       </div>
@@ -927,47 +981,51 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
       <!-- Irminsul -->
       <div class="panel corners art" role="tabpanel" id="proj-1" aria-labelledby="tab-1" inert style="--c:var(--dendro)">
         <span class="art-num" aria-hidden="true">03</span>
-        <figure class="art-banner"><img src="assets/images/irminsul-banner.webp" width="1920" height="567" alt="Irminsul name card: RAG assistant, live demo. Ask anything about Genshin Impact; every answer shows its sources. Beside it, the Irminsul home page." loading="lazy" decoding="async"></figure>
-        <div class="art-top"><span class="el el-dendro">Cited RAG · LLMOps</span><span class="art-rank">Live beta · v1</span></div>
-        <h3>Irminsul</h3>
-        <p class="art-sub">Genshin Impact Q&amp;A assistant that cites every answer and updates itself after each patch</p>
-        <div class="main-stat"><svg class="mi" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 44V-6M0 16L-22 -2M0 6L22 -10M0 -6L-14 -26M0 -6L14 -30M-22 -2L-34 -8M22 -10L34 -10"/><path d="M-40 44Q-20 36 0 44Q20 36 40 44" stroke-opacity=".6"/><circle cx="-30" cy="-26" r="7" fill="currentColor" stroke="none" class="mi-blink" style="animation-delay:0.00s"/><circle cx="-12" cy="-40" r="7" fill="currentColor" stroke="none" class="mi-blink" style="animation-delay:0.35s"/><circle cx="10" cy="-42" r="7" fill="currentColor" stroke="none" class="mi-blink" style="animation-delay:0.70s"/><circle cx="30" cy="-28" r="7" fill="currentColor" stroke="none" class="mi-blink" style="animation-delay:1.05s"/><circle cx="-36" cy="-6" r="7" fill="currentColor" stroke="none" class="mi-blink" style="animation-delay:1.40s"/><circle cx="36" cy="-8" r="7" fill="currentColor" stroke="none" class="mi-blink" style="animation-delay:1.75s"/><circle cx="0" cy="-24" r="7" fill="currentColor" stroke="none" class="mi-blink" style="animation-delay:2.10s"/></g></svg><b>91.3%</b><span>126 of 138 answers correct on the live site, every question scored (4&nbsp;Dec&nbsp;2026); 24/24 leak and safety probes, 0 story leaks</span></div>
-        <ul class="subs">
-          <li><span>Private beta</span><b>15 players</b></li>
-          <li><span>Right source in top 8, 93 questions</span><b>91.4%</b></li>
-          <li><span>Knowledge base, rebuilt daily</span><b>~6,800 docs</b></li>
-          <li><span>p95 at 50 users</span><b>0.45 s</b></li>
-          <li><span>Running cost</span><b>$0</b></li>
-        </ul>
-        <p class="art-desc">Stats, talents, damage maths and material costs come straight from game data with no AI. Everything else is answered from cited sources, and any sentence they don't support is removed before you see it. It maintains itself: daily rebuilds publish only after leak, search and safety gates pass, a release that fails its live check rolls back on its own, build advice is re-checked against its sources, and a weekly live test flags any drop below 85%. A UID lookup plans what to farm today. Unofficial fan project; theorycrafting from KeqingMains, credited per answer.</p>
-        <div class="demos demos-one" data-title="Irminsul">
-          <button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/irminsul-demo-hd" data-url="https://mukulray-irminsul.hf.space" data-note="Exact stats come from game data with no AI, and every answer shows its source. Unofficial fan project; Genshin Impact content belongs to HoYoverse." aria-label="See the Irminsul demo">
-            <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/irminsul-poster.webp" width="640" height="360">
-              <source src="assets/video/irminsul-loop.mp4" type="video/mp4">
-              <source src="assets/video/irminsul-loop.webm" type="video/webm">
-            </video>
-            <span class="demo-tag"><span class="live" aria-hidden="true"></span>Live demo</span>
-          </button>
-          <p class="demo-credit">A question answered straight from game data, with its source shown. Genshin Impact content belongs to HoYoverse.</p>
+        <div class="art-a">
+          <div class="art-top"><span class="el el-dendro">Cited RAG · LLMOps</span><span class="art-rank">Live beta · v1</span></div>
+          <h3>Irminsul</h3>
+          <p class="art-sub">Genshin Impact Q&amp;A assistant that cites every answer and updates itself after each patch</p>
+          <p class="art-desc">Stats, talents, damage maths and material costs come straight from game data with no AI. Everything else is answered from cited sources, and any sentence they don't support is removed before you see it. It maintains itself: daily rebuilds publish only after leak, search and safety gates pass, a release that fails its live check rolls back on its own, build advice is re-checked against its sources, and a weekly live test flags any drop below 85%. A UID lookup plans what to farm today. Unofficial fan project; theorycrafting from KeqingMains, credited per answer.</p>
+          <div class="demos demos-one" data-title="Irminsul">
+            <button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/irminsul-demo-hd" data-url="https://mukulray-irminsul.hf.space" data-note="Exact stats come from game data with no AI, and every answer shows its source. Unofficial fan project; Genshin Impact content belongs to HoYoverse." aria-label="See the Irminsul demo">
+              <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/irminsul-poster.webp" width="640" height="360">
+                <source src="assets/video/irminsul-loop.mp4" type="video/mp4">
+                <source src="assets/video/irminsul-loop.webm" type="video/webm">
+              </video>
+              <span class="demo-tag"><span class="live" aria-hidden="true"></span>Live demo</span>
+            </button>
+            <p class="demo-credit">A question answered straight from game data, with its source shown. Genshin Impact content belongs to HoYoverse.</p>
+          </div>
         </div>
-        <details class="older">
-          <summary>Older build (v0.9)</summary>
-          <div class="older-body">
-            <p>March 2026: a QLoRA fine-tune of Llama 3.1 8B with Pinecone RAG.</p>
-            <ul class="subs">
-              <li><span>Semantic similarity</span><b>0.826</b></li>
-              <li><span>Pinecone index</span><b>6,876 vectors</b></li>
-            </ul>
-            <a class="text-link" href="https://github.com/MukulRay1603/Irminsul/releases/tag/v0" target="_blank" rel="noopener">View on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+        <div class="art-b">
+          <figure class="art-banner"><img src="assets/images/irminsul-banner.webp" width="1920" height="567" alt="Irminsul name card: RAG assistant, live demo. Ask anything about Genshin Impact; every answer shows its sources. Beside it, the Irminsul home page." loading="lazy" decoding="async"></figure>
+          <div class="main-stat"><svg class="mi" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 44V-6M0 16L-22 -2M0 6L22 -10M0 -6L-14 -26M0 -6L14 -30M-22 -2L-34 -8M22 -10L34 -10"/><path d="M-40 44Q-20 36 0 44Q20 36 40 44" stroke-opacity=".6"/><circle cx="-30" cy="-26" r="7" fill="currentColor" stroke="none" class="mi-blink" style="animation-delay:0.00s"/><circle cx="-12" cy="-40" r="7" fill="currentColor" stroke="none" class="mi-blink" style="animation-delay:0.35s"/><circle cx="10" cy="-42" r="7" fill="currentColor" stroke="none" class="mi-blink" style="animation-delay:0.70s"/><circle cx="30" cy="-28" r="7" fill="currentColor" stroke="none" class="mi-blink" style="animation-delay:1.05s"/><circle cx="-36" cy="-6" r="7" fill="currentColor" stroke="none" class="mi-blink" style="animation-delay:1.40s"/><circle cx="36" cy="-8" r="7" fill="currentColor" stroke="none" class="mi-blink" style="animation-delay:1.75s"/><circle cx="0" cy="-24" r="7" fill="currentColor" stroke="none" class="mi-blink" style="animation-delay:2.10s"/></g></svg><b>91.3%</b><span>126 of 138 answers correct on the live site, every question scored (4&nbsp;Dec&nbsp;2026); 24/24 leak and safety probes, 0 story leaks</span></div>
+          <ul class="subs">
+            <li><span>Private beta</span><b>15 players</b></li>
+            <li><span>Right source in top 8, 93 questions</span><b>91.4%</b></li>
+            <li><span>Knowledge base, rebuilt daily</span><b>~6,800 docs</b></li>
+            <li><span>p95 at 50 users</span><b>0.45 s</b></li>
+            <li><span>Running cost</span><b>$0</b></li>
+          </ul>
+          <div class="art-side">
+            <p class="flow"><span>hybrid search + re-ranker</span><span>game data or cited AI</span><span>grounding check</span></p>
+            <div class="art-links">
+              <a class="text-link cta cta-live" href="https://mukulray-irminsul.hf.space" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Live demo <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://mukulray-irminsul.hf.space/results" target="_blank" rel="noopener">Test results <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/MukulRay1603/Irminsul" target="_blank" rel="noopener">Source <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
           </div>
-        </details>
-        <div class="art-side">
-          <p class="flow"><span>hybrid search + re-ranker</span><span>game data or cited AI</span><span>grounding check</span></p>
-          <div class="art-links">
-            <a class="text-link cta cta-live" href="https://mukulray-irminsul.hf.space" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Live demo <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://mukulray-irminsul.hf.space/results" target="_blank" rel="noopener">Test results <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://github.com/MukulRay1603/Irminsul" target="_blank" rel="noopener">Source <span class="arrow" aria-hidden="true">↗</span></a>
-          </div>
+          <details class="older">
+            <summary>Older build (v0.9)</summary>
+            <div class="older-body">
+              <p>March 2026: a QLoRA fine-tune of Llama 3.1 8B with Pinecone RAG.</p>
+              <ul class="subs">
+                <li><span>Semantic similarity</span><b>0.826</b></li>
+                <li><span>Pinecone index</span><b>6,876 vectors</b></li>
+              </ul>
+              <a class="text-link" href="https://github.com/MukulRay1603/Irminsul/releases/tag/v0" target="_blank" rel="noopener">View on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </details>
         </div>
       </div>
 
@@ -994,89 +1052,97 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
       <!-- Nemesis -->
       <div class="panel corners art" role="tabpanel" id="proj-3" aria-labelledby="tab-3" inert style="--c:var(--electro)">
         <span class="art-num" aria-hidden="true">05</span>
-        <figure class="art-banner"><img src="assets/images/nemesis-banner.webp" width="1920" height="567" alt="Nemesis name card: Reinforcement learning, play in browser. A boss driven by a neural network that learned to fight by fighting. Beside it, the browser build home screen with two fighters and the live decision panel." loading="lazy" decoding="async"></figure>
-        <div class="art-top"><span class="el el-electro">Reinforcement learning</span></div>
-        <h3>Nemesis</h3>
-        <p class="art-sub">A Unity boss whose every move comes from a PPO policy, trained in a self-play league against an RL hunter</p>
-        <div class="main-stat"><svg class="mi" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle r="44" stroke-dasharray="6 9" stroke-opacity=".6" class="mi-spin"/><path d="M-40 0Q0 -34 40 0Q0 34 -40 0Z"/><circle r="11" fill="currentColor" class="mi-pulse"/><path d="M-54 -42l10 10M54 -42l-10 10M-54 42l10-10M54 42l-10-10" stroke-opacity=".7"/></g></svg><b>35% → 48%</b><span>boss wins against the strongest 3.0 learned hunter, before and after the 3.1 stamina rule, 600 seeded fights each</span></div>
-        <ul class="subs">
-          <li><span>Wins vs scripted hard bot</span><b class="nw">200 / 200</b></li>
-          <li><span>Wins vs the newest learned hunter (3.0 boss: 33%)</span><b class="nw">34%</b></li>
-          <li><span>Wins vs a hunter trained 30 min to beat it (3.0 boss: 18%)</span><b class="nw">26%</b></li>
-          <li><span>Inference per decision (Sentis CPU, median, measured on an earlier model)</span><b class="nw">0.35 ms</b></li>
-        </ul>
-        <p class="art-desc">The policy is exported to ONNX and runs inside the game with Unity Sentis. It trains in a self-play league against an RL hunter that has the player's moves and reacts 0.16 to 0.30 s late, like a person. Version 3.1 makes the special attack cost stamina, hit or miss, so the boss had to relearn its fight: it is stronger against the 3.0 hunter, harder to exploit, and fairer to a player who reacts late. It still leans on two moves and never dodges. In the browser build a heat map shows each choice live, and how sure it was.</p>
-        <div class="demos demos-ba" data-title="Nemesis">
-          <button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/nemesis-demo-hd" data-url="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" data-kind="Before: legacy 1.0" data-link="Version history" data-note="Version 1.0 (legacy, April 2026): white boss and hunter in the original arena." aria-label="See the Nemesis legacy 1.0 clip">
-            <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/nemesis-poster.webp" width="640" height="360">
-              <source src="assets/video/nemesis-loop.mp4" type="video/mp4">
-              <source src="assets/video/nemesis-loop.webm" type="video/webm">
-            </video>
-            <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Before · 1.0</span>
-          </button>
-          <button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/nemesis31-demo-hd" data-url="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" data-kind="After: version 3.1" data-link="Version history" data-note="Version 3.1 (December 2026): the shipped boss against the AI hunter it trained with, two seeded fights. The boss wins the first with 10 of 300 HP left; the hunter wins the second with 10 of 100 HP left." aria-label="See the Nemesis 3.1 clip">
-            <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/nemesis31-poster.webp" width="960" height="540">
-              <source src="assets/video/nemesis31-loop.mp4" type="video/mp4">
-              <source src="assets/video/nemesis31-loop.webm" type="video/webm">
-            </video>
-            <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>After · 3.1</span>
-          </button>
-          <p class="demo-credit">Before and after: version 1.0 (April 2026) against version 3.1 (December 2026), where the boss and an RL hunter learn against each other.</p>
+        <div class="art-a">
+          <div class="art-top"><span class="el el-electro">Reinforcement learning</span></div>
+          <h3>Nemesis</h3>
+          <p class="art-sub">A Unity boss whose every move comes from a PPO policy, trained in a self-play league against an RL hunter</p>
+          <p class="art-desc">The policy is exported to ONNX and runs inside the game with Unity Sentis. It trains in a self-play league against an RL hunter that has the player's moves and reacts 0.16 to 0.30 s late, like a person. Version 3.1 makes the special attack cost stamina, hit or miss, so the boss had to relearn its fight: it is stronger against the 3.0 hunter, harder to exploit, and fairer to a player who reacts late. It still leans on two moves and never dodges. In the browser build a heat map shows each choice live, and how sure it was.</p>
+          <div class="demos demos-ba" data-title="Nemesis">
+            <button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/nemesis-demo-hd" data-url="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" data-kind="Before: legacy 1.0" data-link="Version history" data-note="Version 1.0 (legacy, April 2026): white boss and hunter in the original arena." aria-label="See the Nemesis legacy 1.0 clip">
+              <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/nemesis-poster.webp" width="640" height="360">
+                <source src="assets/video/nemesis-loop.mp4" type="video/mp4">
+                <source src="assets/video/nemesis-loop.webm" type="video/webm">
+              </video>
+              <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Before · 1.0</span>
+            </button>
+            <button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/nemesis31-demo-hd" data-url="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" data-kind="After: version 3.1" data-link="Version history" data-note="Version 3.1 (December 2026): the shipped boss against the AI hunter it trained with, two seeded fights. The boss wins the first with 10 of 300 HP left; the hunter wins the second with 10 of 100 HP left." aria-label="See the Nemesis 3.1 clip">
+              <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/nemesis31-poster.webp" width="960" height="540">
+                <source src="assets/video/nemesis31-loop.mp4" type="video/mp4">
+                <source src="assets/video/nemesis31-loop.webm" type="video/webm">
+              </video>
+              <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>After · 3.1</span>
+            </button>
+            <p class="demo-credit">Before and after: version 1.0 (April 2026) against version 3.1 (December 2026), where the boss and an RL hunter learn against each other.</p>
+          </div>
         </div>
-        <details class="older">
-          <summary>Legacy build (v1.0)</summary>
-          <div class="older-body">
-            <p>April 2026, the original build: an ML-Agents PPO boss with a 3-stage curriculum, Ray RLlib for parallel training, and taunts from Groq behind NeMo Guardrails. These numbers came from a Python re-implementation, not the shipped game; version 2.0 measured the real build.</p>
-            <ul class="subs">
-              <li><span>Survival vs a scripted FSM boss, 50 episodes</span><b class="nw">+85%</b></li>
-              <li><span>PPO curriculum, 300K steps</span><b>reward −2.4 → 13.2</b></li>
-              <li><span>Ray RLlib, 1 → 8 workers</span><b>2.6× speedup</b></li>
-              <li><span>LLM taunts (Groq)</span><b>&lt;500 ms</b></li>
-            </ul>
-            <a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai/tree/v1.0-legacy" target="_blank" rel="noopener">Legacy code (tag v1.0-legacy) <span class="arrow" aria-hidden="true">↗</span></a>
+        <div class="art-b">
+          <figure class="art-banner"><img src="assets/images/nemesis-banner.webp" width="1920" height="567" alt="Nemesis name card: Reinforcement learning, play in browser. A boss driven by a neural network that learned to fight by fighting. Beside it, the browser build home screen with two fighters and the live decision panel." loading="lazy" decoding="async"></figure>
+          <div class="main-stat"><svg class="mi" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle r="44" stroke-dasharray="6 9" stroke-opacity=".6" class="mi-spin"/><path d="M-40 0Q0 -34 40 0Q0 34 -40 0Z"/><circle r="11" fill="currentColor" class="mi-pulse"/><path d="M-54 -42l10 10M54 -42l-10 10M-54 42l10-10M54 42l-10-10" stroke-opacity=".7"/></g></svg><b>35% → 48%</b><span>boss wins against the strongest 3.0 learned hunter, before and after the 3.1 stamina rule, 600 seeded fights each</span></div>
+          <ul class="subs">
+            <li><span>Wins vs scripted hard bot</span><b class="nw">200 / 200</b></li>
+            <li><span>Wins vs the newest learned hunter (3.0 boss: 33%)</span><b class="nw">34%</b></li>
+            <li><span>Wins vs a hunter trained 30 min to beat it (3.0 boss: 18%)</span><b class="nw">26%</b></li>
+            <li><span>Inference per decision (Sentis CPU, median, measured on an earlier model)</span><b class="nw">0.35 ms</b></li>
+          </ul>
+          <div class="art-side">
+            <p class="flow"><span>Self-play league</span><span>PPO</span><span>ONNX</span><span>Unity Sentis</span></p>
+            <div class="art-links">
+              <a class="text-link cta cta-play" href="nemesis/" target="_blank" rel="noopener"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Play in browser <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" target="_blank" rel="noopener">Version history <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
           </div>
-        </details>
-        <div class="art-side">
-          <p class="flow"><span>Self-play league</span><span>PPO</span><span>ONNX</span><span>Unity Sentis</span></p>
-          <div class="art-links">
-            <a class="text-link cta cta-play" href="nemesis/" target="_blank" rel="noopener"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Play in browser <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" target="_blank" rel="noopener">Version history <span class="arrow" aria-hidden="true">↗</span></a>
-          </div>
+          <details class="older">
+            <summary>Legacy build (v1.0)</summary>
+            <div class="older-body">
+              <p>April 2026, the original build: an ML-Agents PPO boss with a 3-stage curriculum, Ray RLlib for parallel training, and taunts from Groq behind NeMo Guardrails. These numbers came from a Python re-implementation, not the shipped game; version 2.0 measured the real build.</p>
+              <ul class="subs">
+                <li><span>Survival vs a scripted FSM boss, 50 episodes</span><b class="nw">+85%</b></li>
+                <li><span>PPO curriculum, 300K steps</span><b>reward −2.4 → 13.2</b></li>
+                <li><span>Ray RLlib, 1 → 8 workers</span><b>2.6× speedup</b></li>
+                <li><span>LLM taunts (Groq)</span><b>&lt;500 ms</b></li>
+              </ul>
+              <a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai/tree/v1.0-legacy" target="_blank" rel="noopener">Legacy code (tag v1.0-legacy) <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </details>
         </div>
       </div>
 
       <!-- Eldervale -->
       <div class="panel corners art" role="tabpanel" id="proj-8" aria-labelledby="tab-8" inert style="--c:var(--hydro)">
         <span class="art-num" aria-hidden="true">06</span>
-        <figure class="art-banner"><img src="assets/images/eldervale-banner.webp" width="1920" height="567" alt="Eldervale name card: Browser game, play now. A cozy two-player mystery: one of you sings, the other shapes. Beside it, the game's title screen over the valley." loading="lazy" decoding="async"></figure>
-        <div class="art-top"><span class="el el-hydro">Game dev · Multiplayer</span></div>
-        <h3>Eldervale</h3>
-        <p class="art-sub">A cozy 3D co-op mystery that runs in the browser, built for Handshake's "Create a Multiplayer Game" challenge · October 2026</p>
-        <div class="main-stat"><svg class="mi" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="-15" r="30" stroke-opacity=".55"/><circle cx="15" r="30" stroke-opacity=".55"/><path d="M0 -26A30 30 0 0 1 0 26A30 30 0 0 1 0 -26Z" fill="currentColor" fill-opacity=".35" class="mi-pulse"/></g></svg><b>2 of 22</b><span>issues found by both real players and blind AI playtest agents; each side caught problems the other missed</span></div>
-        <ul class="subs">
-          <li><span>First commit to submission</span><b class="nw">3.5 weeks</b></li>
-          <li><span>Automated tests</span><b class="nw">130</b></li>
-          <li><span>Download to start playing</span><b class="nw">about 2 MB</b></li>
-          <li><span>Endings</span><b class="nw">3</b></li>
-        </ul>
-        <p class="art-desc">Two players hold two halves of one gift. Aster hums the notes she hears in the valley; Rowan weaves living roots into bridges and gates, but only while a note is sounding, so every puzzle needs both. Co-op runs peer to peer over WebRTC with no game server, on one deterministic simulation shared with solo play. It picks a quality tier from the GPU and memory, lowers resolution when frames run long, and plays with keyboard, touch or a controller.</p>
-        <div class="demos demos-one" data-title="Eldervale">
-          <button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/eldervale-demo-hd" data-url="https://eldervale-game.netlify.app" data-kind="Tour of the game" data-link="Play Eldervale" data-note="Screenshots from the live game, opening on the key art: co-op humming and weaving, the cliff stair, a puzzle ring, the Field Journal and dusk. Open the game to play it." aria-label="See the Eldervale tour">
-            <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/eldervale-poster.webp" width="960" height="540">
-              <source src="assets/video/eldervale-loop.mp4" type="video/mp4">
-              <source src="assets/video/eldervale-loop.webm" type="video/webm">
-            </video>
-            <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Play now</span>
-          </button>
-          <p class="demo-credit">Screenshots from the live game: co-op humming and weaving, the cliff stair, a puzzle ring, the Field Journal and dusk.</p>
+        <div class="art-a">
+          <div class="art-top"><span class="el el-hydro">Game dev · Multiplayer</span></div>
+          <h3>Eldervale</h3>
+          <p class="art-sub">A cozy 3D co-op mystery that runs in the browser, built for Handshake's "Create a Multiplayer Game" challenge · October 2026</p>
+          <p class="art-desc">Two players hold two halves of one gift. Aster hums the notes she hears in the valley; Rowan weaves living roots into bridges and gates, but only while a note is sounding, so every puzzle needs both. Co-op runs peer to peer over WebRTC with no game server, on one deterministic simulation shared with solo play. It picks a quality tier from the GPU and memory, lowers resolution when frames run long, and plays with keyboard, touch or a controller.</p>
+          <div class="demos demos-one" data-title="Eldervale">
+            <button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/eldervale-demo-hd" data-url="https://eldervale-game.netlify.app" data-kind="Tour of the game" data-link="Play Eldervale" data-note="Screenshots from the live game, opening on the key art: co-op humming and weaving, the cliff stair, a puzzle ring, the Field Journal and dusk. Open the game to play it." aria-label="See the Eldervale tour">
+              <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/eldervale-poster.webp" width="960" height="540">
+                <source src="assets/video/eldervale-loop.mp4" type="video/mp4">
+                <source src="assets/video/eldervale-loop.webm" type="video/webm">
+              </video>
+              <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Play now</span>
+            </button>
+            <p class="demo-credit">Screenshots from the live game: co-op humming and weaving, the cliff stair, a puzzle ring, the Field Journal and dusk.</p>
+          </div>
         </div>
-        <div class="art-side">
-          <p class="flow"><span>Three.js</span><span>TypeScript</span><span>WebRTC</span></p>
-          <div class="art-links">
-            <a class="text-link cta cta-play" href="https://eldervale-game.netlify.app" target="_blank" rel="noopener"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Play in browser <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://github.com/MukulRay1603/eldervale" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="text-link" href="journal.html">Journal posts <span class="arrow" aria-hidden="true">→</span></a>
+        <div class="art-b">
+          <figure class="art-banner"><img src="assets/images/eldervale-banner.webp" width="1920" height="567" alt="Eldervale name card: Browser game, play now. A cozy two-player mystery: one of you sings, the other shapes. Beside it, the game's title screen over the valley." loading="lazy" decoding="async"></figure>
+          <div class="main-stat"><svg class="mi" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="-15" r="30" stroke-opacity=".55"/><circle cx="15" r="30" stroke-opacity=".55"/><path d="M0 -26A30 30 0 0 1 0 26A30 30 0 0 1 0 -26Z" fill="currentColor" fill-opacity=".35" class="mi-pulse"/></g></svg><b>2 of 22</b><span>issues found by both real players and blind AI playtest agents; each side caught problems the other missed</span></div>
+          <ul class="subs">
+            <li><span>First commit to submission</span><b class="nw">3.5 weeks</b></li>
+            <li><span>Automated tests</span><b class="nw">130</b></li>
+            <li><span>Download to start playing</span><b class="nw">about 2 MB</b></li>
+            <li><span>Endings</span><b class="nw">3</b></li>
+          </ul>
+          <div class="art-side">
+            <p class="flow"><span>Three.js</span><span>TypeScript</span><span>WebRTC</span></p>
+            <div class="art-links">
+              <a class="text-link cta cta-play" href="https://eldervale-game.netlify.app" target="_blank" rel="noopener"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Play in browser <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/MukulRay1603/eldervale" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="text-link" href="journal.html">Journal posts <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
           </div>
         </div>
       </div>

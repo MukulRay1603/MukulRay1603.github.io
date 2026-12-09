@@ -299,6 +299,8 @@ document.documentElement.classList.add('ready');
     var onMode = function () { fitStage(); if (portrait.matches) stageEl.scrollTo({ left: panels[cur].offsetLeft - panels[0].offsetLeft }); };
     if (portrait.addEventListener) portrait.addEventListener('change', onMode); else portrait.addListener(onMode);
     addEventListener('resize', function () { if (portrait.matches) fitStage(); });
+    /* a card can grow after it is shown (fonts, images), so the phone carousel follows its height */
+    if (window.ResizeObserver) { var ro = new ResizeObserver(function () { if (portrait.matches) fitStage(); }); panels.forEach(function (p) { ro.observe(p); }); }
   })();
   if (pager && pages > 1) {
     pager.hidden = false;
