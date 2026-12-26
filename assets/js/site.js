@@ -225,6 +225,7 @@
     { g: 'Navigate', t: 'Experience', run: go(home('#experience')) },
     { g: 'Navigate', t: 'Education and leadership', run: go(home('#education')) },
     { g: 'Navigate', t: 'Skills', run: go(home('#skills')) },
+    { g: 'Navigate', t: 'Beyond code', run: go(home('#beyond')) },
     { g: 'Navigate', t: 'Contact', run: go(home('#contact')) },
     { g: 'Navigate', t: onHome ? 'Journal' : 'Home', run: go(onHome ? 'journal.html' : 'index.html') }
   ];

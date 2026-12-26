@@ -99,7 +99,7 @@
     doc.querySelectorAll('.stage > .art').forEach(function (p) {
       var id = +p.id.replace('proj-', ''), tab = doc.getElementById('tab-' + id), name = txt(tab.querySelector('.rail-name'));
       function a(el, t, w) { add(name, id, '#' + SLUG[id], el, t, w); }
-      p.querySelectorAll('.why p, .hook').forEach(function (el) { sentences(el, 'b:first-child').forEach(function (t) { a(el, t, 5); }); });
+      p.querySelectorAll('.why p').forEach(function (el) { sentences(el, 'b:first-child').forEach(function (t) { a(el, t, 5); }); });
       p.querySelectorAll('.art-sub').forEach(function (el) { a(el, txt(el), 4); });
       p.querySelectorAll('.main-stat').forEach(function (el) { a(el, txt(el.querySelector('b')) + ' ' + txt(el.querySelector('span')), 4); });
       p.querySelectorAll('.subs li').forEach(function (el) { var s = el.querySelector('span'), b = el.querySelector('b'); a(el, s && b ? txt(s) + ': ' + txt(b) : txt(el), 3); });
@@ -117,6 +117,7 @@
     doc.querySelectorAll('#education .talent').forEach(function (el) { add('Education & leadership', null, '#education', el, txt(el.querySelector('h3')) + '. ' + txt(el.querySelector('p')), -9, false, /^(M\.S|B\.Tech|Cert)/.test(txt(el.querySelector('h3')))); });
     soft('About me', '#top', doc.querySelector('.hero .role')); sentences(doc.querySelector('.hero .lede')).forEach(function (t) { soft('About me', '#top', doc.querySelector('.hero .lede'), t); });
     doc.querySelectorAll('.proof li').forEach(function (el) { soft('Highlights', '#highlights', el, txt(el.querySelector('b')) + ': ' + txt(el.querySelector('span'))); });
+    doc.querySelectorAll('#beyond .hobby').forEach(function (el) { var h = el.querySelector('h3'); soft('Beyond code', '#beyond', h, h.firstChild.textContent.trim() + '. ' + txt(el.querySelector('p'))); });
     doc.querySelectorAll('.contact-lede').forEach(function (el) { sentences(el).forEach(function (t) { soft('Contact', '#contact', el, t); }); });
     items = [].concat.apply([], [].map.call(doc.querySelectorAll('#skills .talent p'), function (p) { return txt(p).split(', '); }));
     listed = items.join(', ');
@@ -162,14 +163,17 @@
         window.openProject(l.tab); /* on phones go straight to the card, not past every card on the way */
         st.scrollTo({ left: document.getElementById('proj-' + l.tab).offsetLeft - st.firstElementChild.offsetLeft, behavior: 'instant' });
       }
+      var hobby = l.el.closest('.hobby'); if (hobby) hobby.click(); /* turns the carousel to that card */
+      st.classList.add('jump'); /* the details open at once, so the line is already in its place */
       for (var d = l.el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
       if (window.fitStage) { st.style.transition = 'none'; window.fitStage(); }
+      void l.el.offsetHeight;
       requestAnimationFrame(function () {
         l.el.tabIndex = -1; l.el.focus({ preventScroll: true });
         l.el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         var io = new IntersectionObserver(function (e) {
           if (!e[0].isIntersecting) return;
-          io.disconnect(); st.style.transition = ''; l.el.classList.add('found'); setTimeout(function () { l.el.classList.remove('found'); }, 2600);
+          io.disconnect(); st.style.transition = ''; st.classList.remove('jump'); l.el.classList.add('found'); setTimeout(function () { l.el.classList.remove('found'); }, 2600);
         }, { threshold: 0.6 });
         l.el.classList.remove('found'); io.observe(l.el);
       });
@@ -260,17 +264,22 @@
     } catch (e) {}
     /* a skill that a project proves becomes a button that shows the proof */
     var any = false;
+    var n0 = 0, box = document.querySelector('#skills .talents'), tip = document.createElement('p'), idle = 'Lit skills have proof on this page. Point at one to see where, or pick it to read the line.';
     document.querySelectorAll('#skills .talent p').forEach(function (p) {
       var parts = txt(p).split(', '); p.textContent = '';
       parts.forEach(function (s, i) {
-        var t = pick(s)[0], end = i < parts.length - 1 ? ',' : '';
-        if (t && proof(t[2] || t[1], 1).length) {
-          var w = document.createElement('span'), b = document.createElement('button'); w.className = 'sk-w'; b.type = 'button'; b.className = 'sk'; b.dataset.q = s; b.textContent = s;
-          w.appendChild(b); w.appendChild(document.createTextNode(end)); p.appendChild(w); any = true;
-        } else p.appendChild(document.createTextNode(s + end));
-        if (end) p.appendChild(document.createTextNode(' '));
+        var t = pick(s)[0], got = t ? proof(t[2] || t[1], 3) : [], c = document.createElement(got.length ? 'button' : 'span');
+        c.className = 'chip'; c.textContent = s; c.style.setProperty('--n', n0++);
+        if (got.length) { c.type = 'button'; c.classList.add('sk'); c.dataset.q = s; c.dataset.in = got.map(function (r) { return r.l.src; }).join(', '); any = true; }
+        p.appendChild(c); if (i < parts.length - 1) { var sep = document.createElement('span'); sep.className = 'sr-only'; sep.textContent = ', '; p.appendChild(sep); }
       });
     });
+    /* pointing at a lit skill names the projects behind it, in a line that never moves the page */
+    if (box && any) {
+      tip.className = 'sk-line'; tip.setAttribute('aria-hidden', 'true'); tip.textContent = idle; box.appendChild(tip);
+      var say = function (e) { var c = e.target.closest && e.target.closest('.sk'); if (!c) { tip.textContent = idle; return; } tip.innerHTML = '<b></b> <span></span>'; tip.firstChild.textContent = c.dataset.q; tip.lastChild.textContent = 'used in ' + c.dataset.in; };
+      box.addEventListener('pointerover', say); box.addEventListener('pointerleave', say); box.addEventListener('focusin', say);
+    }
     var n = document.getElementById('skillsNote'); if (n && any) n.hidden = false;
   });
 })();

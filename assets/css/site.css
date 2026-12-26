@@ -342,6 +342,12 @@ dialog.cv::before{content:"";position:absolute;inset:0;border-radius:inherit;pad
 .lean .layers,.lean .motes,.lean .rays,.lean .shimmer,.lean .orbit,.lean .cosmos .st2,.lean .cosmos .st3,.lean .cosmos .shoot,.lean .spot{display:none}
 .lean *,.lean *::before,.lean *::after{animation:none!important}
 .lean .nav,.lean .nav-links,.lean .nav.is-scrolled{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ─── one fluid scale for every screen: type, side padding, card padding and gaps grow together, with no jumps ───
+   16px base on phones and laptops, then it grows gently to a 4K screen. Percentages keep the visitor's own text size. */
+html{font-size:clamp(100%,62% + .42vw,165%)}
+:root{--wrap:94rem;--gut:clamp(1rem,.35rem + 2.9vw,4.5rem);
+  --sec:clamp(3.25rem,2rem + 4.6vw,7rem);--pad:clamp(1.05rem,.7rem + 1.15vw,2.1rem);--gap:clamp(.85rem,.5rem + 1.1vw,1.9rem)}
 /* ─── search with proof ─── */
 .tg-s svg{width:17px;height:17px;color:var(--gold-hi)}
 .m-only{display:none}
@@ -350,10 +356,6 @@ dialog.cv::before{content:"";position:absolute;inset:0;border-radius:inherit;pad
 .finder span{flex:1;min-width:0}
 .finder kbd{font:600 .74rem/1 var(--sans,inherit);padding:.35rem .5rem;border:1px solid var(--line);border-radius:7px;color:var(--faint)}
 .finder:hover,.finder:focus-visible{border-color:var(--gold);color:var(--text)}
-.sk{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:rgba(var(--g),.5);text-decoration-thickness:1px;text-underline-offset:.28em;transition:color .2s,text-decoration-color .2s}
-.sk:hover,.sk:focus-visible{color:var(--gold-hi);text-decoration-color:currentColor}
-.sk-w{white-space:nowrap}
-@media (max-width:360px){.sk-w{white-space:normal}}
 .cmdk-in input{min-width:0}
 .cmdk-x{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-.5rem -.6rem -.5rem 0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}
 .cmdk-x svg{width:18px;height:18px}

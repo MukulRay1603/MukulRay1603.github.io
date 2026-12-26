@@ -20,6 +20,7 @@ if (window.top !== window.self) {
   else if (touch || cores <= 4 || mem <= 4) spec = 'medium';
   if (mm('(prefers-reduced-motion: reduce)') && ORDER.indexOf(spec) > 1) spec = 'light';
   var learned = null; try { learned = sessionStorage.getItem('mr-tier'); } catch (e) {}
+  if (spec === 'high' && ORDER.indexOf(learned) < 2) learned = null; /* a capable computer never drops to the still version by itself */
   apply(forced || (learned && ORDER.indexOf(learned) > -1 && ORDER.indexOf(learned) < ORDER.indexOf(spec) ? learned : spec));
   window.mrTier = {
     order: ORDER, spec: spec, forced: !!forced,
