@@ -230,7 +230,7 @@
   ];
   projects.forEach(function (name, i) {
     items.push({ g: 'Projects', t: name, hint: 'project', run: function () {
-      if (!onHome) { location.href = 'index.html#projects'; return; }
+      if (!onHome) { location.href = 'index.html#' + (finder ? finder.slug(i) : 'projects'); return; }
       var tab = document.getElementById('tab-' + i);
       document.getElementById('projects').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
       if (tab) tab.click();
@@ -280,7 +280,8 @@
       html += '<div class="cmdk-item" role="option" id="cmdk-' + i + '" data-i="' + i + '" aria-selected="' + (i === active) + '"><span>' + it.t + '</span>' + (it.hint ? '<small>' + it.hint + '</small>' : '') + (it.d ? '<p>' + it.d + '</p>' : '') + '</div>';
     });
     list.innerHTML = html || '<p class="cmdk-empty">' + (found === null ? 'Loading…' : long ? 'No skills recognised in that text. Try a single skill, such as RAG.' : 'Nothing on this page for that. Try a related skill, or email me.') + '</p>';
-    status.textContent = raw ? shown.length + (shown.length === 1 ? ' result' : ' results') : '';
+    if (found && found.note && html) list.insertAdjacentHTML('afterbegin', '<p class="cmdk-note">' + found.note + '</p>');
+    status.textContent = found && found.note ? list.querySelector('.cmdk-note').textContent : raw ? shown.length + (shown.length === 1 ? ' result' : ' results') : '';
     input.setAttribute('aria-activedescendant', shown.length ? 'cmdk-' + active : '');
   }
   function move(d) {
@@ -328,6 +329,9 @@
     var p = e.target.closest('[data-for]'); if (p) document.getElementById(p.dataset.for).click();
   });
   if (/Mac|iPhone|iPad/.test(navigator.platform || '')) document.querySelectorAll('.finder kbd').forEach(function (k) { k.textContent = '\u2318 K'; });
+  var shut = document.createElement('button'); shut.type = 'button'; shut.className = 'cmdk-x'; shut.setAttribute('aria-label', 'Close search'); shut.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  shut.addEventListener('click', function () { dlg.close(); }); dlg.querySelector('.cmdk-in').appendChild(shut);
+  if (matchMedia('(max-width: 600px)').matches) input.placeholder = 'Skill or job description';
 
 
   /* ─── gold cursor: dot + trailing ring (fine pointers, full tier) ─── */

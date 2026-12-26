@@ -185,6 +185,7 @@ document.documentElement.classList.add('ready');
   var cur = 0;
   function step(from, d) { return (from + d + tabs.length) % tabs.length; } /* wraps round */
   var portrait = window.matchMedia('(max-width: 860px) and (orientation: portrait)'), stageEl = arc.querySelector('.stage'), mCount = null, mDots = [], mNext = null, mNav = null;
+  window.fitStage = fitStage;
   function fitStage() { stageEl.style.height = portrait.matches ? panels[cur].offsetHeight + 'px' : ''; }
   function show(i, moveFocus, fromScroll) {
     i = (i + tabs.length) % tabs.length; var prev = cur; cur = i;

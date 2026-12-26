@@ -498,10 +498,10 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
 .work{padding:1.3rem 1.4rem .7rem}
 .work .card-lbl{margin-bottom:.35rem}
 .work li+li{border-top:1px solid var(--line)}
-.work a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .9rem;align-items:baseline;padding:.72rem 0;color:var(--text);text-decoration:none}
+.work a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.15rem .9rem;align-items:baseline;padding:.72rem 0;color:var(--text);text-decoration:none}
 .work b{font:700 1rem/1.25 var(--serif);color:var(--title);transition:color .2s}
 .work em{font-style:normal;font-size:.84rem;font-weight:700;color:var(--c)}
-.work span{grid-column:1/-1;font-size:.88rem;line-height:1.4;color:var(--muted)}
+.work span{flex:0 0 100%;font-size:.88rem;line-height:1.4;color:var(--muted)}
 .work a:hover b,.work a:focus-visible b{color:var(--gold-hi)}
 .proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(2rem,5vw,4.5rem);padding-block:clamp(2.25rem,4vw,3.25rem);border-block:1px solid var(--line-2)}
 .proof b{display:block;font:700 clamp(1.5rem,2.4vw,2.1rem)/1.15 var(--serif);font-variant-numeric:lining-nums;color:var(--gold-hi)}
@@ -567,7 +567,7 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
 }
 @media (min-width:1101px){
   .hero-grid{grid-template-columns:minmax(0,1.12fr) auto minmax(0,1fr);gap:clamp(1.5rem,2.6vw,3rem)}
-  .hero .role{white-space:nowrap}
+  .hero .role{white-space:nowrap;font-size:min(1.3rem,1.62vw)}
 }
 .hero-grid{position:relative}
 @media (min-width:1360px){:root{--wrap:78rem}}
@@ -592,11 +592,26 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
 @media (min-width:1101px){.motes,.l-orbs{-webkit-mask-image:linear-gradient(90deg,transparent 34%,#000 46%);mask-image:linear-gradient(90deg,transparent 34%,#000 46%)}}
 @media (max-width:700px){
   .hero-grid>.hero-photo{position:absolute;top:0;right:0;animation:none}
-  .hero .portrait{width:clamp(5.4rem,29vw,8rem);height:clamp(5.4rem,29vw,8rem);margin:.5rem}
+  .hero .portrait{width:clamp(86px,29vw,128px);height:clamp(86px,29vw,128px);margin:8px}
+  .hero h1{font-size:min(2.3rem,11vw)}.hero .status i{flex:none}.hero .status{max-width:calc(100% - 29vw - 24px)}
   .hero .l-rune,.hero .figure{display:none}
   .hero .hero-cta{margin-top:1.4rem}
 }
 @media (pointer:coarse){.nav-cta,.m-next,.older summary{min-height:44px;display:inline-flex;align-items:center}.m-chip{min-height:44px}.footer-links a{display:inline-flex;align-items:center;min-height:44px}}
+/* the three proofs share the first screen with the hero */
+@media (min-width:1000px) and (min-height:720px){.hero{min-height:calc(100svh - 13.25rem)}.proof{padding-block:1.7rem 2rem}.proof span{margin-top:.35rem;line-height:1.5}}
+@media (min-width:1000px) and (max-height:840px){.hero{padding-block:2rem}}
+/* the constellation starts after the name, and shooting stars stay clear of it */
+@media (min-width:1101px){.hero .figure{-webkit-mask-image:linear-gradient(90deg,transparent 57%,#000 66%);mask-image:linear-gradient(90deg,transparent 57%,#000 66%)}
+  /* no stars behind the intro text, where a dot can read as punctuation */
+  .cosmos{-webkit-mask-image:radial-gradient(24rem 19rem at calc(50% - 22rem) 50%,transparent 78%,#000 100%);mask-image:radial-gradient(24rem 19rem at calc(50% - 22rem) 50%,transparent 78%,#000 100%)}}
+.proof a{white-space:nowrap}
+:root[data-theme="light"] .el:not([class*="el-"]){color:#7a5719}
+/* picking a project: a gold thread runs from the list to the panel */
+@media (min-width:1100px){.rail-col .rail{overflow:visible}.rail-col .rail-item{overflow:visible}
+  .rail-item::after{content:"";position:absolute;left:100%;top:50%;width:clamp(1.25rem,3vw,2.5rem);height:1px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 35%,transparent));transform:scaleX(0);transform-origin:0 50%;opacity:0;pointer-events:none}
+  .rail-item[aria-selected="true"]::after{transform:none;opacity:.75;transition:transform .36s .12s cubic-bezier(.22,1,.36,1),opacity .12s .12s}
+  .rail:hover .rail-item:not(:hover):not([aria-selected="true"]){opacity:.62}.rail-item{transition:background .25s,border-color .25s,opacity .15s}}
 @media (max-width:860px){.proof{grid-template-columns:1fr;gap:1rem}}
 @media (min-width:701px) and (max-width:1100px){.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.hero-grid>:first-child{grid-column:1}.hero-grid>.work{grid-column:2;grid-row:1/span 2;align-self:start}.hero-grid>.hero-photo{grid-column:1;grid-row:2}}
 .xp-main{grid-template-columns:1fr}.xp-main .bullets{max-width:56rem}
@@ -744,7 +759,7 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
 </section>
 
 <div class="wrap">
-    <ul class="proof reveal" aria-label="Highlights">
+    <ul class="proof reveal" id="highlights" aria-label="Highlights">
       <li><b>1st place</b><span>PharmaChain, UMD Smith Agentic AI Challenge 2026, team of five, $4K prize</span></li>
       <li><b>3× faster</b><span>Production question answering at BeeBox Studios, 185 → 62 ms P95</span></li>
       <li><b>IEEE published</b><span>Voice-driven panoramic VR, IDCIoT 2024. <a href="https://ieeexplore.ieee.org/document/10467441" target="_blank" rel="noopener">Read the paper</a></span></li>
@@ -1042,7 +1057,8 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
         <ul class="bullets">
           <li>Built a <b>transformer-based question-answering system</b> for a 100-page XR corpus, reaching <b>83.2% F1</b> and <b>71.8% Exact Match</b>.</li>
           <li>Cut inference latency <b>3× (185 → 62 ms P95)</b> with ONNX export and INT8 quantization; shipped with Docker and GitHub Actions CI/CD to AWS EC2.</li>
-          <li>As the only ML engineer on the team, supported six production releases, and delivered multi-peer WebRTC streaming a day ahead of a four-day client deadline.</li>
+          <li>As the only ML engineer on the team, connected Python inference to the Unity/C# client and, with a DevOps teammate, deployed it in two of six production releases.</li>
+          <li>Delivered multi-peer WebRTC streaming a day ahead of a four-day client deadline.</li>
         </ul>
       </div>
     </article>
@@ -1058,6 +1074,7 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
       <li class="talent"><span class="when">2024 – 2026</span><div><h3>M.S. Applied Machine Learning</h3><p>University of Maryland, College Park. Deep learning, generative AI, NLP, computer vision, cloud computing.</p></div></li>
       <li class="talent"><span class="when">2020 – 2024</span><div><h3>B.Tech. AI and Data Science</h3><p>SRM Easwari Engineering College, Chennai. Head of Operations for the department: ran symposiums for 100+ participants.</p></div></li>
       <li class="talent"><span class="when">2025 – 2026</span><div><h3>Climbing Wall Supervisor</h3><p>UMD Campus Recreation. Promoted from staff to supervisor within 6 months; led shift teams of 4–6.</p></div></li>
+      <li class="talent"><span class="when">Coursera</span><div><h3>Certificates</h3><p>IBM Data Science Professional Certificate. UC San Diego Data Structures &amp; Algorithms.</p></div></li>
     </ul>
   </div>
 </section>
