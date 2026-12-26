@@ -314,7 +314,7 @@ document.documentElement.classList.add('ready');
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   var els = [].slice.call(document.querySelectorAll('.main-stat b, .proof b'));
   /* the number rises into place; it is never shown with a wrong value on the way */
-  function run(el) { el.classList.remove('rise'); void el.offsetWidth; el.classList.add('rise'); }
+  function run(el) { el.classList.remove('num-in'); void el.offsetWidth; el.classList.add('num-in'); }
   window.countUp = run;
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting && !e.target.closest('[inert]')) { run(e.target); io.unobserve(e.target); } });
