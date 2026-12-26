@@ -622,6 +622,9 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
   @keyframes pxIn{from{opacity:0;transform:translateX(1.1rem)}to{opacity:1;transform:none}}
 }
 .num-in{animation:numIn .7s cubic-bezier(.22,1,.36,1)}
+/* the three proofs are readable from the first frame; a shine passes over them once */
+.proof .num-in{color:transparent;background:linear-gradient(100deg,var(--gold-hi) 42%,var(--text) 50%,var(--gold-hi) 58%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 1.3s .15s cubic-bezier(.4,0,.2,1) backwards}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
 @keyframes numIn{from{clip-path:inset(0 0 100% 0);transform:translateY(60%)}to{clip-path:inset(-10% 0 -10% 0);transform:none}}
 /* the published paper */
 .pic .paper{display:grid;place-items:center;background:radial-gradient(circle at 50% 120%,color-mix(in srgb,var(--c) 34%,#0d1222),#0d1222 70%)}

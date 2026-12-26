@@ -353,7 +353,7 @@ html{font-size:clamp(100%,62% + .42vw,165%)}
 .m-only{display:none}
 .finder{display:flex;align-items:center;gap:.75rem;width:min(26rem,100%);min-height:48px;padding:0 1rem;border:1px solid var(--line-2);border-radius:999px;background:rgba(var(--ink),.55);color:var(--muted);font:inherit;font-size:.95rem;text-align:left;cursor:pointer;transition:border-color .25s,color .25s}
 .finder svg{width:18px;height:18px;flex:none;color:var(--gold)}
-.finder span{flex:1;min-width:0}
+.finder span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(.84rem,3.85vw,1em)}
 .finder kbd{font:600 .74rem/1 var(--sans,inherit);padding:.35rem .5rem;border:1px solid var(--line);border-radius:7px;color:var(--faint)}
 .finder:hover,.finder:focus-visible{border-color:var(--gold);color:var(--text)}
 .cmdk-in input{min-width:0}
