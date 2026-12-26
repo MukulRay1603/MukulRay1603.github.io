@@ -18,6 +18,7 @@
 <link rel="preload" href="assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/search.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 <script src="assets/js/head.js"></script>
 <style>
@@ -89,6 +90,7 @@ dialog.read[open]{animation:pop .25s ease}
 .c-prev{left:.6rem}.c-next{right:.6rem}
 
 @media (max-width:700px){.posts{grid-template-columns:1fr}}
+@media (min-width:1360px){:root{--wrap:78rem}}
 </style>
 </head>
 <body>
@@ -106,15 +108,16 @@ dialog.read[open]{animation:pop .25s ease}
         <li class="nav-ind" aria-hidden="true"></li>
         <li><a href="index.html#projects">Projects</a></li>
         <li><a href="index.html#experience">Experience</a></li>
-        <li><a href="index.html#education">Education</a></li>
         <li><a href="index.html#skills">Skills</a></li>
-        <li><a href="index.html#beyond">Beyond</a></li>
         <li><a href="index.html#contact">Contact</a></li>
         <li><a href="journal.html" aria-current="page">Journal</a></li>
+        <li class="m-only"><button type="button" data-for="themeBtn">Change the sky</button></li>
+        <li class="m-only"><button type="button" data-for="soundBtn">Ambient sound</button></li>
       </ul>
     </nav>
     <div class="nav-tools">
       <a class="nav-cta" href="assets/Mukul_Rayana_Resume.pdf" target="_blank" rel="noopener">Resumé</a>
+      <button class="tg tg-s" type="button" id="searchBtn" data-search aria-label="Search skills and projects"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></svg></button>
       <button class="tg" type="button" id="themeBtn" aria-label="Change the sky"><span class="tg-orb" aria-hidden="true"></span></button>
       <button class="tg" type="button" id="soundBtn" aria-label="Turn ambient sound on" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
     </div>

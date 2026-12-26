@@ -10,7 +10,11 @@
     var toggle = document.getElementById('navToggle'), links = document.getElementById('navLinks');
     if (!toggle || !links) return;
     var setMenu = function (open) { toggle.setAttribute('aria-expanded', String(open)); links.classList.toggle('is-open', open); };
-    toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
+    toggle.addEventListener('click', function () {
+    var open = toggle.getAttribute('aria-expanded') !== 'true'; setMenu(open);
+    if (open) links.querySelector('a').focus();
+  });
+  document.querySelector('.nav').addEventListener('focusout', function (e) { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
     document.addEventListener('click', function (e) {
       if (toggle.getAttribute('aria-expanded') === 'true' && !e.target.closest('.nav')) { e.preventDefault(); e.stopPropagation(); setMenu(false); }
@@ -31,6 +35,7 @@
   /* ─── email: assembled at runtime so scrapers reading the HTML never see it ─── */
   var MAIL = ['ai.mukulray', 'gmail.com'].join(String.fromCharCode(64));
   document.querySelectorAll('[data-mail]').forEach(function (a) { a.href = 'mailto:' + MAIL; });
+  var contactMail = document.querySelector('#contact [data-mail]'); if (contactMail) contactMail.textContent = MAIL;
   window.copyEmail = function () {
     if (navigator.clipboard) navigator.clipboard.writeText(MAIL).then(function () { toast('Email copied: ' + MAIL); }, function () { location.href = 'mailto:' + MAIL; });
     else location.href = 'mailto:' + MAIL;
@@ -150,7 +155,7 @@
      allow audio after an interaction, so resume on the first click or key press */
   var wantSound = false;
   try { wantSound = sessionStorage.getItem('mr-sound') === 'on'; } catch (e) {}
-  if (wantSound) {
+  if (wantSound && soundBtn) {
     if (soundBtn) { soundBtn.setAttribute('aria-pressed', 'true'); soundBtn.setAttribute('aria-label', 'Ambient sound paused; it resumes on your next click or key press'); }
     var kick = function (e) {
       if (soundBtn && soundBtn.contains(e.target)) return; /* the button handles itself */
@@ -214,13 +219,12 @@
     else location.href = href;
   }; };
   var open = function (url) { return function () { window.open(url, '_blank', 'noopener'); }; };
-  var projects = ['PharmaChain', 'Irminsul', 'RECON', 'Nemesis', 'VR Generation', 'DocPilot', 'EmpathRAG', 'Promise Ledger'];
+  var projects = ['PharmaChain', 'Irminsul', 'RECON', 'Nemesis', 'VR Generation', 'DocPilot', 'EmpathRAG', 'Promise Ledger', 'Eldervale'];
   var items = [
     { g: 'Navigate', t: 'Projects', run: go(home('#projects')) },
     { g: 'Navigate', t: 'Experience', run: go(home('#experience')) },
-    { g: 'Navigate', t: 'Education', run: go(home('#education')) },
+    { g: 'Navigate', t: 'Education and leadership', run: go(home('#education')) },
     { g: 'Navigate', t: 'Skills', run: go(home('#skills')) },
-    { g: 'Navigate', t: 'Beyond code', run: go(home('#beyond')) },
     { g: 'Navigate', t: 'Contact', run: go(home('#contact')) },
     { g: 'Navigate', t: onHome ? 'Journal' : 'Home', run: go(onHome ? 'journal.html' : 'index.html') }
   ];
@@ -252,26 +256,31 @@
 
   var dlg = document.createElement('dialog');
   dlg.className = 'cmdk';
-  dlg.setAttribute('aria-label', 'Command palette');
+  dlg.setAttribute('aria-label', 'Search');
   dlg.innerHTML =
     '<div class="cmdk-in"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></svg>' +
-    '<input type="text" role="combobox" aria-expanded="true" aria-controls="cmdkList" aria-autocomplete="list" placeholder="Jump to a section, project or link…" autocomplete="off" spellcheck="false"></div>' +
+    '<input type="text" role="combobox" aria-expanded="true" aria-controls="cmdkList" aria-autocomplete="list" placeholder="Search a skill, or paste a job description" autocomplete="off" spellcheck="false"></div>' +
+    '<div class="cmdk-try"><p>Try</p>' + ['RAG', 'LangGraph', 'LLM evaluation', 'Reinforcement learning', 'AWS', 'FastAPI'].map(function (q) { return '<button type="button" data-q="' + q + '">' + q + '</button>'; }).join('') + '</div><p class="sr-only" role="status"></p>' +
     '<div class="cmdk-list" id="cmdkList" role="listbox" aria-label="Results"></div>' +
-    '<div class="cmdk-foot" aria-hidden="true"><span>↑↓ move</span><span>Enter open</span><span>Esc close</span></div>';
+    '<div class="cmdk-foot" aria-hidden="true"><span>↑↓ move</span><span>Enter open</span><span>Esc close</span><span class="cmdk-priv">Runs in your browser. Nothing is sent.</span></div>';
   document.body.appendChild(dlg);
   var input = dlg.querySelector('input'), list = dlg.querySelector('.cmdk-list');
   var shown = [], active = 0;
 
+  var status = dlg.querySelector('[role="status"]'), tries = dlg.querySelector('.cmdk-try'), finder = window.mrFind;
+  function plain(x) { return x.toLowerCase().replace(/é/g, 'e'); }
   function render() {
-    var q = input.value.trim().toLowerCase();
-    shown = items.filter(function (it) { return !q || (it.t + ' ' + it.g).toLowerCase().indexOf(q) > -1; });
+    var raw = input.value.trim(), q = raw.toLowerCase(), found = raw && finder ? finder.find(raw) : [], long = finder && finder.isJob(raw);
+    tries.hidden = !!raw;
+    shown = (found || []).concat(long ? [] : items.filter(function (it) { return !q || plain(it.t + ' ' + it.g).indexOf(plain(q)) > -1; }));
     active = Math.min(active, Math.max(0, shown.length - 1));
     var html = '', last = '';
     shown.forEach(function (it, i) {
       if (it.g !== last) { html += '<div class="cmdk-group" role="presentation">' + it.g + '</div>'; last = it.g; }
-      html += '<div class="cmdk-item" role="option" id="cmdk-' + i + '" data-i="' + i + '" aria-selected="' + (i === active) + '"><span>' + it.t + '</span>' + (it.hint ? '<small>' + it.hint + '</small>' : '') + '</div>';
+      html += '<div class="cmdk-item" role="option" id="cmdk-' + i + '" data-i="' + i + '" aria-selected="' + (i === active) + '"><span>' + it.t + '</span>' + (it.hint ? '<small>' + it.hint + '</small>' : '') + (it.d ? '<p>' + it.d + '</p>' : '') + '</div>';
     });
-    list.innerHTML = html || '<p class="cmdk-empty">No matches</p>';
+    list.innerHTML = html || '<p class="cmdk-empty">' + (found === null ? 'Loading…' : long ? 'No skills recognised in that text. Try a single skill, such as RAG.' : 'Nothing on this page for that. Try a related skill, or email me.') + '</p>';
+    status.textContent = raw ? shown.length + (shown.length === 1 ? ' result' : ' results') : '';
     input.setAttribute('aria-activedescendant', shown.length ? 'cmdk-' + active : '');
   }
   function move(d) {
@@ -283,9 +292,11 @@
     input.setAttribute('aria-activedescendant', 'cmdk-' + active);
   }
   function runActive() { var it = shown[active]; if (!it) return; dlg.close(); it.run(); }
-  function openPalette() {
+  function openPalette(e) {
     if (dlg.open) return;
-    input.value = ''; active = 0; render();
+    if (finder) finder.load(render);
+    var ask = typeof e === 'string' ? e : '';
+    input.value = ask; active = 0; render();
     dlg.showModal(); input.focus();
   }
   input.addEventListener('input', function () { active = 0; render(); });
@@ -305,11 +316,18 @@
     if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); dlg.open ? dlg.close() : openPalette(); }
     else if (e.key === '/' && !typing && !dlg.open) { e.preventDefault(); openPalette(); }
   });
-  var searchBtn = document.getElementById('searchBtn');
-  if (searchBtn) {
-    searchBtn.addEventListener('click', openPalette);
-    if (!/Mac|iPhone|iPad/.test(navigator.platform || '')) { var k = searchBtn.querySelector('kbd'); if (k) k.textContent = 'Ctrl K'; }
-  }
+  /* a pasted job description keeps its words apart when the line breaks go */
+  input.addEventListener('paste', function (e) {
+    var t = (e.clipboardData || window.clipboardData).getData('text'); if (!/[\r\n]/.test(t)) return;
+    e.preventDefault(); input.setRangeText(t.replace(/\s+/g, ' ').trim(), input.selectionStart, input.selectionEnd, 'end'); active = 0; render();
+  });
+  tries.addEventListener('click', function (e) { var b = e.target.closest('[data-q]'); if (b) { input.value = b.dataset.q; active = 0; render(); input.focus(); } });
+  document.addEventListener('click', function (e) {
+    if (dlg.contains(e.target)) return;
+    var b = e.target.closest('[data-search], .sk'); if (b) openPalette(b.dataset.q || '');
+    var p = e.target.closest('[data-for]'); if (p) document.getElementById(p.dataset.for).click();
+  });
+  if (/Mac|iPhone|iPad/.test(navigator.platform || '')) document.querySelectorAll('.finder kbd').forEach(function (k) { k.textContent = '\u2318 K'; });
 
 
   /* ─── gold cursor: dot + trailing ring (fine pointers, full tier) ─── */
