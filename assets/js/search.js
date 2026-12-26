@@ -72,7 +72,7 @@
     doc.querySelectorAll('.stage > .art').forEach(function (p) {
       var id = +p.id.replace('proj-', ''), tab = doc.getElementById('tab-' + id), name = txt(tab.querySelector('.rail-name'));
       function a(el, t, w) { add(name, id, '#' + SLUG[id], el, t, w); }
-      p.querySelectorAll('.why p, .art-desc').forEach(function (el) { sentences(el, 'b:first-child').forEach(function (t) { a(el, t, 5); }); });
+      p.querySelectorAll('.why p, .hook').forEach(function (el) { sentences(el, 'b:first-child').forEach(function (t) { a(el, t, 5); }); });
       p.querySelectorAll('.art-sub').forEach(function (el) { a(el, txt(el), 4); });
       p.querySelectorAll('.main-stat').forEach(function (el) { a(el, txt(el.querySelector('b')) + ' ' + txt(el.querySelector('span')), 4); });
       p.querySelectorAll('.subs li').forEach(function (el) { var s = el.querySelector('span'), b = el.querySelector('b'); a(el, s && b ? txt(s) + ': ' + txt(b) : txt(el), 3); });
@@ -113,7 +113,7 @@
     return function () {
       if (!onHome) { location.href = 'index.html' + l.hash; return; }
       if (l.tab !== null && window.openProject) window.openProject(l.tab);
-      var d = l.el.closest('details'); if (d) d.open = true;
+      for (var d = l.el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
       requestAnimationFrame(function () {
         l.el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         l.el.classList.remove('found'); void l.el.offsetWidth; l.el.classList.add('found');

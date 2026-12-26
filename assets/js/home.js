@@ -313,22 +313,8 @@ document.documentElement.classList.add('ready');
   var root = document.documentElement;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   var els = [].slice.call(document.querySelectorAll('.main-stat b, .proof b'));
-  function run(el) {
-    if (root.classList.contains('lite')) return;
-    var fin = el.dataset.final || (el.dataset.final = el.textContent); /* real value, captured once */
-    var m = fin.match(/\d[\d,]*\.?\d*/);
-    if (!m) return;
-    if (el._cu) cancelAnimationFrame(el._cu);
-    var raw = m[0].replace(/,/g, ''), target = parseFloat(raw), dec = (raw.split('.')[1] || '').length;
-    var pre = fin.slice(0, m.index), post = fin.slice(m.index + m[0].length), t0 = 0, dur = 700;
-    el.style.minWidth = el.offsetWidth + 'px';
-    el._cu = requestAnimationFrame(function step(t) {
-      if (!t0) t0 = t;
-      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = k < 1 ? pre + (target * e).toFixed(dec) + post : fin;
-      if (k < 1) el._cu = requestAnimationFrame(step); else { el._cu = 0; el.style.minWidth = ''; }
-    });
-  }
+  /* the number rises into place; it is never shown with a wrong value on the way */
+  function run(el) { el.classList.remove('rise'); void el.offsetWidth; el.classList.add('rise'); }
   window.countUp = run;
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting && !e.target.closest('[inert]')) { run(e.target); io.unobserve(e.target); } });
@@ -530,7 +516,7 @@ document.documentElement.classList.add('ready');
   var gold = [].slice.call(document.querySelectorAll('.hero h1 span, .foil')), seen = new WeakMap();
   var gio = new IntersectionObserver(function (es) { es.forEach(function (e) { seen.set(e.target, e.isIntersecting); }); }, { threshold: 0.2 });
   gold.forEach(function (g) { gio.observe(g); g.addEventListener('animationend', function () { g.classList.remove('sweep'); }); });
-  function sweep() { if (!calm()) gold.forEach(function (g) { if (seen.get(g)) g.classList.add('sweep'); }); }
+  function sweep() { if (!calm() && !matchMedia('(pointer: coarse)').matches) gold.forEach(function (g) { if (seen.get(g)) g.classList.add('sweep'); }); }
   setTimeout(function () { sweep(); setInterval(sweep, 12000); }, 1500);
   /* stat icons animate for ~9 s when their card comes into view or becomes the active project, then rest */
   var icons = [].slice.call(document.querySelectorAll('.mi')), vis = new WeakMap(), timers = new WeakMap();
