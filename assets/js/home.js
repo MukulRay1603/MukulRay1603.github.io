@@ -506,7 +506,7 @@ document.documentElement.classList.add('ready');
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', function () { body.innerHTML = ''; if (last) last.focus(); sync(); });
   function open(tile, name) {
-    last = tile; body.innerHTML = ''; note.hidden = true; link.hidden = false;
+    last = tile.from || tile; tile.from = null; body.innerHTML = ''; note.hidden = true; link.hidden = false;
     if (tile.dataset.open === 'video') {
       title.innerHTML = name + ' <small>Video' + (tile.dataset.len ? ' · ' + tile.dataset.len : '') + '</small>';
       link.href = 'https://youtu.be/' + tile.dataset.yt; link.innerHTML = 'Watch on YouTube <span aria-hidden="true">↗</span>';
@@ -612,6 +612,7 @@ document.documentElement.classList.add('ready');
     all.push(sync);
   });
   function every() { all.forEach(function (s) { s(); }); }
+  var rm = matchMedia('(prefers-reduced-motion: reduce)'); if (rm.addEventListener) rm.addEventListener('change', every);
   document.addEventListener('visibilitychange', every); document.addEventListener('tierchange', every);
   document.addEventListener('close', every, true); document.addEventListener('click', function () { setTimeout(every, 0); });
   if ('MutationObserver' in window) {
@@ -620,7 +621,7 @@ document.documentElement.classList.add('ready');
   }
   /* "Watch the opening" is the same as pressing the clip */
   document.querySelectorAll('[data-watch]').forEach(function (a) {
-    a.addEventListener('click', function (e) { var t = a.closest('.art').querySelector('.demo-tile[data-hd="' + a.dataset.watch + '"]'); if (t) { e.preventDefault(); t.click(); } });
+    a.addEventListener('click', function (e) { var t = a.closest('.art').querySelector('.demo-tile[data-hd="' + a.dataset.watch + '"]'); if (t && !(e.ctrlKey || e.metaKey || e.shiftKey || e.button)) { e.preventDefault(); t.from = a; t.click(); } });
   });
 })();
 
@@ -641,5 +642,5 @@ document.documentElement.classList.add('ready');
 /* the wide Witness banner opens its project */
 (function () {
   var a = document.querySelector('[data-now]'); if (!a) return;
-  a.addEventListener('click', function (e) { e.preventDefault(); window.openProject(9); history.replaceState(null, '', '#witness'); document.getElementById('projects').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+  a.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); window.openProject(9); var t = document.querySelector('#proj-9 h3'); t.tabIndex = -1; t.focus({ preventScroll: true }); history.replaceState(null, '', '#witness'); document.getElementById('projects').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 })();

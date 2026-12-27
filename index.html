@@ -508,11 +508,13 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
 .paper:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.paper:hover,.paper:focus-visible{transform:none}}
 .art-links .cta-paper .pi{padding:.38rem}
+:root[data-theme="light"] :is(.demo-tag,.skip){color:#fff}
 /* ─── Witness: its name card is a short film from the game, with a still picture underneath ─── */
 .wb{container-type:inline-size;overflow:hidden}
 .wb-in{position:relative;display:block;aspect-ratio:1920/567;overflow:hidden;background:#07080c;color:#f3efe6;isolation:isolate}
 .wb :is(.wb-still,.wb-film){position:absolute;right:0;top:0;width:72%;height:100%;object-fit:cover;object-position:50% 40%;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 48%);mask-image:linear-gradient(90deg,transparent 4%,#000 48%)}
 .wb-film{opacity:0;transition:opacity .8s}.wb.film .wb-film{opacity:1}
+.wb-still{transition:opacity .3s}.wb.film .wb-still{opacity:0;transition-delay:.8s}/* one picture at a time, or the fire shows through the other shots */
 .wb-in::before{content:"";position:absolute;z-index:1;inset:0;background:radial-gradient(60% 90% at 66% 30%,rgba(255,138,48,.2),transparent 70%);opacity:.55;pointer-events:none}
 .wb.run .wb-in::before{animation:wbFire 3.4s ease-in-out infinite}
 @keyframes wbFire{0%,100%{opacity:.5}18%{opacity:.85}31%{opacity:.6}52%{opacity:1}68%{opacity:.65}84%{opacity:.9}}
@@ -523,11 +525,12 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
 .wb-l{max-width:25em;font-size:max(.8rem,1.72cqi);line-height:1.45;color:#c3c0ba}.wb-l b{color:#fff;font-weight:700}
 .wb-b{display:flex;flex-wrap:wrap;gap:.2em .9em;margin-top:1.5cqi;font-size:max(.76rem,1.45cqi);font-weight:600;color:#f0b45c}
 .wb-b i{font-style:normal;white-space:nowrap;transition:opacity .5s,color .5s}
-.wb.run .wb-b i{opacity:.42;color:#c3c0ba}.wb.run .wb-b i.on{opacity:1;color:#f0b45c}
+.wb.run .wb-b i{opacity:.68;color:#c3c0ba}.wb.run .wb-b i.on{opacity:1;color:#f0b45c}
 @container (max-width:34rem){
-  .wb-in{aspect-ratio:1/.84}
+  .wb-in{display:grid;aspect-ratio:auto;min-height:84cqi}
+  .wb-in::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(transparent 22%,rgba(7,8,12,.8) 42%,#07080c 70%)}
   .wb :is(.wb-still,.wb-film){width:100%;height:68%;object-position:50% 0;-webkit-mask-image:linear-gradient(#000 48%,transparent 96%);mask-image:linear-gradient(#000 48%,transparent 96%)}
-  .wb-txt{left:1.1rem;right:1.1rem;width:auto;bottom:1rem;justify-content:flex-end}
+  .wb-txt{position:relative;left:auto;width:auto;min-width:0;padding:28cqi 1.1rem 1rem;justify-content:flex-end}.wb-k{white-space:normal}
   .wb-logo{height:2rem;margin:.7rem 0 .6rem}.wb-l{font-size:.88rem}.wb-b{margin-top:.5rem;font-size:.82rem}
 }
 @media (prefers-reduced-motion:reduce){.wb-film{display:none}.wb.run .wb-in::before{animation:none}}
@@ -538,6 +541,7 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
 .lite .wip::before,.stage>.art:not(.is-on) .wip::before{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.wip::before{animation:none}}
 :root[data-theme="light"] .wip{color:#8a4b12}
+:root[data-theme="light"] .art-links .cta[data-watch]{border-color:rgba(138,75,18,.62);background:rgba(138,75,18,.07)}
 .art-links .cta[data-watch]{border:1px solid rgba(240,180,92,.45);background:rgba(240,180,92,.08);padding:0 1.1rem 0 .85rem}.art-links .cta[data-watch]:is(:hover,:focus-visible){border-color:#f0b45c;background:rgba(240,180,92,.16)}
 .cv-btn[hidden]{display:none}
 /* ─── refined homepage ─── */
@@ -784,15 +788,18 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
 .now .wb:is(:hover,:focus-visible){border-color:rgba(240,180,92,.7);box-shadow:0 1.6rem 3.4rem -2rem rgba(255,138,48,.55)}
 .now .wb:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px}
 .now .wb-in{aspect-ratio:auto;height:clamp(13.5rem,22cqi,20rem)}
-.now .wb :is(.wb-still,.wb-film){width:66%;object-position:50% 34%}
+.now .wb :is(.wb-still,.wb-film){width:66%;object-position:50% 10%}
 .now .wb-k{font-size:clamp(.72rem,1cqi,.86rem)}.now .wb-logo{height:clamp(2.2rem,4.6cqi,4rem);margin:clamp(.8rem,1.5cqi,1.3rem) 0 clamp(.7rem,1.2cqi,1.1rem)}
 .now .wb-l{font-size:clamp(.95rem,1.45cqi,1.25rem)}.now .wb-b{font-size:clamp(.86rem,1.15cqi,1rem);margin-top:.8rem}
 .wb-go{position:absolute;z-index:2;right:1.1rem;bottom:1.1rem;display:inline-flex;align-items:center;gap:.5rem;min-height:2.6rem;padding:0 1.05rem;border-radius:2rem;border:1px solid rgba(243,239,230,.28);background:rgba(7,8,12,.72);color:#f3efe6;font-size:.92rem;font-weight:700;transition:background .25s,color .25s,border-color .25s}
 .now .wb:is(:hover,:focus-visible) .wb-go{background:#f0b45c;border-color:#f0b45c;color:#14110a}
 .wb-go i{font-style:normal;transition:transform .3s}.now .wb:hover .wb-go i{transform:translateX(.2rem)}
-@container (max-width:44rem){.now .wb-in{height:auto;aspect-ratio:1/.92;max-height:26rem;width:100%}.now .wb :is(.wb-still,.wb-film){width:100%;height:66%;object-position:50% 10%;-webkit-mask-image:linear-gradient(#000 45%,transparent 97%);mask-image:linear-gradient(#000 45%,transparent 97%)}
-  .now .wb-txt{left:1.1rem;right:1.1rem;width:auto;bottom:1.1rem;justify-content:flex-end}.wb-go{right:.8rem;top:.8rem;bottom:auto;width:2.5rem;min-height:2.5rem;padding:0;justify-content:center;font-size:1.05rem}.wb-go>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@container (max-width:44rem){.now .wb-in{display:grid;grid-template-columns:minmax(0,1fr);height:auto;aspect-ratio:auto;min-height:min(92cqi,26rem);width:100%}.now .wb :is(.wb-still,.wb-film){width:100%;height:66%;object-position:50% 10%;-webkit-mask-image:linear-gradient(#000 45%,transparent 97%);mask-image:linear-gradient(#000 45%,transparent 97%)}
+  .now .wb-txt{position:relative;left:auto;width:auto;min-width:0;align-self:end;margin-top:20cqi;padding:4rem 1.1rem 1rem;background:linear-gradient(transparent,rgba(7,8,12,.8) 3.6rem,#07080c 7.5rem)}.now .wb-k{white-space:normal;overflow-wrap:anywhere}.now .wb-k::before{flex:none}
+.wb-go{right:.8rem;top:.8rem;bottom:auto;width:2.5rem;min-height:2.5rem;padding:0;justify-content:center;font-size:1.05rem}.wb-go>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@container (min-width:44.01rem) and (max-width:66rem){.wb-go{width:2.6rem;padding:0;justify-content:center;font-size:1.05rem}.wb-go>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .px .art-top .wip{font-size:.85rem}
+@media (min-width:861px) and (max-width:1099px){.px .art-top:has(.wip){column-gap:.5rem}.px .art-top .wip{font-size:.8rem;gap:.35rem}}
 </style>
 <noscript><style>.stage{display:grid!important;gap:1.5rem;overflow:visible!important}.stage>.art{grid-area:auto!important;opacity:1!important;visibility:visible!important;transform:none!important}.rail-col{display:none!important}.archive{grid-template-columns:minmax(0,1fr)!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -1125,13 +1132,13 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
               <a class="text-link cta" href="assets/video/witness-demo-hd.mp4" data-watch="assets/video/witness-demo-hd"><svg class="pi" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Watch the opening</a>
               <a class="text-link" href="#contact">Ask me about it</a>
             </div></div>
-        <details class="older story"><summary>How it works, and every number</summary><div class="story-in"><div><div class="why"><p><b>What it is</b>A murder investigation set in October 2004. A signal box burns down, and you are a suspect in the case you are investigating.</p><p><b>What it does</b>The people of Cinderlock remember what they see and gossip about it. You type questions in your own words, and they answer from their own memories, through a language model that runs on the PC.</p><p><b>Where it stands</b>The Windows build is playable. Still to come: talking to residents by microphone, more work on the story and the look, and a play test with people who have never seen it.</p></div><p class="flow"><span>Unity 6</span><span>C#</span><span>FastAPI</span><span>Local LLM</span></p><div class="demos" data-title="Witness"><button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/witness-office-demo-hd" data-kind="At the District Office" data-note="A later story scene from the development build in December 2026, shortened to keep the case a secret. Not gameplay. No sound." aria-label="Watch a scene at the District Office from Witness">
+        <details class="older story"><summary>How it works, and every number</summary><div class="story-in"><div><div class="why"><p><b>What it is</b>A murder investigation set in October 2004. A signal box burns down, and you are a suspect in the case you are investigating.</p><p><b>What it does</b>The people of Cinderlock remember what they see and gossip about it. You type questions in your own words, and they answer from their own memories, through a language model that runs on the PC.</p><p><b>Where it stands</b>The Windows build is playable. Still to come: talking to residents by microphone, more work on the story and the look, and a play test with people who have never seen it.</p></div><p class="flow"><span>Unity 6</span><span>C#</span><span>FastAPI</span><span>Local LLM</span></p><div class="demos" data-title="Witness"><button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/witness-office-demo-hd" data-kind="At the District Office" data-note="A later story scene from the development build in December 2026, shortened to avoid spoilers. Not gameplay. No sound." aria-label="Watch a scene at the District Office from Witness">
               <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/witness-office-poster.webp" width="960" height="540">
                 <source src="assets/video/witness-office-loop.mp4" type="video/mp4">
                 <source src="assets/video/witness-office-loop.webm" type="video/webm">
               </video>
               <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Story scene</span>
-            </button><p class="demo-credit">Story scenes captured from the development build, December 2026. Some characters use Microsoft Rocketbox avatars (MIT licence).</p></div></div><div><ul class="subs">
+            </button><p class="demo-credit">Story scenes captured from the development build, December 2026. Some character animation comes from Microsoft Rocketbox (MIT licence).</p></div></div><div><ul class="subs">
             <li><span>Residents’ language model</span><b class="nw">runs on the PC</b></li>
             <li><span>Talking to residents</span><b class="nw">typed for now</b></li>
             <li><span>First commit</span><b class="nw">21 Nov 2026</b></li>
