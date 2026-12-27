@@ -644,3 +644,10 @@ document.documentElement.classList.add('ready');
   var a = document.querySelector('[data-now]'); if (!a) return;
   a.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); window.openProject(9); var t = document.querySelector('#proj-9 h3'); t.tabIndex = -1; t.focus({ preventScroll: true }); history.replaceState(null, '', '#witness'); document.getElementById('projects').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 })();
+
+/* phones: the bar's resumé button waits until the hero, which has its own, has scrolled away */
+(function () {
+  var cta = document.querySelector('.hero .hero-cta'), root = document.documentElement;
+  if (!cta || !('IntersectionObserver' in window)) { root.classList.add('past-hero'); return; }
+  new IntersectionObserver(function (e) { root.classList.toggle('past-hero', !e[0].isIntersecting); }, { rootMargin: '-70px 0px 0px 0px' }).observe(cta);
+})();

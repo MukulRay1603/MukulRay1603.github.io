@@ -702,7 +702,7 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
   .stage>.art.px .story>summary{min-height:3rem}
 }
 @media (max-width:480px) and (orientation:portrait){.stage>.art.px,.stage>.art.px:not(.is-on){flex-basis:calc(100% - .9rem)}}
-@media (max-width:360px){.hero .status{font-size:.76rem;padding-inline:.65rem}.hero .hero-cta{gap:.5rem;flex-wrap:nowrap}.hero .hero-cta .btn{padding-inline:.8rem;font-size:.92rem;white-space:nowrap}.hero .hero-links{gap:.4rem .85rem}.hero .hero-links .text-link{font-size:.85rem}}
+@media (max-width:360px){.hero .status{font-size:.76rem;padding-inline:.65rem}.hero .hero-cta{gap:.5rem}.hero .hero-cta .btn{padding-inline:.8rem;font-size:.92rem;white-space:nowrap}.hero .hero-links{gap:.4rem .85rem}.hero .hero-links .text-link{font-size:.85rem}}
 @media (max-width:860px) and (orientation:landscape){.rail-num{display:none}.archive{grid-template-columns:11.5rem minmax(0,1fr)}.stage>.art.px:not(.is-on){display:none}}
 /* ─── experience: the work on the left, what it did on the right ─── */
 .xp-main{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
@@ -800,6 +800,92 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
 @container (min-width:44.01rem) and (max-width:66rem){.wb-go{width:2.6rem;padding:0;justify-content:center;font-size:1.05rem}.wb-go>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .px .art-top .wip{font-size:.85rem}
 @media (min-width:861px) and (max-width:1099px){.px .art-top:has(.wip){column-gap:.5rem}.px .art-top .wip{font-size:.8rem;gap:.35rem}}
+/* ─── phones ───
+   Only what you swipe, tap or type in keeps a frame. Everything you read sits straight on the page, on one margin.
+   Nothing here reaches past 700px, so tablets and desktops are untouched. */
+@media (max-width:700px){
+  :root{--sec:clamp(3.75rem,2.6rem + 5vw,4.75rem)}
+  .sec-title{font-size:min(1.75rem,6.6vw)}
+  .sec-head{margin-bottom:1.3rem}
+  .cosmos{opacity:.62}
+  /* the bar: the hero already has the resumé button, so this one arrives once the hero has gone */
+  .nav-cta{transition:opacity .35s,visibility .35s,transform .35s}
+  .js:not(.past-hero) .nav-cta{opacity:0;visibility:hidden;transform:translateY(-.3rem)}
+  /* proofs: one quiet list */
+  .proof{gap:1.35rem;padding-block:1.6rem 0;border-bottom:0}
+  .proof b{font-size:1.3rem}
+  .proof span{margin-top:.2rem}
+  .proof a{display:inline-block;padding-block:.35rem;margin-block:-.35rem}
+  /* Witness: a film still across the whole screen */
+  .now{padding-inline:0;margin-top:2.6rem}
+  .now .wb{border-inline:0;border-radius:0}
+  .now .wb .wb-txt{padding-inline:var(--gut)}
+  .now .wb .wb-go{right:var(--gut)}
+  .now .wb-k{text-transform:none;letter-spacing:.02em;font-size:.84rem;font-weight:700}
+  /* reading sections: no box, no lift */
+  :is(.xp-main,.talents,.contact),.path .talent{background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+  :is(.xp-main,.talents,.contact,.path .talent)::before,:is(.xp-main,.talents,.contact,.path .talent)::after{display:none}
+  :is(.xp-main,.talents):hover,.path .talent:hover{transform:none;box-shadow:none}
+  /* experience: the job, what it changed, then how */
+  .xp-main{display:flex;flex-direction:column}
+  .xp-body{display:contents}
+  .xp-role{order:1;font-size:1.4rem}.xp-co{order:2}.xp-meta{order:3}.xp-viz{order:4}.bullets{order:5}
+  .xp-meta{justify-content:flex-start;gap:0 .55rem;margin-top:.4rem;font-size:.92rem;font-weight:600;color:var(--muted)}
+  .xp-meta span:first-child{padding:0;border:0;border-radius:0;background:none;color:inherit}.xp-meta span:first-child::before{display:none}
+  .xp-meta span+span::before{content:"·";margin-right:.55rem}
+  .xp-viz{gap:1.35rem;margin-top:1.35rem;padding:1.35rem 0;border:solid var(--line);border-width:1px 0;border-radius:0;background:none}
+  .dials{grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr))}
+  .dial{grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;gap:0 .75rem}.dial svg{grid-row:1/3;width:3.4rem}
+  .ship{flex-wrap:wrap;justify-content:space-between;gap:.2rem .7rem;font-size:.92rem}.ship span{padding:0;border:0;border-radius:0;background:none}
+  .bullets{margin-top:1.35rem;gap:.8rem}
+  /* education: one lit thread */
+  .path{gap:1.7rem;padding:.35rem 0 0 1.45rem}
+  .path::before{left:1.45rem}
+  .path .talent{padding:0 0 0 2.35rem;gap:.2rem}
+  .path .gem{left:-1.45rem;top:.1rem;width:2.9rem;height:2.9rem}
+  .path p{margin-top:.3rem}
+  /* skills: words you can read, not a wall of buttons; the lit ones still open their proof */
+  .talents{padding:0;border-top:1px solid var(--line)}
+  #skills .talent{gap:.35rem;padding:1.05rem 0}
+  #skills .talent p,#skills .talent p:not(:has(.chip)){display:flex;gap:.05rem 1rem;font-size:.96rem}
+  #skills .chip{min-height:1.95rem;padding:0;border:0;border-radius:0;background:none}
+  #skills button.chip{color:var(--title);font-weight:600}
+  #skills button.chip:is(:hover,:focus-visible){transform:none;background:none;box-shadow:none;color:var(--c)}
+  /* beyond code */
+  .cover{margin-inline:calc(var(--gut)*-1)}.cover .hobby{width:calc(100% - var(--gut)*2)}.cover-prev{left:var(--gut)}.cover-next{right:var(--gut)}
+  .cover-btn{width:44px;height:44px}
+  .hobby-kind{padding:0;border:0;font-size:.84rem;font-weight:600;letter-spacing:0;text-transform:none;vertical-align:0}
+  /* contact: the fields are the only boxes */
+  .contact{padding:2rem 0 0;border-top:1px solid var(--line-2);gap:1.9rem}
+  .contact h2{font-size:min(1.75rem,6.6vw)}
+  .contact .hero-cta{gap:.6rem;margin-top:1.3rem}.contact .hero-cta .btn{padding-inline:1rem;font-size:.95rem}
+  .form{gap:1rem}
+  .field-err:empty{display:none}.field-foot{justify-content:flex-end}.field-err:not(:empty){margin-right:auto}
+  .field textarea{height:6.6rem;min-height:6.6rem}
+  .form-status:empty{display:none}
+}
+@media (max-width:700px) and (orientation:portrait){
+  /* all ten projects by name, in the desktop list's order, two columns */
+  .m-nav{display:grid;grid-auto-flow:column;grid-template:repeat(5,auto)/repeat(2,minmax(0,1fr));gap:0 1.4rem;padding:0;border:0;border-radius:0;background:none;overflow:visible;-webkit-mask-image:none!important;mask-image:none!important}
+  .m-chip{position:relative;height:auto;min-height:44px;padding:0;gap:.7rem;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--text);text-align:left}
+  .m-chip:nth-child(5n){border-bottom-color:transparent}
+  .m-chip span{font-size:.95rem;letter-spacing:0;overflow:hidden;text-overflow:ellipsis}
+  .m-chip::before{width:8px;height:8px;opacity:.6}
+  .m-chip::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--c),transparent);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+  .m-chip[aria-current="true"]{background:none;color:var(--gold-hi)}.m-chip[aria-current="true"]::after{transform:none}
+  .m-foot{display:none}
+  .archive{gap:1.2rem}
+  /* the next card looks in from the right, which says "swipe" without words */
+  .stage{margin-right:calc(var(--gut)*-1);padding-right:var(--gut);scroll-padding-right:var(--gut)}
+  .stage>.art.px,.stage>.art.px:not(.is-on){flex-basis:calc(100% - .35rem)}
+  .px .art-top .el{padding:0;border:0;background:none;font-size:.86rem}
+  .px .art-rank{font-size:.86rem}
+  .px .demo-credit{padding-top:.3rem;font-size:.8rem;line-height:1.35}
+  .px .art-links{gap:0 1.05rem}.px .art-links .arrow{display:none}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.m-chip::after,.nav-cta{transition:none}}
+@media (max-width:340px) and (orientation:portrait){.m-nav{column-gap:1rem}.m-chip{gap:.5rem}.m-chip span{font-size:.86rem}}
+@media (max-width:360px){.contact .hero-links{gap:.2rem 1rem}.contact .hero-links .text-link{font-size:.9rem}}
 </style>
 <noscript><style>.stage{display:grid!important;gap:1.5rem;overflow:visible!important}.stage>.art{grid-area:auto!important;opacity:1!important;visibility:visible!important;transform:none!important}.rail-col{display:none!important}.archive{grid-template-columns:minmax(0,1fr)!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
