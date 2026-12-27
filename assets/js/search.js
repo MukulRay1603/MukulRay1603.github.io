@@ -2,7 +2,7 @@
    Type a skill, or paste a job description. Everything runs in the browser; nothing is sent. */
 (function () {
   var onHome = !!document.getElementById('projects');
-  var SLUG = ['pharmachain', 'irminsul', 'recon', 'nemesis', 'panoramic-vr', 'docpilot', 'empathrag', 'promise-ledger', 'eldervale'];
+  var SLUG = ['pharmachain', 'irminsul', 'recon', 'nemesis', 'panoramic-vr', 'docpilot', 'empathrag', 'promise-ledger', 'eldervale', 'witness'];
   /* [label, how people write it, what proves it on the page (when that differs), options]
      options: j = stricter spellings for a pasted job description, x = pattern used there instead, rel = lines that are related but do not name it */
   var TERMS = [
@@ -14,7 +14,9 @@
     ['Vector search', ['vector search', 'vector database', 'vector db', 'vector store', 'embeddings', 'embedding', 'semantic search'], ['embeddings', 'pinecone index', 'embedding router']],
     ['Hybrid search and reranking', ['hybrid search', 'reranking', 'reranker', 'bm25'], ['hybrid search', 'bm25', 're-ranker']],
     ['Pinecone', ['pinecone']], ['FAISS', ['faiss']], ['pgvector', ['pgvector']], ['ChromaDB', ['chromadb', 'chroma']],
-    ['LLMs', ['llm', 'llms', 'large language model', 'large language models'], ['llm providers', 'use an llm', 'llama 3.1', 'gemini', 'gpt-oss']],
+    ['LLMs', ['llm', 'llms', 'large language model', 'large language models'], ['llm providers', 'use an llm', 'llama 3.1', 'gemini', 'gpt-oss', 'local llm']],
+    ['Local LLMs', ['local llm', 'local llms', 'local language model', 'on-device llm', 'ollama'], ['local llm', 'local ollama', 'language model that runs on the pc']],
+    ['Game development', ['game development', 'game dev', 'game developer', 'game ai', 'npc', 'npcs', 'npc ai', 'gamedev', 'gameplay'], ['game dev', 'npc ai', 'unity boss'], { j: ['game development', 'game developer', 'game ai', 'npc', 'npcs', 'npc ai'] }],
     ['LLM evaluation', ['llm evaluation', 'rag evaluation', 'model evaluation', 'evaluation', 'evals', 'eval', 'benchmarking', 'benchmark'], ['every question scored', '130-question benchmark', 'right source in top'],
       { j: ['llm evaluation', 'rag evaluation', 'model evaluation', 'evals', 'eval', 'evaluation frameworks', 'evaluation pipelines', 'offline evaluation', 'llm benchmarking'] }],
     ['Ragas', ['ragas']], ['LLM-as-a-Judge', ['llm-as-a-judge', 'llm judge']], ['OpenCV', ['opencv']], ['Captum', ['captum']], ['NLI Guardrails', ['nli guardrails', 'nli']],
@@ -27,7 +29,7 @@
       { j: ['inference latency', 'model inference', 'llm inference', 'inference optimization', 'inference serving', 'low-latency', 'latency'] }],
     ['Reinforcement learning', ['reinforcement learning', 'deep reinforcement learning', 'rl', 'ppo'], ['ppo', 'self-play league', 'reinforcement learning']],
     ['Ray RLlib', ['rllib', 'ray rllib']], ['Unity ML-Agents', ['ml-agents', 'unity ml-agents']], ['Unity Sentis', ['sentis', 'unity sentis']],
-    ['Unity', ['unity', 'unity 2022.3 lts', 'unity3d'], ['unity boss', 'unity sentis'], { x: /\bUnity\b/ }], ['C#', ['c#', 'csharp', 'c# scripting']],
+    ['Unity', ['unity', 'unity 2022.3 lts', 'unity3d'], ['unity boss', 'unity sentis', 'unity 6'], { x: /\bUnity\b/ }], ['C#', ['c#', 'csharp', 'c# scripting']],
     ['XGBoost', ['xgboost', 'gradient boosting'], ['xgboost']], ['SHAP and explainability', ['shap', 'explainability', 'interpretability', 'explainable ai'], ['shap']],
     ['PyTorch', ['pytorch']], ['TensorFlow', ['tensorflow']], ['Scikit-learn', ['scikit-learn', 'sklearn']], ['NumPy', ['numpy']], ['Pandas', ['pandas'], null, { x: /\b(?:Pandas\b|pandas\b(?=\s*[,;)]))/ }], ['CUDA', ['cuda']], ['Pydantic', ['pydantic']], ['Supabase', ['supabase']],
     ['Transformers', ['transformers', 'transformer'], ['transformer-based']],

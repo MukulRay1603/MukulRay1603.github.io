@@ -506,7 +506,7 @@ document.documentElement.classList.add('ready');
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', function () { body.innerHTML = ''; if (last) last.focus(); sync(); });
   function open(tile, name) {
-    last = tile; body.innerHTML = ''; note.hidden = true;
+    last = tile; body.innerHTML = ''; note.hidden = true; link.hidden = false;
     if (tile.dataset.open === 'video') {
       title.innerHTML = name + ' <small>Video' + (tile.dataset.len ? ' · ' + tile.dataset.len : '') + '</small>';
       link.href = 'https://youtu.be/' + tile.dataset.yt; link.innerHTML = 'Watch on YouTube <span aria-hidden="true">↗</span>';
@@ -516,7 +516,7 @@ document.documentElement.classList.add('ready');
       fr.referrerPolicy = 'strict-origin-when-cross-origin'; body.appendChild(fr);
     } else {
       title.innerHTML = name + ' <small></small>'; title.querySelector('small').textContent = tile.dataset.kind || 'Live demo';
-      link.href = tile.dataset.url; link.innerHTML = '<span></span> <span aria-hidden="true">↗</span>'; link.firstChild.textContent = tile.dataset.link || 'Open the live demo';
+      link.hidden = !tile.dataset.url; if (tile.dataset.url) link.href = tile.dataset.url; link.innerHTML = '<span></span> <span aria-hidden="true">↗</span>'; link.firstChild.textContent = tile.dataset.link || 'Open the live demo';
       var src = tile.querySelector('video');
       var v = document.createElement('video');
       v.muted = true; v.loop = true; v.playsInline = true; v.controls = true; v.poster = src.poster || src.dataset.poster || '';
@@ -591,6 +591,39 @@ document.documentElement.classList.add('ready');
   }).observe(stage, { subtree: true, attributes: true, attributeFilter: ['class'] });
 })();
 
+/* Witness: the film in its name card plays only on screen, never with reduced motion or lite; the still picture stays underneath.
+   The three lines under the title light up with the three shots. */
+(function () {
+  var figs = [].slice.call(document.querySelectorAll('.wb')), root = document.documentElement, all = [];
+  var still = function () { return matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('lite'); };
+  figs.forEach(function (f) {
+    var v = f.querySelector('video'), lines = f.querySelectorAll('.wb-b i'), seen = false;
+    function light() { var t = v.currentTime, b = t < 3.9 ? 0 : t < 6.98 ? 1 : 2; [].forEach.call(lines, function (l, i) { l.classList.toggle('on', i === b); }); }
+    function sync() {
+      var go = seen && !still() && !document.hidden && !f.closest('[inert]') && !document.querySelector('dialog[open]');
+      if (go) {
+        if (!v.firstChild) [['mp4', 'video/mp4'], ['webm', 'video/webm']].forEach(function (k) { var s = document.createElement('source'); s.src = v.dataset.src + '.' + k[0]; s.type = k[1]; v.appendChild(s); });
+        if (v.paused) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      } else { if (!v.paused) v.pause(); f.classList.remove('run'); if (still()) f.classList.remove('film'); }
+    }
+    v.addEventListener('playing', function () { light(); f.classList.add('film', 'run'); });
+    v.addEventListener('timeupdate', light);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.25 }).observe(f);
+    all.push(sync);
+  });
+  function every() { all.forEach(function (s) { s(); }); }
+  document.addEventListener('visibilitychange', every); document.addEventListener('tierchange', every);
+  document.addEventListener('close', every, true); document.addEventListener('click', function () { setTimeout(every, 0); });
+  if ('MutationObserver' in window) {
+    var mo = new MutationObserver(every); mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+    figs.forEach(function (f) { var p = f.closest('.art'); if (p) mo.observe(p, { attributes: true, attributeFilter: ['inert', 'class'] }); });
+  }
+  /* "Watch the opening" is the same as pressing the clip */
+  document.querySelectorAll('[data-watch]').forEach(function (a) {
+    a.addEventListener('click', function (e) { var t = a.closest('.art').querySelector('.demo-tile[data-hd="' + a.dataset.watch + '"]'); if (t) { e.preventDefault(); t.click(); } });
+  });
+})();
+
 /* sections that come alive once, when they are reached */
 (function () {
   var els = [].slice.call(document.querySelectorAll('[data-lit]'));
@@ -604,3 +637,9 @@ document.documentElement.classList.add('ready');
   els.forEach(function (e) { nap.observe(e); });
 })();
 
+
+/* the wide Witness banner opens its project */
+(function () {
+  var a = document.querySelector('[data-now]'); if (!a) return;
+  a.addEventListener('click', function (e) { e.preventDefault(); window.openProject(9); history.replaceState(null, '', '#witness'); document.getElementById('projects').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+})();

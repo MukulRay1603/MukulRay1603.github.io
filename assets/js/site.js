@@ -219,7 +219,7 @@
     else location.href = href;
   }; };
   var open = function (url) { return function () { window.open(url, '_blank', 'noopener'); }; };
-  var projects = ['PharmaChain', 'Irminsul', 'RECON', 'Nemesis', 'VR Generation', 'DocPilot', 'EmpathRAG', 'Promise Ledger', 'Eldervale'];
+  var projects = ['PharmaChain', 'Irminsul', 'RECON', 'Nemesis', 'VR Generation', 'DocPilot', 'EmpathRAG', 'Promise Ledger', 'Eldervale', 'Witness'];
   var items = [
     { g: 'Navigate', t: 'Projects', run: go(home('#projects')) },
     { g: 'Navigate', t: 'Experience', run: go(home('#experience')) },

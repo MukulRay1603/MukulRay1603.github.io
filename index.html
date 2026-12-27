@@ -508,6 +508,38 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
 .paper:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.paper:hover,.paper:focus-visible{transform:none}}
 .art-links .cta-paper .pi{padding:.38rem}
+/* ─── Witness: its name card is a short film from the game, with a still picture underneath ─── */
+.wb{container-type:inline-size;overflow:hidden}
+.wb-in{position:relative;display:block;aspect-ratio:1920/567;overflow:hidden;background:#07080c;color:#f3efe6;isolation:isolate}
+.wb :is(.wb-still,.wb-film){position:absolute;right:0;top:0;width:72%;height:100%;object-fit:cover;object-position:50% 40%;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 48%);mask-image:linear-gradient(90deg,transparent 4%,#000 48%)}
+.wb-film{opacity:0;transition:opacity .8s}.wb.film .wb-film{opacity:1}
+.wb-in::before{content:"";position:absolute;z-index:1;inset:0;background:radial-gradient(60% 90% at 66% 30%,rgba(255,138,48,.2),transparent 70%);opacity:.55;pointer-events:none}
+.wb.run .wb-in::before{animation:wbFire 3.4s ease-in-out infinite}
+@keyframes wbFire{0%,100%{opacity:.5}18%{opacity:.85}31%{opacity:.6}52%{opacity:1}68%{opacity:.65}84%{opacity:.9}}
+.wb-txt{text-shadow:0 1px .5em rgba(7,8,12,.9);position:absolute;z-index:2;left:5%;top:0;bottom:0;width:50%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left}
+.wb-k{display:flex;align-items:center;gap:.8em;font-size:max(.66rem,1.3cqi);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f0b45c;white-space:nowrap}
+.wb-k::before{content:"";width:2.2em;height:1px;background:currentColor}
+.wb-logo{display:block;height:5.6cqi;width:auto;margin:2.1cqi 0 1.9cqi;color:#f3efe6}
+.wb-l{max-width:25em;font-size:max(.8rem,1.72cqi);line-height:1.45;color:#c3c0ba}.wb-l b{color:#fff;font-weight:700}
+.wb-b{display:flex;flex-wrap:wrap;gap:.2em .9em;margin-top:1.5cqi;font-size:max(.76rem,1.45cqi);font-weight:600;color:#f0b45c}
+.wb-b i{font-style:normal;white-space:nowrap;transition:opacity .5s,color .5s}
+.wb.run .wb-b i{opacity:.42;color:#c3c0ba}.wb.run .wb-b i.on{opacity:1;color:#f0b45c}
+@container (max-width:34rem){
+  .wb-in{aspect-ratio:1/.84}
+  .wb :is(.wb-still,.wb-film){width:100%;height:68%;object-position:50% 0;-webkit-mask-image:linear-gradient(#000 48%,transparent 96%);mask-image:linear-gradient(#000 48%,transparent 96%)}
+  .wb-txt{left:1.1rem;right:1.1rem;width:auto;bottom:1rem;justify-content:flex-end}
+  .wb-logo{height:2rem;margin:.7rem 0 .6rem}.wb-l{font-size:.88rem}.wb-b{margin-top:.5rem;font-size:.82rem}
+}
+@media (prefers-reduced-motion:reduce){.wb-film{display:none}.wb.run .wb-in::before{animation:none}}
+/* a project that is still being made says so */
+.wip{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:700;color:#f0b45c}
+.wip::before{content:"";width:.55rem;height:.55rem;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:wipTurn 2.8s linear infinite}
+@keyframes wipTurn{to{transform:rotate(1turn)}}
+.lite .wip::before,.stage>.art:not(.is-on) .wip::before{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.wip::before{animation:none}}
+:root[data-theme="light"] .wip{color:#8a4b12}
+.art-links .cta[data-watch]{border:1px solid rgba(240,180,92,.45);background:rgba(240,180,92,.08);padding:0 1.1rem 0 .85rem}.art-links .cta[data-watch]:is(:hover,:focus-visible){border-color:#f0b45c;background:rgba(240,180,92,.16)}
+.cv-btn[hidden]{display:none}
 /* ─── refined homepage ─── */
 .section{padding-block:var(--sec)}
 .sec-head{margin-bottom:clamp(1.4rem,1rem + 1.6vw,2.6rem)}
@@ -746,6 +778,21 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
 :root[data-theme="light"] :is(.demo-tag,.skip){color:#fff}
 :root[data-theme="light"] .el:not([class*="el-"]){color:#7a5719}
 @media (pointer:coarse){.nav-cta,.m-next,.older summary{min-height:44px;display:inline-flex;align-items:center}.stage .story>summary{display:flex}.m-chip{min-height:44px}.footer-links a{display:inline-flex;align-items:center;min-height:44px}}
+/* the wide Witness banner: one look at the game that is being made now */
+.now{margin-block:var(--sec) 0}
+.now .wb{display:block;border:1px solid var(--line-2);border-radius:var(--r);color:inherit;text-decoration:none;transition:border-color .3s,box-shadow .4s}
+.now .wb:is(:hover,:focus-visible){border-color:rgba(240,180,92,.7);box-shadow:0 1.6rem 3.4rem -2rem rgba(255,138,48,.55)}
+.now .wb:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px}
+.now .wb-in{aspect-ratio:auto;height:clamp(13.5rem,22cqi,20rem)}
+.now .wb :is(.wb-still,.wb-film){width:66%;object-position:50% 34%}
+.now .wb-k{font-size:clamp(.72rem,1cqi,.86rem)}.now .wb-logo{height:clamp(2.2rem,4.6cqi,4rem);margin:clamp(.8rem,1.5cqi,1.3rem) 0 clamp(.7rem,1.2cqi,1.1rem)}
+.now .wb-l{font-size:clamp(.95rem,1.45cqi,1.25rem)}.now .wb-b{font-size:clamp(.86rem,1.15cqi,1rem);margin-top:.8rem}
+.wb-go{position:absolute;z-index:2;right:1.1rem;bottom:1.1rem;display:inline-flex;align-items:center;gap:.5rem;min-height:2.6rem;padding:0 1.05rem;border-radius:2rem;border:1px solid rgba(243,239,230,.28);background:rgba(7,8,12,.72);color:#f3efe6;font-size:.92rem;font-weight:700;transition:background .25s,color .25s,border-color .25s}
+.now .wb:is(:hover,:focus-visible) .wb-go{background:#f0b45c;border-color:#f0b45c;color:#14110a}
+.wb-go i{font-style:normal;transition:transform .3s}.now .wb:hover .wb-go i{transform:translateX(.2rem)}
+@container (max-width:44rem){.now .wb-in{height:auto;aspect-ratio:1/.92;max-height:26rem;width:100%}.now .wb :is(.wb-still,.wb-film){width:100%;height:66%;object-position:50% 10%;-webkit-mask-image:linear-gradient(#000 45%,transparent 97%);mask-image:linear-gradient(#000 45%,transparent 97%)}
+  .now .wb-txt{left:1.1rem;right:1.1rem;width:auto;bottom:1.1rem;justify-content:flex-end}.wb-go{right:.8rem;top:.8rem;bottom:auto;width:2.5rem;min-height:2.5rem;padding:0;justify-content:center;font-size:1.05rem}.wb-go>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.px .art-top .wip{font-size:.85rem}
 </style>
 <noscript><style>.stage{display:grid!important;gap:1.5rem;overflow:visible!important}.stage>.art{grid-area:auto!important;opacity:1!important;visibility:visible!important;transform:none!important}.rail-col{display:none!important}.archive{grid-template-columns:minmax(0,1fr)!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -894,13 +941,21 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
     </ul>
 </div>
 
+<div class="wrap now">
+  <a class="wb" href="#proj-9" data-now>
+    <span class="wb-in"><img class="wb-still" src="assets/images/witness-banner.webp" width="1120" height="490" alt="" loading="lazy" decoding="async"><video class="wb-film" muted loop playsinline preload="none" width="1120" height="490" aria-hidden="true" tabindex="-1" data-src="assets/video/witness-banner-loop"></video><span class="wb-txt"><span class="wb-k">NPC AI game · In development</span><svg class="wb-logo" viewBox="0 0 3950 724" aria-hidden="true" focusable="false"><path fill="currentColor" d="M131 703 0 23V21Q0 12 9 12H44Q54 12 55 21L158 588Q159 590 160 590Q161 590 162 588L249 21Q250 12 259 12H290Q299 12 300 21L392 588Q393 590 394 590Q395 590 396 588L490 21Q492 12 500 12H535Q540 12 542 15Q545 18 544 23L420 703Q419 712 409 712H377Q369 712 367 703L277 137Q276 135 275 135Q274 135 273 137L184 703Q183 712 174 712H142Q133 712 131 703ZM824 702V22Q824 12 834 12H867Q877 12 877 22V702Q877 712 867 712H834Q824 712 824 702ZM1501 22V49Q1501 59 1491 59H1358Q1354 59 1354 63V702Q1354 712 1344 712H1311Q1301 712 1301 702V63Q1301 59 1297 59H1172Q1162 59 1162 49V22Q1162 12 1172 12H1491Q1501 12 1501 22ZM2074 12H2106Q2116 12 2116 22V702Q2116 712 2106 712H2067Q2059 712 2056 704L1843 144Q1842 141 1840 142Q1838 142 1838 145L1839 702Q1839 712 1829 712H1796Q1786 712 1786 702V22Q1786 12 1796 12H1834Q1842 12 1845 20L2059 577Q2060 580 2062 580Q2064 579 2064 576V22Q2064 12 2074 12ZM2738 59H2501Q2497 59 2497 63V334Q2497 338 2501 338H2653Q2663 338 2663 348V375Q2663 385 2653 385H2501Q2497 385 2497 389V661Q2497 665 2501 665H2738Q2748 665 2748 675V702Q2748 712 2738 712H2454Q2444 712 2444 702V22Q2444 12 2454 12H2738Q2748 12 2748 22V49Q2748 59 2738 59ZM3007 545V524Q3007 514 3017 514H3049Q3059 514 3059 524V543Q3059 602 3088 638Q3118 674 3165 674Q3212 674 3243 639Q3274 604 3274 548Q3274 511 3260 484Q3245 457 3222 438Q3200 418 3149 379Q3097 340 3070 314Q3042 289 3024 254Q3006 218 3006 169Q3006 92 3049 48Q3092 4 3160 4Q3233 4 3277 53Q3321 102 3321 182V207Q3321 217 3311 217H3278Q3268 217 3268 207V182Q3268 123 3238 86Q3209 50 3160 50Q3116 50 3087 82Q3058 113 3058 170Q3058 204 3070 229Q3083 254 3106 276Q3130 298 3178 334Q3237 378 3266 405Q3295 432 3310 464Q3326 496 3326 541Q3326 623 3282 672Q3237 720 3166 720Q3095 720 3051 672Q3007 623 3007 545ZM3586 545V524Q3586 514 3596 514H3628Q3638 514 3638 524V543Q3638 602 3668 638Q3697 674 3744 674Q3791 674 3822 639Q3853 604 3853 548Q3853 511 3838 484Q3824 457 3802 438Q3779 418 3728 379Q3676 340 3648 314Q3621 289 3603 254Q3585 218 3585 169Q3585 92 3628 48Q3671 4 3739 4Q3812 4 3856 53Q3900 102 3900 182V207Q3900 217 3890 217H3857Q3847 217 3847 207V182Q3847 123 3818 86Q3788 50 3739 50Q3695 50 3666 82Q3637 113 3637 170Q3637 204 3650 229Q3662 254 3686 276Q3709 298 3757 334Q3816 378 3845 405Q3874 432 3890 464Q3905 496 3905 541Q3905 623 3860 672Q3816 720 3745 720Q3674 720 3630 672Q3586 623 3586 545Z"/></svg><span class="sr-only">Witness</span>
+            <span class="wb-l">A murder investigation where <b>the town’s memory is the crime scene.</b></span>
+            <span class="wb-b"><i>They see.</i> <i>They remember.</i> <i>They talk.</i></span></span><span class="wb-go"><span>See the project</span> <i aria-hidden="true">→</i></span></span>
+  </a>
+</div>
+
 <!-- ══ PROJECTS ══ -->
 <section class="section" id="projects" aria-labelledby="projects-title">
   <div class="wrap">
     <div class="sec-head">
       <div>
         <h2 class="sec-title" id="projects-title">Projects</h2>
-        <p class="sec-note">Nine builds. Each one opens with its result.</p>
+        <p class="sec-note">Ten builds. Each one opens with its result.</p>
       </div>
       <button class="finder" type="button" data-search><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></svg><span>Search a skill, or paste a job description</span><kbd>Ctrl K</kbd></button>
     </div>
@@ -912,11 +967,12 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
         <button class="rail-item" type="button" role="tab" id="tab-7" aria-controls="proj-7" aria-selected="false" tabindex="-1" style="--c:var(--gold)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">02</span><span class="rail-name">Promise Ledger</span><span class="rail-sub">Gemini · Cloud Run</span></span></button>
         <button class="rail-item" type="button" role="tab" id="tab-1" aria-controls="proj-1" aria-selected="false" tabindex="-1" style="--c:var(--dendro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">03</span><span class="rail-name">Irminsul</span><span class="rail-sub">Cited RAG · LLMOps</span></span></button>
         <button class="rail-item" type="button" role="tab" id="tab-3" aria-controls="proj-3" aria-selected="false" tabindex="-1" style="--c:var(--electro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">04</span><span class="rail-name">Nemesis</span><span class="rail-sub">RL · Unity Sentis</span></span></button>
-        <button class="rail-item" type="button" role="tab" id="tab-8" aria-controls="proj-8" aria-selected="false" tabindex="-1" style="--c:var(--hydro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">05</span><span class="rail-name">Eldervale</span><span class="rail-sub">Three.js · WebRTC</span></span></button>
-        <button class="rail-item" type="button" role="tab" id="tab-2" aria-controls="proj-2" aria-selected="false" tabindex="-1" style="--c:var(--cryo)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">06</span><span class="rail-name">RECON</span><span class="rail-sub">LangGraph · Agentic</span></span></button>
-        <button class="rail-item" type="button" role="tab" id="tab-4" aria-controls="proj-4" aria-selected="false" tabindex="-1" style="--c:var(--pyro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">07</span><span class="rail-name">VR Generation</span><span class="rail-sub">IEEE · Stable Diffusion</span></span></button>
-        <button class="rail-item" type="button" role="tab" id="tab-6" aria-controls="proj-6" aria-selected="false" tabindex="-1" style="--c:var(--hydro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">08</span><span class="rail-name">EmpathRAG</span><span class="rail-sub">In-browser · Safety</span></span></button>
-        <button class="rail-item" type="button" role="tab" id="tab-5" aria-controls="proj-5" aria-selected="false" tabindex="-1" style="--c:var(--geo)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">09</span><span class="rail-name">DocPilot</span><span class="rail-sub">RoBERTa · ONNX</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-9" aria-controls="proj-9" aria-selected="false" tabindex="-1" style="--c:var(--pyro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">05</span><span class="rail-name">Witness</span><span class="rail-sub">NPC AI · In development</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-8" aria-controls="proj-8" aria-selected="false" tabindex="-1" style="--c:var(--hydro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">06</span><span class="rail-name">Eldervale</span><span class="rail-sub">Three.js · WebRTC</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-2" aria-controls="proj-2" aria-selected="false" tabindex="-1" style="--c:var(--cryo)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">07</span><span class="rail-name">RECON</span><span class="rail-sub">LangGraph · Agentic</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-4" aria-controls="proj-4" aria-selected="false" tabindex="-1" style="--c:var(--pyro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">08</span><span class="rail-name">VR Generation</span><span class="rail-sub">IEEE · Stable Diffusion</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-6" aria-controls="proj-6" aria-selected="false" tabindex="-1" style="--c:var(--hydro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">09</span><span class="rail-name">EmpathRAG</span><span class="rail-sub">In-browser · Safety</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-5" aria-controls="proj-5" aria-selected="false" tabindex="-1" style="--c:var(--geo)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">10</span><span class="rail-name">DocPilot</span><span class="rail-sub">RoBERTa · ONNX</span></span></button>
       </div>
       </div>
       <div class="stage">
@@ -1054,6 +1110,33 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
               <a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai/tree/v1.0-legacy" target="_blank" rel="noopener">Legacy code (tag v1.0-legacy) <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
           </details></div></div></details>
+      </div>
+
+      <!-- Witness (in development) -->
+      <div class="panel corners art px" role="tabpanel" id="proj-9" aria-labelledby="tab-9" style="--c:var(--pyro)">
+        <div class="px-l"><div class="pic"><div class="demos" data-title="Witness"><button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/witness-demo-hd" data-kind="Opening scene" data-note="The opening of the case, captured from the development build in December 2026. A story scene, not gameplay. No sound." aria-label="Watch the opening scene of Witness">
+              <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/witness-poster.webp" width="960" height="540">
+                <source src="assets/video/witness-loop.mp4" type="video/mp4">
+                <source src="assets/video/witness-loop.webm" type="video/webm">
+              </video>
+              <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Opening scene</span>
+            </button></div><span class="vision" aria-hidden="true"><svg class="mi" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-46" y="-30" width="92" height="60" rx="6"/><path d="M-28 30l6-16h44l6 16" stroke-opacity=".7"/><path d="M-19 -16H19" stroke-opacity=".55"/><g class="mi-spin"><circle cx="-19" cy="-5" r="11"/><path d="M-19 -13v5M-26 -1l4.300-2.500M-12 -1l-4.300-2.500"/></g><g class="mi-spin"><circle cx="19" cy="-5" r="11"/><path d="M19 -13v5M12 -1l4.300-2.500M26 -1l-4.300-2.500"/></g></g></svg></span></div><div class="main-stat"><b>6 endings</b><span>already reachable in the playable Windows build</span></div></div>
+        <div class="px-r"><div class="art-top"><span class="el el-pyro">NPC AI · Game dev</span><span class="wip">In development</span></div><h3>Witness</h3><p class="art-sub">A murder investigation set in 2004, where the residents have memories of their own.</p><p class="hook"><b>What it does</b> Residents remember what they see and gossip. Question them in your own words, and they answer from memory.</p><div class="art-links">
+              <a class="text-link cta" href="assets/video/witness-demo-hd.mp4" data-watch="assets/video/witness-demo-hd"><svg class="pi" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Watch the opening</a>
+              <a class="text-link" href="#contact">Ask me about it</a>
+            </div></div>
+        <details class="older story"><summary>How it works, and every number</summary><div class="story-in"><div><div class="why"><p><b>What it is</b>A murder investigation set in October 2004. A signal box burns down, and you are a suspect in the case you are investigating.</p><p><b>What it does</b>The people of Cinderlock remember what they see and gossip about it. You type questions in your own words, and they answer from their own memories, through a language model that runs on the PC.</p><p><b>Where it stands</b>The Windows build is playable. Still to come: talking to residents by microphone, more work on the story and the look, and a play test with people who have never seen it.</p></div><p class="flow"><span>Unity 6</span><span>C#</span><span>FastAPI</span><span>Local LLM</span></p><div class="demos" data-title="Witness"><button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/witness-office-demo-hd" data-kind="At the District Office" data-note="A later story scene from the development build in December 2026, shortened to keep the case a secret. Not gameplay. No sound." aria-label="Watch a scene at the District Office from Witness">
+              <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/witness-office-poster.webp" width="960" height="540">
+                <source src="assets/video/witness-office-loop.mp4" type="video/mp4">
+                <source src="assets/video/witness-office-loop.webm" type="video/webm">
+              </video>
+              <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Story scene</span>
+            </button><p class="demo-credit">Story scenes captured from the development build, December 2026. Some characters use Microsoft Rocketbox avatars (MIT licence).</p></div></div><div><ul class="subs">
+            <li><span>Residents’ language model</span><b class="nw">runs on the PC</b></li>
+            <li><span>Talking to residents</span><b class="nw">typed for now</b></li>
+            <li><span>First commit</span><b class="nw">21 Nov 2026</b></li>
+            <li><span>Next</span><b>play test with new players</b></li>
+          </ul></div></div></details>
       </div>
 
       <!-- Eldervale -->
