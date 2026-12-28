@@ -920,6 +920,81 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
   .pv .cv-btn{order:2;flex:1 0 100%;justify-content:center;min-height:44px;white-space:nowrap}
   .pv .pv-note{padding-inline:1rem}
 }
+
+/* both arms of light leave the left point together and meet on the right */
+@keyframes emDraw{
+  0%{clip-path:polygon(50% 50%,-10% 50%,-10% 50%,-10% 50%,-10% 50%,-10% 50%,-10% 50%,-10% 50%)}
+  24%{clip-path:polygon(50% 50%,-10% -10%,-10% -10%,-10% -10%,-10% 50%,-10% 110%,-10% 110%,-10% 110%)}
+  76%{clip-path:polygon(50% 50%,110% -10%,110% -10%,-10% -10%,-10% 50%,-10% 110%,110% 110%,110% 110%)}
+  100%{clip-path:polygon(50% 50%,110% 50%,110% -10%,-10% -10%,-10% 50%,-10% 110%,110% 110%,110% 50%)}
+}
+@keyframes emName{from{background-position:100% 0}to{background-position:0 0}}
+
+/* ═════════ choosing a project on a phone: lit seals (rows and classes set in home.js) ═════════ */
+.m-chip .seal,.em-defs{display:none}
+@media (max-width:700px) and (orientation:portrait){
+
+/* the engraved ring */
+.em-defs{position:absolute}
+.e1,.e2,.e4,.e5,.e6{fill:none;stroke:var(--c);stroke-width:1px;vector-effect:non-scaling-stroke}
+.e1{stroke-opacity:.62}
+.e2{stroke-opacity:.34}
+.e3{fill:var(--c);fill-opacity:.75}
+.e4{stroke-width:1.75px}
+.e5,.e6{stroke:var(--lit);stroke-linecap:round}
+.e6{stroke-width:2.25px}
+.em-l .e3,.em-l{fill:var(--lit)}
+.seal{--lit:var(--c);--lit:color-mix(in srgb,var(--c) 62%,var(--gold-hi));position:relative;flex:none;width:var(--s);height:var(--s);border-radius:50%}
+.seal>svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible;pointer-events:none}
+.seal::before{content:"";position:absolute;inset:7.5%;border-radius:50%;background:var(--bg)}
+.seal::after{content:"";position:absolute;z-index:-1;inset:-24%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 40%,transparent) 46%,color-mix(in srgb,var(--c) 12%,transparent) 70%,transparent);opacity:0;transition:opacity .3s}
+:root[data-theme="light"] .seal::after{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 26%,transparent) 50%,color-mix(in srgb,var(--c) 8%,transparent) 74%,transparent)}
+.seal .em-l{opacity:0;transition:opacity .22s}
+
+  .m-chip .seal{display:block;--s:min(4.75rem,21.5vw);z-index:1;transition:transform .18s}
+  .m-nav{columns:auto;display:grid;grid-template-columns:repeat(60,minmax(0,1fr));gap:.7rem 0;width:100%;max-width:32rem;margin-inline:auto}
+  /* the first of three gets a little more width: the long names stand there */
+  .m-chip{grid-column:span 19;flex-direction:column;align-items:center;justify-content:flex-start;gap:.1rem;min-width:0;border:0!important;-webkit-tap-highlight-color:transparent}
+  .m-chip.s{grid-column:span 22}.m-chip.w{grid-column:span 26}.m-chip.w.s{grid-column:5/span 26}
+  .m-chip span.nm{font-size:min(.95rem,4.15vw);line-height:1.25;color:var(--text)}
+  .m-chip.l:not(.w) span.nm{letter-spacing:-.02em;word-spacing:-.05em}
+  /* the thread the seals sit on, fading out at both ends of a row */
+  .m-chip::before{position:absolute;z-index:0;left:0;right:0;top:calc(var(--h) - .5px);width:auto;height:1px;border-radius:0;background:rgba(var(--g),.42);opacity:1;box-shadow:none!important;--h:min(2.375rem,10.75vw)}
+  .m-chip.s::before{background:linear-gradient(90deg,transparent,rgba(var(--g),.42) 40%)}
+  .m-chip.e::before{background:linear-gradient(270deg,transparent,rgba(var(--g),.42) 40%)}
+  .m-chip::after{--h:min(2.375rem,10.75vw);left:-22%;right:-22%;top:calc(var(--h) - 1px);bottom:auto;height:2px;background:linear-gradient(90deg,transparent,var(--c) 34%,var(--c) 66%,transparent);transform:scaleX(0);transform-origin:50% 50%}
+  .m-chip.s::after{left:0}.m-chip.e::after{right:0}
+  /* the coin: dark with a coloured line emblem, or filled with light when chosen */
+  .m-chip .coin{position:absolute;inset:13%;border-radius:50%;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c) 24%,var(--surface-2)),var(--surface) 76%)}
+  .m-chip .coin.on{--k:color-mix(in srgb,var(--c) 86%,#0c1019);opacity:0;background:radial-gradient(circle at 50% 28%,color-mix(in srgb,var(--k) 86%,var(--shine)),var(--k) 48%,color-mix(in srgb,var(--c) 58%,#0c1019));box-shadow:inset 0 1px 1px rgba(255,255,255,.3),inset 0 -2px 5px rgba(12,16,25,.28);transition:opacity .25s}
+  .m-chip .em{position:absolute;inset:24%;width:52%;height:52%;overflow:visible;color:color-mix(in srgb,var(--c) 88%,var(--title));transition:color .2s}
+  .m-chip .em g{stroke-width:3.4}
+  .m-chip .em path[stroke-width]{stroke-width:5}
+  .m-chip .em [stroke-opacity]{stroke-opacity:.62}
+  .m-chip[aria-current="true"] .em{--surface:transparent;color:#0c1019}
+  :root[data-theme="light"] .m-chip[aria-current="true"] .em{color:#fffcf5}
+  .m-chip[aria-current="true"] .coin.on,.m-chip[aria-current="true"] .em-l,.m-chip[aria-current="true"] .seal::after{opacity:1}
+  .m-chip[aria-current="true"] .em-r{opacity:.4}
+  .m-chip[aria-current="true"] .nm{color:transparent;background:linear-gradient(90deg,var(--gold-hi) 0 38%,var(--c) 50%,var(--text) 62%) 0 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
+  .m-chip:active .seal{transform:scale(.94)}
+  .m-chip:active .em-l{opacity:1}
+  .m-chip:focus-visible{outline-offset:3px;border-radius:14px}
+}
+@media (min-width:430px) and (max-width:700px) and (orientation:portrait){.m-chip .seal{--s:5.1rem}.m-chip::before,.m-chip::after{--h:2.55rem}.m-chip span.nm{font-size:1.02rem}}
+@media (max-width:374px) and (orientation:portrait){.m-chip span.nm{font-size:min(.92rem,4.15vw)}.m-chip.l:not(.w) span.nm{font-size:min(.88rem,3.95vw)}}
+@media (max-width:359px) and (orientation:portrait){.m-chip .seal{--s:min(4.25rem,21.5vw)}.m-chip::before,.m-chip::after{--h:min(2.125rem,10.75vw)}.m-chip span.nm{font-size:min(.84rem,4.2vw)}.m-chip.l:not(.w) span.nm{font-size:min(.76rem,3.8vw)}}
+/* the reader's own text size is large: two across, bigger names */
+@media (max-width:19.5em) and (orientation:portrait){.m-chip,.m-chip.s,.m-chip.w,.m-chip.w.s{grid-column:span 30}.m-chip:nth-child(odd):nth-last-child(2){grid-column:16/span 30}.m-chip span.nm,.m-chip.l:not(.w) span.nm{font-size:min(.95rem,4.8vw)}}
+@media (max-width:700px) and (orientation:portrait) and (prefers-reduced-motion:no-preference){
+  html:not(.lean) .m-chip[aria-current="true"] .em-l{animation:emDraw .48s cubic-bezier(.45,.1,.3,1) backwards}
+  html:not(.lean) .m-chip[aria-current="true"] .coin.on{animation:emCoin .42s cubic-bezier(.22,1,.36,1) backwards}
+  html:not(.lean) .m-chip[aria-current="true"] .nm{animation:emName .5s .12s cubic-bezier(.4,0,.3,1) backwards}
+  html:not(.lean) .archive.is-in .m-chip .seal{animation:emSeal .55s calc(var(--i)*20ms) cubic-bezier(.22,1,.36,1) backwards}
+}
+@keyframes emCoin{from{transform:scale(.3)}}
+@keyframes emSeal{from{opacity:.35;transform:translateY(8px) scale(.9)}}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.m-chip *,.m-chip::after,.m-chip .seal::after{transition:none!important}}
+.lean .m-chip,.lean .m-chip *,.lean .m-chip::after,.lean .m-chip .seal::after{transition:none!important}
 </style>
 <noscript><style>.stage{display:grid!important;gap:1.5rem;overflow:visible!important}.stage>.art{grid-area:auto!important;opacity:1!important;visibility:visible!important;transform:none!important}.rail-col{display:none!important}.archive{grid-template-columns:minmax(0,1fr)!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -1082,7 +1157,7 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
     <div class="sec-head">
       <div>
         <h2 class="sec-title" id="projects-title">Projects</h2>
-        <p class="sec-note">Ten builds. Each one opens with its result.</p>
+        <p class="sec-note">Eleven builds. Each one opens with its result.</p>
       </div>
       <button class="finder" type="button" data-search><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></svg><span>Search a skill, or paste a job description</span><kbd>Ctrl K</kbd></button>
     </div>
@@ -1095,11 +1170,12 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
         <button class="rail-item" type="button" role="tab" id="tab-1" aria-controls="proj-1" aria-selected="false" tabindex="-1" style="--c:var(--dendro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">03</span><span class="rail-name">Irminsul</span><span class="rail-sub">Cited RAG · LLMOps</span></span></button>
         <button class="rail-item" type="button" role="tab" id="tab-3" aria-controls="proj-3" aria-selected="false" tabindex="-1" style="--c:var(--electro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">04</span><span class="rail-name">Nemesis</span><span class="rail-sub">RL · Unity Sentis</span></span></button>
         <button class="rail-item" type="button" role="tab" id="tab-9" aria-controls="proj-9" aria-selected="false" tabindex="-1" style="--c:var(--pyro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">05</span><span class="rail-name">Witness</span><span class="rail-sub">NPC AI · In development</span></span></button>
-        <button class="rail-item" type="button" role="tab" id="tab-8" aria-controls="proj-8" aria-selected="false" tabindex="-1" style="--c:var(--hydro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">06</span><span class="rail-name">Eldervale</span><span class="rail-sub">Three.js · WebRTC</span></span></button>
-        <button class="rail-item" type="button" role="tab" id="tab-2" aria-controls="proj-2" aria-selected="false" tabindex="-1" style="--c:var(--cryo)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">07</span><span class="rail-name">RECON</span><span class="rail-sub">LangGraph · Agentic</span></span></button>
-        <button class="rail-item" type="button" role="tab" id="tab-4" aria-controls="proj-4" aria-selected="false" tabindex="-1" style="--c:var(--pyro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">08</span><span class="rail-name">VR Generation</span><span class="rail-sub">IEEE · Stable Diffusion</span></span></button>
-        <button class="rail-item" type="button" role="tab" id="tab-6" aria-controls="proj-6" aria-selected="false" tabindex="-1" style="--c:var(--hydro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">09</span><span class="rail-name">EmpathRAG</span><span class="rail-sub">In-browser · Safety</span></span></button>
-        <button class="rail-item" type="button" role="tab" id="tab-5" aria-controls="proj-5" aria-selected="false" tabindex="-1" style="--c:var(--geo)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">10</span><span class="rail-name">DocPilot</span><span class="rail-sub">RoBERTa · ONNX</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-10" aria-controls="proj-10" aria-selected="false" tabindex="-1" style="--c:var(--dendro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">06</span><span class="rail-name">RoboticParry</span><span class="rail-sub">PPO · MuJoCo</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-8" aria-controls="proj-8" aria-selected="false" tabindex="-1" style="--c:var(--hydro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">07</span><span class="rail-name">Eldervale</span><span class="rail-sub">Three.js · WebRTC</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-2" aria-controls="proj-2" aria-selected="false" tabindex="-1" style="--c:var(--cryo)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">08</span><span class="rail-name">RECON</span><span class="rail-sub">LangGraph · Agentic</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-4" aria-controls="proj-4" aria-selected="false" tabindex="-1" style="--c:var(--pyro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">09</span><span class="rail-name">VR Generation</span><span class="rail-sub">IEEE · Stable Diffusion</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-6" aria-controls="proj-6" aria-selected="false" tabindex="-1" style="--c:var(--hydro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">10</span><span class="rail-name">EmpathRAG</span><span class="rail-sub">In-browser · Safety</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-5" aria-controls="proj-5" aria-selected="false" tabindex="-1" style="--c:var(--geo)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">11</span><span class="rail-name">DocPilot</span><span class="rail-sub">RoBERTa · ONNX</span></span></button>
       </div>
       </div>
       <div class="stage">
@@ -1264,6 +1340,27 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
           </ul></div></div></details>
       </div>
 
+      <!-- RoboticParry -->
+      <div class="panel corners art px" role="tabpanel" id="proj-10" aria-labelledby="tab-10" style="--c:var(--dendro)">
+        <div class="px-l"><div class="pic"><div class="demos" data-title="RoboticParry"><button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/robotic-parry-demo-hd" data-kind="Three attacks, side by side" data-note="Left: an arm that stays still. Middle: the trained arm. Right: the same moves with a blade that passes through." aria-label="Watch the RoboticParry clip">
+              <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/robotic-parry-poster.webp" width="960" height="540">
+                <source src="assets/video/robotic-parry-loop.mp4" type="video/mp4">
+                <source src="assets/video/robotic-parry-loop.webm" type="video/webm">
+              </video>
+              <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Clip</span>
+            </button></div><span class="vision" aria-hidden="true"><svg class="mi" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-40 40L34 -34"/><path d="M-34 24L-24 34"/><path d="M40 40L6 6M-6 -6L-34 -34" stroke-opacity=".55"/><path d="M34 24L24 34" stroke-opacity=".55"/><path d="M0 -22v-12M-22 0h-12M22 0h12" stroke-opacity=".7"/><circle r="7" fill="currentColor" fill-opacity=".45" class="mi-pulse"/></g></svg></span></div><div class="main-stat"><b>49%</b><span>of attacks stopped from directions it never trained on, against 15% for the best fixed move</span></div></div>
+        <div class="px-r"><div class="art-top"><span class="el el-dendro">Robotics · Reinforcement learning</span></div><h3>RoboticParry</h3><p class="art-sub">A simulated robot arm that learned to parry sword attacks.</p><p class="hook"><b>What it does</b> It watches the other arm wind up, then picks a guard to protect two wooden posts.</p><div class="art-links">
+              <a class="text-link cta" href="assets/video/robotic-parry-demo-hd.mp4" data-watch="assets/video/robotic-parry-demo-hd"><svg class="pi" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Watch the clip</a>
+              <a class="text-link" href="https://github.com/MukulRay1603/RoboticParry" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+            </div></div>
+        <details class="older story"><summary>How it works, and every number</summary><div class="story-in"><div><div class="why"><p><b>What it does</b>The arm trained on overhead and flat cuts in a MuJoCo simulation, then faced 600 attacks from four diagonal directions it had never seen.</p><p><b>The number</b>It stopped 49% of them. The best fixed move, one that ignores the attack, stops 15%. A simple hand-written rule still does better on new attacks, at 64%.</p></div><p class="flow"><span>MuJoCo</span><span>PPO</span></p><p class="demo-credit rec">Left: an arm that stays still. Middle: the trained arm. Right: the same moves with a blade that passes through.</p></div><div><ul class="subs">
+            <li><span>Simple hand-written rule, new directions</span><b class="nw">64%</b></li>
+            <li><span>Trained arm, average of 8 training runs</span><b class="nw">49%</b></li>
+            <li><span>Best fixed move</span><b class="nw">15%</b></li>
+            <li><span>Same training, never shown the blade</span><b class="nw">13%</b></li>
+          </ul></div></div></details>
+      </div>
+
       <!-- Eldervale -->
       <div class="panel corners art px" role="tabpanel" id="proj-8" aria-labelledby="tab-8" style="--c:var(--hydro)">
         <div class="px-l"><div class="pic"><div class="demos" data-title="Eldervale"><button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/eldervale-demo-hd" data-url="https://eldervale-game.netlify.app" data-kind="Tour of the game" data-link="Play Eldervale" data-note="Screenshots from the live game, opening on the key art: co-op humming and weaving, the cliff stair, a puzzle ring, the Field Journal and dusk. Open the game to play it." aria-label="See the Eldervale tour">
@@ -1276,7 +1373,7 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
         <div class="px-r"><div class="art-top"><span class="el el-hydro">Game dev · Multiplayer</span></div><h3>Eldervale</h3><p class="art-sub">A cozy 3D co-op mystery in the browser, built for Handshake’s “Create a Multiplayer Game” challenge.</p><p class="hook"><b>What it does</b> Aster hums the notes she hears. Rowan weaves roots into bridges, but only while a note is sounding.</p><div class="art-links">
               <a class="text-link cta cta-play" href="https://eldervale-game.netlify.app" target="_blank" rel="noopener"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Play now <span class="arrow" aria-hidden="true">↗</span></a>
               <a class="text-link" href="https://github.com/MukulRay1603/eldervale" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-              <a class="text-link" href="journal.html">Journal <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="text-link" href="journal/eldervale.html">Journal <span class="arrow" aria-hidden="true">→</span></a>
             </div></div>
         <details class="older story"><summary>How it works, and every number</summary><div class="story-in"><div><div class="why"><p><b>What it does</b>Two players hold two halves of one gift. Aster hums the notes she hears in the valley; Rowan weaves living roots into bridges, but only while a note is sounding, so every puzzle needs both. Co-op runs peer to peer over WebRTC with no game server.</p><p><b>The number</b>22 issues found by real players and blind AI playtest agents; only 2 were found by both, so each side caught what the other missed.</p></div><p class="flow"><span>Three.js</span><span>TypeScript</span><span>WebRTC</span></p><p class="demo-credit rec">Screenshots from the live game: co-op humming and weaving, the cliff stair, a puzzle ring, the Field Journal and dusk.</p></div><div><ul class="subs">
             <li><span>First commit to submission</span><b class="nw">3.5 weeks</b></li>

@@ -242,15 +242,31 @@ document.documentElement.classList.add('ready');
     var next = arc.closest('section') && arc.closest('section').nextElementSibling;
     var nextName = next && next.querySelector('h2') ? next.querySelector('h2').textContent.trim() : '';
     /* every project is a chip; the current one opens up to show its name and takes the spare width, so nothing is ever cut off */
-    mNav = document.createElement('div'); mNav.className = 'm-nav'; mNav.setAttribute('role', 'group'); mNav.setAttribute('aria-label', 'Projects');
+    var mGo = 0; mNav = document.createElement('div'); mNav.className = 'm-nav'; mNav.setAttribute('role', 'group'); mNav.setAttribute('aria-label', 'Projects');
     tabs.forEach(function (t, j) {
       var d = document.createElement('button'); d.type = 'button'; d.className = 'm-chip';
       d.style.setProperty('--c', t.style.getPropertyValue('--c'));
       d.innerHTML = '<b></b><span></span>';
       d.firstChild.textContent = String(j + 1).padStart(2, '0'); d.lastChild.textContent = t.querySelector('.rail-name').textContent;
       d.setAttribute('aria-label', t.querySelector('.rail-name').textContent);
-      d.addEventListener('click', function () { show(j); if (phone.matches && stageEl.getBoundingClientRect().bottom > innerHeight) stageEl.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); }); mNav.appendChild(d); mDots.push(d);
+      /* rows of three; the names in a first row of two get more width. n = projects, k = how many stand in rows of two at the top */
+      var n = tabs.length, k = [0, 4, 2][n - 3 * Math.floor(n / 3)], two = j < k, at = two ? j - 2 * Math.floor(j / 2) : (j - k) - 3 * Math.floor((j - k) / 3), name = d.lastChild;
+      name.className = 'nm'; if (two) d.classList.add('w'); if (at === 0) d.classList.add('s'); if (at === (two ? 1 : 2)) d.classList.add('e'); if (name.textContent.length > 11) d.classList.add('l');
+      d.style.setProperty('--i', j);
+      var seal = document.createElement('span'), art = panels[j].querySelector('.vision svg.mi'); seal.className = 'seal'; seal.setAttribute('aria-hidden', 'true');
+      seal.innerHTML = '<i class="coin"></i><i class="coin on"></i><svg class="em-r"><use href="#em-rest"/></svg><svg class="em-l"><use href="#em-lit"/></svg>';
+      if (art) {
+        art = art.cloneNode(true); art.setAttribute('class', 'em');
+        [].forEach.call(art.querySelectorAll('defs,.mi-ripple'), function (x) { x.remove(); });
+        [].forEach.call(art.querySelectorAll('[class]'), function (x) { x.removeAttribute('class'); });
+        [].forEach.call(art.querySelectorAll('[fill^="url"]'), function (x) { x.setAttribute('fill', 'currentColor'); x.setAttribute('fill-opacity', '.4'); });
+        seal.insertBefore(art, seal.children[2]);
+      }
+      d.insertBefore(seal, name);
+      /* the seal lights first, then the page moves to the card */
+      d.addEventListener('click', function () { show(j); clearTimeout(mGo); if (phone.matches && stageEl.getBoundingClientRect().bottom > innerHeight) mGo = setTimeout(function () { stageEl.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); }, reduce || document.documentElement.classList.contains('lean') ? 0 : 280); }); mNav.appendChild(d); mDots.push(d);
     });
+    mNav.insertAdjacentHTML('beforeend', '<svg class="em-defs" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="em-rest" viewBox="-60 -60 120 120" overflow="visible"><circle class="e1" r="47.4"/><path class="e2" d="M47.72 12.79L49.65 13.30M42.78 24.70L44.51 25.70M34.93 34.93L37.48 37.48M24.70 42.78L25.70 44.51M12.79 47.72L13.30 49.65M-12.79 47.72L-13.30 49.65M-24.70 42.78L-25.70 44.51M-34.93 34.93L-37.48 37.48M-42.78 24.70L-44.51 25.70M-47.72 12.79L-49.65 13.30M-47.72 -12.79L-49.65 -13.30M-42.78 -24.70L-44.51 -25.70M-34.93 -34.93L-37.48 -37.48M-24.70 -42.78L-25.70 -44.51M-12.79 -47.72L-13.30 -49.65M12.79 -47.72L13.30 -49.65M24.70 -42.78L25.70 -44.51M34.93 -34.93L37.48 -37.48M42.78 -24.70L44.51 -25.70M47.72 -12.79L49.65 -13.30"/><path class="e3" d="M56.00 0.00L51.95 2.36L48.00 0.00L51.95 -2.36ZM0.00 56.00L-2.36 51.95L0.00 48.00L2.36 51.95ZM-56.00 0.00L-51.95 -2.36L-48.00 0.00L-51.95 2.36ZM-0.00 -56.00L2.36 -51.95L-0.00 -48.00L-2.36 -51.95Z"/></symbol><symbol id="em-lit" viewBox="-60 -60 120 120" overflow="visible"><circle class="e4" r="47.4"/><path class="e5" d="M54.17 12.51A55.6 55.6 0 0 1 12.51 54.17M-12.51 54.17A55.6 55.6 0 0 1 -54.17 12.51M-54.17 -12.51A55.6 55.6 0 0 1 -12.51 -54.17M12.51 -54.17A55.6 55.6 0 0 1 54.17 -12.51"/><path class="e6" d="M50.79 22.61A55.6 55.6 0 0 1 22.61 50.79M-22.61 50.79A55.6 55.6 0 0 1 -50.79 22.61M-50.79 -22.61A55.6 55.6 0 0 1 -22.61 -50.79M22.61 -50.79A55.6 55.6 0 0 1 50.79 -22.61"/><path class="e3" d="M59.20 0.00L52.52 2.84L46.00 0.00L52.52 -2.84ZM0.00 59.20L-2.84 52.52L0.00 46.00L2.84 52.52ZM-59.20 0.00L-52.52 -2.84L-46.00 0.00L-52.52 2.84ZM-0.00 -59.20L2.84 -52.52L-0.00 -46.00L-2.84 -52.52Z"/></symbol></svg>');
     var edges = function () { mNav.classList.toggle('at-start', mNav.scrollLeft < 4); mNav.classList.toggle('at-end', mNav.scrollLeft > mNav.scrollWidth - mNav.clientWidth - 4); };
     mNav.addEventListener('scroll', edges, { passive: true }); setTimeout(edges, 0);
     var foot = document.createElement('div'); foot.className = 'm-foot';

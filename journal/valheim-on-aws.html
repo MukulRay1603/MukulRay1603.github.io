@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<base href="../">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 Vikings, 2 Continents, 1 Server · Mukul Rayana</title>
+<meta name="description" content="6 of us, my friends and me, wanted to play Valheim together. The catch: we were spread across Connecticut, Michigan and India. So I built us a server on AWS and learned a lot of cloud along the way.">
+<meta name="theme-color" content="#0c1019">
+<meta property="og:title" content="6 Vikings, 2 Continents, 1 Server · Mukul Rayana">
+<meta property="og:description" content="6 of us, my friends and me, wanted to play Valheim together. The catch: we were spread across Connecticut, Michigan and India. So I built us a server on AWS and learned a lot of cloud along the way.">
+<meta property="og:image" content="https://mukulray1603.github.io/assets/images/Blogs/AWSGard_Valheim_2026/awsgard-cover.jpg">
+<meta property="og:url" content="https://mukulray1603.github.io/journal/valheim-on-aws.html">
+<meta property="og:type" content="article">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="AWSGard cover: Valheim on AWS, world Lagheim in Frankfurt, with the AWS services used">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-09-11">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "6 Vikings, 2 Continents, 1 Server", "description": "6 of us, my friends and me, wanted to play Valheim together. The catch: we were spread across Connecticut, Michigan and India. So I built us a server on AWS and learned a lot of cloud along the way.", "datePublished": "2026-09-11", "url": "https://mukulray1603.github.io/journal/valheim-on-aws.html", "mainEntityOfPage": "https://mukulray1603.github.io/journal/valheim-on-aws.html", "image": "https://mukulray1603.github.io/assets/images/Blogs/AWSGard_Valheim_2026/awsgard-cover.jpg", "author": {"@type": "Person", "name": "Mukul Rayana", "url": "https://mukulray1603.github.io"}}
+</script>
+<link rel="canonical" href="https://mukulray1603.github.io/journal/valheim-on-aws.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/journal.css">
+<script src="assets/js/search.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/head.js"></script>
+</head>
+<body class="article">
+
+<a class="skip" href="journal/valheim-on-aws.html#main">Skip to content</a>
+<div class="cosmos" aria-hidden="true"><div class="st st1"></div><div class="st st2"></div><div class="st st3"></div><i class="shoot" style="--x:10%;--y:10%;--t:14s;--d:3s"></i><i class="shoot" style="--x:52%;--y:5%;--t:21s;--d:10s"></i></div>
+
+<header class="nav is-scrolled" id="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="logo">
+      <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 14.2 9.8 22.5 12l-8.3 2.2L12 22.5l-2.2-8.3L1.5 12l8.3-2.2z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+      M·R<span class="sr-only"> Mukul Rayana, home</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-ind" aria-hidden="true"></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="journal.html" aria-current="true">Journal</a></li>
+        <li class="m-only"><button type="button" data-for="themeBtn">Change the sky</button></li>
+        <li class="m-only"><button type="button" data-for="soundBtn">Ambient sound</button></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-cta" href="assets/Mukul_Rayana_Resume.pdf" target="_blank" rel="noopener">Resumé</a>
+      <button class="tg tg-s" type="button" id="searchBtn" data-search aria-label="Search skills and projects"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></svg></button>
+      <button class="tg" type="button" id="themeBtn" aria-label="Change the sky"><span class="tg-orb" aria-hidden="true"></span></button>
+      <button class="tg" type="button" id="soundBtn" aria-label="Turn ambient sound on" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks"><span class="bars"></span><span class="sr-only">Menu</span></button>
+
+  </div>
+</header>
+
+<main id="main" class="wrap"><article>
+<header class="spread opening"><figure class="plate"><div class="cover"><img src="assets/images/Blogs/AWSGard_Valheim_2026/awsgard-cover-thumb.webp" srcset="assets/images/Blogs/AWSGard_Valheim_2026/awsgard-cover-thumb.webp 800w, assets/images/Blogs/AWSGard_Valheim_2026/awsgard-cover.webp 1600w" sizes="(min-width:68.75em) 55vw, 100vw" alt="AWSGard cover: Valheim on AWS, world Lagheim in Frankfurt, with the AWS services used" width="1600" height="900" decoding="async" fetchpriority="high"></div></figure>
+<div class="side"><p class="top"><a class="back" href="journal.html#valheim-on-aws"><span aria-hidden="true">←</span> Journal</a><span><time datetime="2026-09-11">September 11, 2026</time> · 3 min read</span></p>
+<h1><span class="n">6&nbsp;Vikings, 2&nbsp;Continents, 1&nbsp;Server</span></h1><p class="sum">6 of us, my friends and me, wanted to play Valheim together. The catch: we were spread across Connecticut, Michigan and India. So I built us a server on AWS and learned a lot of cloud along the way.</p></div></header>
+<section class="spread part"><ul class="side facts"><li>AWS</li><li>EC2 · IAM · CloudWatch · Lambda</li><li>Linux</li><li>Cost-aware design</li><li class="kind">Cloud, System Design</li></ul><div class="prose">
+      <p>I'd been meaning to catch up on AWS for a while. Tutorials weren't sticking, so I decided to learn by building something my friends and I would actually use.</p>
+      <p>The idea came easily. 6 of us, my friends and me, wanted to play Valheim together. I was in Connecticut, one friend was in Michigan, and the rest were in India. We needed a world that stayed online no matter whose laptop was off.</p>
+      <p>I had about $140 in AWS credits and expected the whole thing to last two to four weeks. My first question was simple: how long would $30 last on an EC2 instance, and how much could we save by stopping it when nobody was playing? That one question turned into a real system design exercise.</p></div></section>
+<section class="spread part"><h2 class="side">Where should the&nbsp;server live?</h2><div class="prose">
+<p>With players on two continents, no region was perfect. Frankfurt looked like a fair middle ground, but I didn't want to trust a map. I measured latency from each of our locations, then confirmed it with actual gameplay. It held up. I named the server AWSGard (AWS + Asgard, I couldn't resist) and the world Lagheim, because naming it after the thing you're most worried about felt like good luck.</p>
+      <div class="film" role="group" aria-label="AWSGard images"><ol tabindex="0"><li><a href="assets/images/Blogs/AWSGard_Valheim_2026/awsgard-game.jpg"><picture><source type="image/webp" srcset="assets/images/Blogs/AWSGard_Valheim_2026/awsgard-game.webp"><img src="assets/images/Blogs/AWSGard_Valheim_2026/awsgard-game.jpg" alt="The game path: 6 players to an Elastic IP, an EC2 instance in Frankfurt, a systemd service and an EBS volume" width="1600" height="900" loading="lazy" decoding="async"></picture></a></li><li><a href="assets/images/Blogs/AWSGard_Valheim_2026/awsgard-control.jpg"><picture><source type="image/webp" srcset="assets/images/Blogs/AWSGard_Valheim_2026/awsgard-control.webp"><img src="assets/images/Blogs/AWSGard_Valheim_2026/awsgard-control.jpg" alt="The control path: two friends can start and stop the server through IAM, and change world settings through a CloudWatch dashboard, Lambda and Systems Manager" width="1600" height="900" loading="lazy" decoding="async"></picture></a></li><li><a href="assets/images/Blogs/AWSGard_Valheim_2026/awsgard-cost.jpg"><picture><source type="image/webp" srcset="assets/images/Blogs/AWSGard_Valheim_2026/awsgard-cost.webp"><img src="assets/images/Blogs/AWSGard_Valheim_2026/awsgard-cost.jpg" alt="Keeping it cheap: idle shutdown after an hour with no players, a static Elastic IP, about 30 dollars a month in credits" width="1600" height="900" loading="lazy" decoding="async"></picture></a></li></ol><div class="film-bar"><p class="cap">Valheim art © Iron Gate AB / Coffee Stain · AWS icons © Amazon Web Services</p><div class="film-nav"><span class="film-n" aria-live="polite">1 of 3</span><span class="film-tip" aria-hidden="true">· tap to enlarge</span><button type="button" aria-label="Previous picture">←</button><button type="button" aria-label="Next picture">→</button></div></div></div></div></section>
+<section class="spread part"><h2 class="side">Small decisions, real tradeoffs</h2><div class="prose">
+<p>I didn't plan most of what AWSGard became. It grew one need at a time, and every step came with a choice.</p>
+      <ul>
+        <li><b>Size vs. cost:</b> I picked a slightly bigger instance than the cheapest option for more memory headroom. A smooth game night mattered more than saving a few cents an hour.</li>
+        <li><b>Always-on vs. on-demand:</b> we only played a few hours a day, so the server ran only while we played. That meant it had to start the game on its own and save the world properly before shutting down.</li>
+        <li><b>Save often vs. play smoothly:</b> frequent saves caused tiny freezes in-game. I went back to saving every 30 minutes, accepting a slightly bigger risk in exchange for gameplay that felt better.</li>
+        <li><b>Access vs. control:</b> I wasn't always around, so two friends got the power to start and stop this one server, and nothing else. Later, when we wanted to tweak world settings, I built a small dashboard that runs one fixed action instead of giving anyone a terminal.</li>
+        <li><b>Convenience vs. cost:</b> a new IP on every boot meant re-sharing it each session, so I paid a little extra for a static one.</li>
+        <li><b>Speed vs. "good enough":</b> I looked into AWS Global Accelerator to smooth out the connection, but the Frankfurt endpoint was already good enough for how we played, so I skipped it.</li>
+      </ul>
+      <p>The last piece came from forgetting to turn things off. An idle shutdown now stops the server after an hour with no players. If it can't tell whether anyone is online, it plays it safe and keeps running.</p></div></section>
+<section class="spread part"><h2 class="side">Learning through troubleshooting</h2><div class="prose">
+<p>Most of the real learning happened when things broke. A Steam library that wasn't where the server expected it. A save folder owned by the wrong user. One settings experiment that didn't stick, so I restored the world and rolled it back. None of it was glamorous, but each fix taught me to check the evidence before guessing.</p></div></section>
+<section class="spread part"><h2 class="side">The&nbsp;result</h2><div class="prose">
+<p>We finished the game. Lagheim made it all the way to the end, and a month of easy, whenever-we-wanted play came to about $30 in credits. Most of the extra cost was the Elastic IP, and it was worth it.</p>
+      <p>I came to learn AWS and left with a working cloud project, better Linux habits, and a lot of good nights with friends on the other side of the world.</p>
+      <p>Next up: Enshrouded. Same playbook. ⚔️</p>
+</div></section>
+<div class="spread"><div class="byline"><img src="assets/images/mukul-portrait.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><p><b>Mukul Rayana</b>AI Engineer · Forward Deployed Engineer. Open to AI/ML roles.<br><span><a href="assets/Mukul_Rayana_Resume.pdf" target="_blank" rel="noopener">View resumé</a><a href="index.html#contact" data-mail>Email me</a></span></p></div></div>
+</article>
+<a class="spread next" href="journal/astra-puzzle.html"><div class="plate"><div class="cover"><img src="assets/images/Blogs/Astra_Genshin_Puzzle_2026/astra-cover-thumb.webp" srcset="assets/images/Blogs/Astra_Genshin_Puzzle_2026/astra-cover-thumb.webp 800w, assets/images/Blogs/Astra_Genshin_Puzzle_2026/astra-cover.webp 1600w" sizes="(min-width:68.75em) 55vw, 100vw" alt="" width="1600" height="900" decoding="async" loading="lazy"></div></div><div class="side"><p class="lbl">Next article</p><p class="n">How I Used Astra</p><p class="r">to Solve Nicole's Puzzle in Genshin Impact</p><p class="when"><time datetime="2026-09-03">Sep 3, 2026</time> · 2 min read</p></div></a>
+<p class="all"><a class="back" href="journal.html"><span aria-hidden="true">←</span> All articles</a></p>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p>© 2026 Mukul Rayana · Connecticut / Maryland</p>
+    <p class="footer-links"><a href="index.html">Portfolio</a><a href="https://github.com/MukulRay1603" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/mukul-rayana" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/journal.js"></script>
+</body>
+</html>

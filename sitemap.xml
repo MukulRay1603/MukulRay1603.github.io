@@ -12,4 +12,44 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://mukulray1603.github.io/journal/witness.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mukulray1603.github.io/journal/promise-ledger.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mukulray1603.github.io/journal/nemesis.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mukulray1603.github.io/journal/irminsul.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mukulray1603.github.io/journal/human-vs-ai-playtesters.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mukulray1603.github.io/journal/eldervale.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mukulray1603.github.io/journal/valheim-on-aws.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mukulray1603.github.io/journal/astra-puzzle.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mukulray1603.github.io/journal/graduation.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mukulray1603.github.io/journal/hackathon-win.html</loc>
+    <priority>0.5</priority>
+  </url>
 </urlset>

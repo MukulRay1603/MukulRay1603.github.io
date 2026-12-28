@@ -28,8 +28,9 @@
     links.addEventListener('mouseover', function (e) { var a = e.target.closest('a'); if (a) move(a); });
     links.addEventListener('mouseleave', function () { move(cur); });
     addEventListener('resize', function () { move(cur); });
-    move(cur);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { move(cur); });
+    var jump = function () { if (ind) ind.style.transition = 'none'; move(cur); if (ind) { void ind.offsetWidth; ind.style.transition = ''; } };
+    jump();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(jump);
   })();
 
   /* ─── email: assembled at runtime so scrapers reading the HTML never see it ─── */
@@ -173,7 +174,7 @@
   });
 
   /* ─── "New" pill on the Journal nav link until the latest post has been seen ─── */
-  var LATEST_POST = '2026-11-26';
+  var LATEST_POST = '2026-12-27';
   try {
     if (!onHome) localStorage.setItem('mr-journal-seen', LATEST_POST);
     else if (localStorage.getItem('mr-journal-seen') !== LATEST_POST) {
@@ -219,7 +220,7 @@
     else location.href = href;
   }; };
   var open = function (url) { return function () { window.open(url, '_blank', 'noopener'); }; };
-  var projects = ['PharmaChain', 'Irminsul', 'RECON', 'Nemesis', 'VR Generation', 'DocPilot', 'EmpathRAG', 'Promise Ledger', 'Eldervale', 'Witness'];
+  var projects = ['PharmaChain', 'Irminsul', 'RECON', 'Nemesis', 'VR Generation', 'DocPilot', 'EmpathRAG', 'Promise Ledger', 'Eldervale', 'Witness', 'RoboticParry'];
   var items = [
     { g: 'Navigate', t: 'Projects', run: go(home('#projects')) },
     { g: 'Navigate', t: 'Experience', run: go(home('#experience')) },
@@ -227,8 +228,9 @@
     { g: 'Navigate', t: 'Skills', run: go(home('#skills')) },
     { g: 'Navigate', t: 'Beyond code', run: go(home('#beyond')) },
     { g: 'Navigate', t: 'Contact', run: go(home('#contact')) },
-    { g: 'Navigate', t: onHome ? 'Journal' : 'Home', run: go(onHome ? 'journal.html' : 'index.html') }
+    { g: 'Navigate', t: 'Journal', run: go('journal.html') }
   ];
+  if (!onHome) items.unshift({ g: 'Navigate', t: 'Home', run: go('index.html') });
   projects.forEach(function (name, i) {
     items.push({ g: 'Projects', t: name, hint: 'project', run: function () {
       if (!onHome) { location.href = 'index.html#' + (finder ? finder.slug(i) : 'projects'); return; }

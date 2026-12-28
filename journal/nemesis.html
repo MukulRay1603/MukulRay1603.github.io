@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<base href="../">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nemesis: What Testing My RL Boss in the Real Game Showed · Mukul Rayana</title>
+<meta name="description" content="My boss AI looked good in a Python copy of the fight. Measured inside the actual game, a boss that always attacks did almost as well. Updated for version 3.1: a hole in the rules, a retrain, and an open study with real players.">
+<meta name="theme-color" content="#0c1019">
+<meta property="og:title" content="Nemesis: What Testing My RL Boss in the Real Game Showed · Mukul Rayana">
+<meta property="og:description" content="My boss AI looked good in a Python copy of the fight. Measured inside the actual game, a boss that always attacks did almost as well. Updated for version 3.1: a hole in the rules, a retrain, and an open study with real players.">
+<meta property="og:image" content="https://mukulray1603.github.io/assets/images/Blogs/Nemesis_2026/nemesis3-cover.jpg">
+<meta property="og:url" content="https://mukulray1603.github.io/journal/nemesis.html">
+<meta property="og:type" content="article">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="The Nemesis boss in its arena">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-11-26">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Nemesis: What Testing My RL Boss in the Real Game Showed", "description": "My boss AI looked good in a Python copy of the fight. Measured inside the actual game, a boss that always attacks did almost as well. Updated for version 3.1: a hole in the rules, a retrain, and an open study with real players.", "datePublished": "2026-11-26", "url": "https://mukulray1603.github.io/journal/nemesis.html", "mainEntityOfPage": "https://mukulray1603.github.io/journal/nemesis.html", "image": "https://mukulray1603.github.io/assets/images/Blogs/Nemesis_2026/nemesis3-cover.jpg", "author": {"@type": "Person", "name": "Mukul Rayana", "url": "https://mukulray1603.github.io"}}
+</script>
+<link rel="canonical" href="https://mukulray1603.github.io/journal/nemesis.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/journal.css">
+<script src="assets/js/search.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/head.js"></script>
+</head>
+<body class="article">
+
+<a class="skip" href="journal/nemesis.html#main">Skip to content</a>
+<div class="cosmos" aria-hidden="true"><div class="st st1"></div><div class="st st2"></div><div class="st st3"></div><i class="shoot" style="--x:10%;--y:10%;--t:14s;--d:3s"></i><i class="shoot" style="--x:52%;--y:5%;--t:21s;--d:10s"></i></div>
+
+<header class="nav is-scrolled" id="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="logo">
+      <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 14.2 9.8 22.5 12l-8.3 2.2L12 22.5l-2.2-8.3L1.5 12l8.3-2.2z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+      M·R<span class="sr-only"> Mukul Rayana, home</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-ind" aria-hidden="true"></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="journal.html" aria-current="true">Journal</a></li>
+        <li class="m-only"><button type="button" data-for="themeBtn">Change the sky</button></li>
+        <li class="m-only"><button type="button" data-for="soundBtn">Ambient sound</button></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-cta" href="assets/Mukul_Rayana_Resume.pdf" target="_blank" rel="noopener">Resumé</a>
+      <button class="tg tg-s" type="button" id="searchBtn" data-search aria-label="Search skills and projects"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></svg></button>
+      <button class="tg" type="button" id="themeBtn" aria-label="Change the sky"><span class="tg-orb" aria-hidden="true"></span></button>
+      <button class="tg" type="button" id="soundBtn" aria-label="Turn ambient sound on" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks"><span class="bars"></span><span class="sr-only">Menu</span></button>
+
+  </div>
+</header>
+
+<main id="main" class="wrap"><article>
+<header class="spread opening"><figure class="plate"><div class="cover"><img src="assets/images/Blogs/Nemesis_2026/nemesis3-cover-thumb.webp" srcset="assets/images/Blogs/Nemesis_2026/nemesis3-cover-thumb.webp 800w, assets/images/Blogs/Nemesis_2026/nemesis3-cover.webp 1280w" sizes="(min-width:68.75em) 55vw, 100vw" alt="The Nemesis boss in its arena" width="1600" height="900" decoding="async" fetchpriority="high"></div></figure>
+<div class="side"><p class="top"><a class="back" href="journal.html#nemesis"><span aria-hidden="true">←</span> Journal</a><span><time datetime="2026-11-26">November 26, 2026</time> · 3 min read</span></p>
+<h1><span class="n">Nemesis</span><span class="sr-only">: </span><span class="r">What Testing My RL Boss in the Real Game Showed</span></h1><p class="sum">My boss AI looked good in a Python copy of the fight. Measured inside the actual game, a boss that always attacks did almost as well. Updated for version 3.1: a hole in the rules, a retrain, and an open study with real players.</p><p class="acts"><a class="btn btn-line" href="nemesis/" target="_blank" rel="noopener">Play in browser <span class="arrow" aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" target="_blank" rel="noopener">Version history <span class="arrow" aria-hidden="true">↗</span></a></p></div></header>
+<section class="spread part"><ul class="side facts"><li>600 fights per test</li><li>Self-play league</li><li>3.1 stamina rule</li><li class="kind">Reinforcement Learning, Game AI, Unity</li></ul><div class="prose">
+      <p>Nemesis is a boss fight in Unity where the boss is driven by a reinforcement learning policy instead of a script. I built the first version in March and April 2026, with PPO in ML-Agents.</p>
+      <figure class="wide">
+        <video aria-label="Version 1.0 (legacy, April 2026)" muted loop playsinline controls preload="none" poster="assets/images/Blogs/Nemesis_2026/nemesis-legacy-cover.jpg" width="1280" height="720">
+          <source src="assets/video/nemesis-demo-hd.mp4" type="video/mp4">
+          <source src="assets/video/nemesis-demo-hd.webm" type="video/webm">
+        </video>
+      <figcaption class="cap">Version 1.0 (legacy, April 2026): white boss and hunter in the original arena.</figcaption></figure></div></section>
+<section class="spread part"><h2 class="side">The&nbsp;test I had skipped</h2><div class="prose">
+<p>Version 1.0 was only ever evaluated in a Python copy of the fight, never inside the game itself. In November I measured it in the real Unity build, 600 fights per setting.</p>
+      <ul>
+        <li><b>The trained boss</b> beat the scripted hunter in 85.0% of fights.</li>
+        <li><b>A boss that always attacks,</b> in the same body, won 82.7%.</li>
+      </ul>
+      <p>So the trained policy was no better than a one-line rule. It had been trained in an earlier version of the game, and the game had moved on without it.</p></div></section>
+<section class="spread part"><h2 class="side">Retraining found an exploit</h2><div class="prose">
+<p>Version 2.2 retrained the boss in the game as it ships. The new models won 100% of fights by using the special attack in 86 to 94% of their decisions. That is not a clever boss, but it is a useful result: the agent had found a balance problem in the special attack.</p></div></section>
+<section class="spread part"><h2 class="side">Version 3.0: the&nbsp;hunter learns too</h2><div class="prose">
+<p>Weakening the move by hand would only swap one trick for another. So the hunter became an RL agent as well, and both sides train in a self-play league against past snapshots of themselves.</p>
+      <p>Each new hunter first found a shortcut no person could use. One stalled until the timer ran out. Another timed its dashes off the boss's exact attack countdown. I fixed the reward, hid the countdown and gave the hunter a 0.16 to 0.30 second reaction delay. Only then did the boss learn a mixed style.</p>
+      <figure class="wide">
+        <video aria-label="Version 3.0 (November 2026)" muted loop playsinline controls preload="none" poster="assets/images/Blogs/Nemesis_2026/nemesis30-poster.webp" width="1280" height="720">
+          <source src="assets/video/nemesis3-demo-hd.mp4" type="video/mp4">
+          <source src="assets/video/nemesis3-demo-hd.webm" type="video/webm">
+        </video>
+      <figcaption class="cap">Version 3.0 (November 2026): the shipped boss against the RL hunter it trained with, two seeded fights. The boss wins the first with 10 of 300 HP left; the hunter wins the second with 10 of 100 HP left.</figcaption></figure>
+      <p>The shipped boss won 200 of 200 fights against both scripted bots, and 71 of 200 against the strongest learned hunter. It no longer wins with one trick, and it no longer wins every fight.</p></div></section>
+<section class="spread part"><h2 class="side">Version 3.1: the&nbsp;rule had a hole</h2><div class="prose">
+<p>The special attack was cheaper than it looked: a miss cost nothing, and in the last phase it skipped the stamina check entirely. In 3.1 it costs 30 stamina, hit or miss, in every phase.</p>
+      <p>The 3.0 boss could not cope with the new rule. It stood idle 80% of the time and won only 5% of fights against its old sparring partner. Three more hours of league training turned that idle time into normal attacks.</p>
+      <figure class="wide">
+        <video aria-label="Version 3.1 (December 2026)" muted loop playsinline controls preload="none" poster="assets/images/nemesis31-poster.webp" width="1920" height="1080">
+          <source src="assets/video/nemesis31-demo-hd.mp4" type="video/mp4">
+          <source src="assets/video/nemesis31-demo-hd.webm" type="video/webm">
+        </video>
+      <figcaption class="cap">Version 3.1 (December 2026): the shipped boss against the learned hunter it trained with, two seeded fights.</figcaption></figure>
+      <ul>
+        <li><b>Stronger:</b> it beats the strongest 3.0 hunter in 48% of 600 seeded fights, up from 35%.</li>
+        <li><b>Fairer to slower players:</b> with the hunter's reactions slowed to 0.30 to 0.50 seconds, closer to a person, it wins 71 to 77% of fights. The 3.0 boss won 98 to 100%.</li>
+        <li><b>Not more varied:</b> it uses two moves where 3.0 used three, and neither version dodges.</li>
+      </ul></div></section>
+<section class="spread part"><h2 class="side">What I learned</h2><div class="prose">
+<ul>
+        <li><b>Test where it ships.</b> A copy of the game is a guess about the game. The build is the evidence.</li>
+        <li><b>An exploit is a bug report.</b> When an agent leans on one move, check the rules before blaming the agent.</li>
+        <li><b>New rules, new training.</b> A policy is fitted to its rules. Change them and it can collapse, as 3.0 did to 5%.</li>
+      </ul></div></section>
+<section class="spread part"><h2 class="side">Next: real players</h2><div class="prose">
+<p>No one has played it in a study yet, and bots are only a stand-in for people. The browser build asks once whether you want to help tune the boss. If you say yes, it shares anonymous fight data and two quick ratings. No name, account or IP address, and switching it off in Settings deletes what was sent.</p>
+<p class="acts"><a class="btn btn-line" href="nemesis/" target="_blank" rel="noopener">Play in browser <span class="arrow" aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/MukulRay1603/nemesis-boss-ai/blob/main/docs/VERSIONS.md" target="_blank" rel="noopener">Version history <span class="arrow" aria-hidden="true">↗</span></a></p></div></section>
+<div class="spread"><div class="byline"><img src="assets/images/mukul-portrait.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><p><b>Mukul Rayana</b>AI Engineer · Forward Deployed Engineer. Open to AI/ML roles.<br><span><a href="assets/Mukul_Rayana_Resume.pdf" target="_blank" rel="noopener">View resumé</a><a href="index.html#contact" data-mail>Email me</a></span></p></div></div>
+</article>
+<a class="spread next" href="journal/irminsul.html"><div class="plate"><div class="cover"><img src="assets/images/Blogs/Irminsul_v1_2026/irminsul-cover-thumb.webp" srcset="assets/images/Blogs/Irminsul_v1_2026/irminsul-cover-thumb.webp 800w, assets/images/Blogs/Irminsul_v1_2026/irminsul-cover.webp 1600w" sizes="(min-width:68.75em) 55vw, 100vw" alt="" width="1600" height="900" decoding="async" loading="lazy"></div></div><div class="side"><p class="lbl">Next article</p><p class="n">Rebuilding Irminsul</p><p class="r">From Demo to Something You Can Trust</p><p class="when"><time datetime="2026-11-06">Nov 6, 2026</time> · 2 min read</p></div></a>
+<p class="all"><a class="back" href="journal.html"><span aria-hidden="true">←</span> All articles</a></p>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p>© 2026 Mukul Rayana · Connecticut / Maryland</p>
+    <p class="footer-links"><a href="index.html">Portfolio</a><a href="https://github.com/MukulRay1603" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/mukul-rayana" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/journal.js"></script>
+</body>
+</html>

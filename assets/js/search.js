@@ -2,7 +2,7 @@
    Type a skill, or paste a job description. Everything runs in the browser; nothing is sent. */
 (function () {
   var onHome = !!document.getElementById('projects');
-  var SLUG = ['pharmachain', 'irminsul', 'recon', 'nemesis', 'panoramic-vr', 'docpilot', 'empathrag', 'promise-ledger', 'eldervale', 'witness'];
+  var SLUG = ['pharmachain', 'irminsul', 'recon', 'nemesis', 'panoramic-vr', 'docpilot', 'empathrag', 'promise-ledger', 'eldervale', 'witness', 'roboticparry'];
   /* [label, how people write it, what proves it on the page (when that differs), options]
      options: j = stricter spellings for a pasted job description, x = pattern used there instead, rel = lines that are related but do not name it */
   var TERMS = [
@@ -16,6 +16,7 @@
     ['Pinecone', ['pinecone']], ['FAISS', ['faiss']], ['pgvector', ['pgvector']], ['ChromaDB', ['chromadb', 'chroma']],
     ['LLMs', ['llm', 'llms', 'large language model', 'large language models'], ['llm providers', 'use an llm', 'llama 3.1', 'gemini', 'gpt-oss', 'local llm']],
     ['Local LLMs', ['local llm', 'local llms', 'local language model', 'on-device llm'], ['local llm', 'local ollama', 'language model that runs on the pc']], ['Ollama', ['ollama']],
+    ['Robotics', ['robotics', 'robot', 'robot arm', 'robot learning', 'manipulation'], ['robot arm']], ['MuJoCo', ['mujoco'], ['mujoco']],
     ['NPC and game AI', ['npc', 'npcs', 'npc ai', 'game ai'], ['npc ai', 'unity boss']], ['Game development', ['game development', 'game dev', 'game developer', 'gamedev', 'gameplay'], ['game dev', 'unity boss'], { j: ['game development', 'game developer'] }],
     ['LLM evaluation', ['llm evaluation', 'rag evaluation', 'model evaluation', 'evaluation', 'evals', 'eval', 'benchmarking', 'benchmark'], ['every question scored', '130-question benchmark', 'right source in top'],
       { j: ['llm evaluation', 'rag evaluation', 'model evaluation', 'evals', 'eval', 'evaluation frameworks', 'evaluation pipelines', 'offline evaluation', 'llm benchmarking'] }],
