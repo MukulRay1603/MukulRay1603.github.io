@@ -183,13 +183,25 @@
   }
 
   function row(g) { return function (r) { return { g: r.l.edu ? g.replace('Where I used it', 'Studied') : g, t: r.l.src, d: mark(r), run: visit(r.l) }; }; }
+  /* on phones a listed skill is found word by word, not just by its section */
+  function toSkill(test) {
+    return function () {
+      var c = onHome && matchMedia('(max-width: 700px)').matches ? [].filter.call(document.querySelectorAll('#skills .chip'), function (x) { return test(x.textContent); }) : [];
+      if (!c.length) { go('#skills')(); return; }
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(function () { c[0].scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); }, 60);
+      setTimeout(function () { c.forEach(function (x) { x.style.animation = ''; x.classList.add('found'); }); }, calm ? 80 : 700);
+      setTimeout(function () { c.forEach(function (x) { x.style.animation = 'none'; x.classList.remove('found'); }); }, 3400);
+    };
+  }
+  function named(ts) { return function (s) { return ts.some(function (t) { return t[1].concat(t[0]).some(function (a) { return has(s, a); }); }); }; }
   function go(hash) { return function () { location.href = (onHome ? '' : 'index.html') + hash; }; }
   var LISTED = 'In my skills list. No project on this page shows it yet.';
 
   /* one skill that this search knows */
   function known(t, say) {
     var o = t[3] || {}, say2 = say ? say + ': ' : '', out = proof(t[2] || t[1]).map(row(say2 + 'Where I used it'));
-    if (!out.length && inSkills(t)) out.push({ g: say2 + 'Listed in skills', t: t[0], d: LISTED, run: go('#skills') });
+    if (!out.length && inSkills(t)) out.push({ g: say2 + 'Listed in skills', t: t[0], d: LISTED, run: toSkill(named([t])) });
     if (!out.length) out.push({ g: say2 + 'Not on this page', t: t[0], hint: 'ask me', d: 'Nothing here shows it.', run: go('#contact') });
     if (o.rel) out = out.concat(proof(o.rel, 2).map(row('Related work')));
     return out;
@@ -199,7 +211,7 @@
     var out = proof([q], 6, true);
     if (!out.length) {
       var item = items.filter(function (s) { return has(s, q); })[0];
-      if (item) return [{ g: 'Listed in skills', t: item, d: LISTED, run: go('#skills') }];
+      if (item) return [{ g: 'Listed in skills', t: item, d: LISTED, run: toSkill(function (s) { return s === item; }) }];
     }
     if (!out.length && q.length > 2) lines.forEach(function (l) { /* still typing: the start of a word */
       var i = starts(l.text, q.toLowerCase());
@@ -223,14 +235,14 @@
     t = nearest(q); return t ? known(t, 'Showing ' + t[0]) : [];
   }
   function job(text, strict) {
-    var shown = [], only = [], none = [], edu = [];
+    var shown = [], only = [], none = [], edu = [], listedT = [];
     pick(text, strict).forEach(function (t) {
       var r = proof(t[2] || t[1], 1)[0];
-      if (r) (r.l.edu ? edu : shown).push({ t: t[0], r: r }); else (inSkills(t) ? only : none).push(t[0]);
+      if (r) (r.l.edu ? edu : shown).push({ t: t[0], r: r }); else if (inSkills(t)) { only.push(t[0]); listedT.push(t); } else none.push(t[0]);
     });
     function rows(list, g) { return list.map(function (x) { return { g: g + ' (' + list.length + ')', t: x.t, hint: x.r.l.src, d: mark(x.r), run: visit(x.r.l) }; }); }
     var out = rows(shown, 'Shown in my work').concat(rows(edu, 'Education'));
-    if (only.length) out.push({ g: 'Listed in skills, no project here yet (' + only.length + ')', t: only.join(', '), run: go('#skills') });
+    if (only.length) out.push({ g: 'Listed in skills, no project here yet (' + only.length + ')', t: only.join(', '), run: toSkill(named(listedT)) });
     if (none.length) out.push({ g: 'Not on this page (' + none.length + ')', t: none.join(', '), hint: 'ask me', run: go('#contact') });
     var n = shown.length + edu.length + only.length + none.length;
     if (n) out.note = '<b>' + n + (n === 1 ? ' skill' : ' skills') + ' recognised:</b> ' + [shown.length + ' shown in my work', edu.length && edu.length + ' from my degrees', only.length && only.length + ' listed only', none.length && none.length + ' not here'].filter(Boolean).join(', ') + '.' + (strict ? ' Other requirements in the text, such as years of experience, are not checked.' : '');
@@ -255,7 +267,7 @@
   /* links such as index.html#recon open that project */
   function fromHash() {
     var i = SLUG.indexOf(location.hash.slice(1)); if (i < 0 || !window.openProject) return;
-    window.openProject(i); document.getElementById('projects').scrollIntoView();
+    window.openProject(i); (matchMedia('(max-width: 700px) and (orientation: portrait)').matches ? document.querySelector('.stage') : document.getElementById('projects')).scrollIntoView();
   }
   addEventListener('hashchange', fromHash);
   document.addEventListener('DOMContentLoaded', function () {

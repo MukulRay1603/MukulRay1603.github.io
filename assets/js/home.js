@@ -184,7 +184,7 @@ document.documentElement.classList.add('ready');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cur = 0;
   function step(from, d) { return (from + d + tabs.length) % tabs.length; } /* wraps round */
-  var portrait = window.matchMedia('(max-width: 860px) and (orientation: portrait)'), stageEl = arc.querySelector('.stage'), mCount = null, mDots = [], mNext = null, mNav = null;
+  var portrait = window.matchMedia('(max-width: 860px) and (orientation: portrait)'), stageEl = arc.querySelector('.stage'), mCount = null, mDots = [], mNext = null, mNav = null, phone = window.matchMedia('(max-width: 700px) and (orientation: portrait)');
   window.fitStage = fitStage;
   function fitStage() { stageEl.style.height = ''; } /* every card is as tall as the tallest one */
   function show(i, moveFocus, fromScroll) {
@@ -199,8 +199,10 @@ document.documentElement.classList.add('ready');
     tabs.forEach(function (t, j) { t.setAttribute('aria-selected', String(j === i)); t.tabIndex = j === i ? 0 : -1; });
     panels.forEach(function (p, j) { p.classList.toggle('is-on', j === i); if (j === i) p.removeAttribute('inert'); else p.setAttribute('inert', ''); });
     if (moveFocus) tabs[i].focus();
+    var back = prev !== i && phone.matches && panels[prev].querySelector('details[open]') && stageEl.getBoundingClientRect().top < 0;
     if (prev !== i) panels[prev].querySelectorAll('details[open]:not([data-keep])').forEach(function (d) { d.open = false; });
     fitStage();
+    if (back) stageEl.scrollIntoView({ block: 'start', behavior: 'instant' });
     var stat = panels[i].querySelector('.main-stat b');
     if (stat && window.countUp) window.countUp(stat);
     if (rail.scrollWidth > rail.clientWidth + 4) { /* horizontal strip on phones */
@@ -247,7 +249,7 @@ document.documentElement.classList.add('ready');
       d.innerHTML = '<b></b><span></span>';
       d.firstChild.textContent = String(j + 1).padStart(2, '0'); d.lastChild.textContent = t.querySelector('.rail-name').textContent;
       d.setAttribute('aria-label', t.querySelector('.rail-name').textContent);
-      d.addEventListener('click', function () { show(j); }); mNav.appendChild(d); mDots.push(d);
+      d.addEventListener('click', function () { show(j); if (phone.matches && stageEl.getBoundingClientRect().bottom > innerHeight) stageEl.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); }); mNav.appendChild(d); mDots.push(d);
     });
     var edges = function () { mNav.classList.toggle('at-start', mNav.scrollLeft < 4); mNav.classList.toggle('at-end', mNav.scrollLeft > mNav.scrollWidth - mNav.clientWidth - 4); };
     mNav.addEventListener('scroll', edges, { passive: true }); setTimeout(edges, 0);
@@ -347,11 +349,11 @@ document.documentElement.classList.add('ready');
     if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
   });
-  var sx = null;
-  cover.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  var sx = null, sy = 0;
+  cover.addEventListener('touchstart', function (e) { if (innerWidth <= 700) hover = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   cover.addEventListener('touchend', function (e) {
     if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
-    if (Math.abs(dx) > 40) go(dx < 0 ? cur + 1 : cur - 1);
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.changedTouches[0].clientY - sy) * 1.2) go(dx < 0 ? cur + 1 : cur - 1);
   }, { passive: true });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.3 }).observe(cover);
   else seen = true;
@@ -642,7 +644,7 @@ document.documentElement.classList.add('ready');
 /* the wide Witness banner opens its project */
 (function () {
   var a = document.querySelector('[data-now]'); if (!a) return;
-  a.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); window.openProject(9); var t = document.querySelector('#proj-9 h3'); t.tabIndex = -1; t.focus({ preventScroll: true }); history.replaceState(null, '', '#witness'); document.getElementById('projects').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+  a.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); window.openProject(9); var t = document.querySelector('#proj-9 h3'); t.tabIndex = -1; t.focus({ preventScroll: true }); history.replaceState(null, '', '#witness'); (matchMedia('(max-width: 700px) and (orientation: portrait)').matches ? document.querySelector('.stage') : document.getElementById('projects')).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 })();
 
 /* phones: the bar's resumé button waits until the hero, which has its own, has scrolled away */

@@ -233,7 +233,7 @@
     items.push({ g: 'Projects', t: name, hint: 'project', run: function () {
       if (!onHome) { location.href = 'index.html#' + (finder ? finder.slug(i) : 'projects'); return; }
       var tab = document.getElementById('tab-' + i);
-      document.getElementById('projects').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      (matchMedia('(max-width: 700px) and (orientation: portrait)').matches ? document.querySelector('.stage') : document.getElementById('projects')).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
       if (tab) tab.click();
     } });
   });
