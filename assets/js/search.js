@@ -55,7 +55,7 @@
     ['Google Cloud', ['gcp', 'google cloud', 'google cloud platform', 'cloud run', 'firestore'], ['cloud run', 'firestore']], ['Gemini', ['gemini']], ['Llama', ['llama'], ['llama 3.1']], ['Groq', ['groq']], ['vLLM', ['vllm']], ['MLflow', ['mlflow']],
     ['Automated testing', ['unit tests', 'unit testing', 'automated tests', 'automated testing', 'test automation', 'testing'], ['automated tests', '42 unit'], { j: ['unit tests', 'unit testing', 'automated tests', 'automated testing', 'test automation'] }],
     ['A/B testing', ['a/b testing', 'a/b tests', 'ab testing']],
-    ['Production deployment', ['production deployment', 'production', 'deployment', 'deployed', 'deploying', 'deploy', 'mlops', 'llmops'], ['production releases', 'rebuilds daily', 'shipped with docker', 'llmops'],
+    ['Production deployment', ['production deployment', 'production', 'deployment', 'deployed', 'deploying', 'deploy', 'mlops', 'llmops'], ['production releases', 'data is checked daily', 'shipped with docker', 'llmops'],
       { j: ['production deployment', 'model deployment', 'in production', 'to production', 'into production', 'production systems', 'production ai', 'production ml', 'mlops', 'llmops'] }],
     ['Working with users and clients', ['client-facing', 'customer-facing', 'stakeholder', 'client', 'customer', 'forward deployed', 'forward deployed engineer'], ['client deadline', 'found by real players'],
       { j: ['client-facing', 'customer-facing', 'forward deployed', 'with customers', 'with clients', 'with stakeholders', 'customer deployments', 'customer engineering'] }],
