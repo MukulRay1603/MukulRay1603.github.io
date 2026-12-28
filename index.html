@@ -710,7 +710,7 @@ dialog.cv.pv{height:fit-content;max-height:92vh;width:min(60rem,calc(100% - 2rem
 .xp-role{font-size:clamp(1.35rem,1.1rem + .9vw,1.9rem)}
 .xp-viz{display:flex;flex-direction:column;justify-content:space-between;gap:1.3rem;padding:calc(var(--pad)*1.1);border-left:1px solid var(--line);background:radial-gradient(120% 90% at 100% 0,rgba(var(--g),.1),transparent 60%),rgba(var(--ink),.3);border-radius:0 calc(var(--r) - 1px) calc(var(--r) - 1px) 0}
 .viz-t{margin:0 0 .75rem;font-size:.92rem;font-weight:700;color:var(--gold-hi)}
-.lane{display:grid;grid-template-columns:3.6rem minmax(0,1fr) auto;align-items:center;gap:.8rem;font-size:.92rem;color:var(--muted)}.lane+.lane{margin-top:.6rem}
+.lane{overflow-x:clip;display:grid;grid-template-columns:3.6rem minmax(0,1fr) auto;align-items:center;gap:.8rem;font-size:.92rem;color:var(--muted)}.lane+.lane{margin-top:.6rem}
 .lane i{position:relative;height:.72rem;border-radius:1rem;background:rgba(var(--g),.09)}
 .lane i::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--p)*100%);border-radius:inherit;background:linear-gradient(90deg,rgba(var(--g),.25),rgba(var(--g),.5));transform-origin:0 50%}
 .lane i::after{content:"";position:absolute;top:50%;left:0;width:calc(var(--p)*100% - .72rem);height:.72rem;margin-top:-.36rem;background:radial-gradient(circle at .36rem 50%,#fff6dc .34rem,transparent .37rem) no-repeat;filter:drop-shadow(0 0 .3rem var(--gold));animation:race var(--t) linear infinite}
@@ -861,6 +861,10 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
   #skills button.chip::before{position:absolute;inset:-.5rem -.3rem;width:auto;height:auto;rotate:none;background:none}
   #skills button.chip:is(:hover,:focus-visible){transform:none;background:none;box-shadow:none;color:var(--c)}
   #skills .chip.found{animation:found 2.6s ease-out}
+  /* a story's number rows never pass the card's edge */
+  .stage .subs b,.stage .subs b.nw{flex:none;max-width:calc(100% - 6.5rem);white-space:normal}
+  /* the search box always ends above the bottom of the screen */
+  dialog.cmdk[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 5.25rem)}.cmdk-list{flex:0 1 auto;min-height:0}
   /* beyond code */
   .cover{margin-inline:calc(var(--gut)*-1)}.cover .hobby{width:min(24rem,calc(100% - var(--gut)*2))}.cover .hobby.is-on{box-shadow:0 0 32px rgba(217,184,113,.12),0 16px 34px -14px rgba(0,0,0,.4)}.cover-prev{left:var(--gut)}.cover-next{right:var(--gut)}
   .cover-dots{pointer-events:none}.cover-dots button{pointer-events:auto}
@@ -893,20 +897,29 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
   /* one whole card at a time, exactly as wide as the rest of the page */
   .stage{margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scroll-padding-inline:var(--gut);scroll-margin-top:1rem;gap:var(--gut);padding-bottom:2.6rem;margin-bottom:-2.6rem}
   .stage>.art.px,.stage>.art.px:not(.is-on){flex-basis:100%}
-  .px:has(.cta-live) .pic .demo-tag{display:none} /* the button below already says it */
+  .px:has(.cta-live) .pic .demo-tag,#proj-8 .pic .demo-tag{display:none} /* the button below already says it */
   .px .art-top .el{padding:0;border:0;background:none;font-size:.86rem;line-height:1.65}
   .px .art-rank{font-size:.86rem}
   .stage>.art.px .main-stat{margin-top:0}.stage>.art.px .art-links{margin-top:auto}
   .stage>.art.px::before,.stage>.art.px::after{display:none}
   /* the picture credit sits on its picture, so one long line no longer stretches all ten cards */
-  .stage>.art.px .px-l>.demo-credit{order:1;position:relative;z-index:1;display:flex;align-items:flex-end;height:0;padding:0 4.9rem 0 var(--pad);translate:0 -.6rem;font-size:.76rem;line-height:1.35;color:#ece5d3}
+  .stage>.art.px .px-l>.demo-credit{order:1;pointer-events:none;position:relative;z-index:1;display:flex;align-items:flex-end;height:0;padding:0 4.9rem 0 var(--pad);translate:0 -.6rem;font-size:.76rem;line-height:1.35;color:#ece5d3}
   .px:has(.px-l>.demo-credit) .pic::after{content:"";position:absolute;inset:auto 0 0;height:5.5rem;pointer-events:none;background:linear-gradient(transparent,rgba(8,12,19,.93) 62%)}
   .stage>.art.px .art-links{gap:0 .85rem}.px .art-links .arrow{display:none}
 }
 @media (max-width:700px) and (prefers-reduced-motion:no-preference){.js .path[data-lit]:not(.lit)::before{transform:scaleY(0)}}
-@media (max-width:700px) and (prefers-reduced-motion:reduce){.m-chip::after,.nav-cta{transition:none}}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){#skills .chip.found{background:rgba(var(--g),.18);box-shadow:0 0 0 .3rem rgba(var(--g),.18)}.m-chip::after,.nav-cta{transition:none}}
 @media (max-width:340px) and (orientation:portrait){.m-nav{columns:2 7.9rem;column-gap:1rem}.m-chip{gap:.5rem}.m-chip span{font-size:.86rem}}
 @media (max-width:360px){.contact .hero-links{gap:.2rem 1rem}.contact .hero-links .text-link{font-size:.9rem}}
+@media (max-width:350px) and (orientation:portrait){.pic .paper-sheet{width:66%;translate:0 -8%;padding:.6rem .75rem .65rem}.pic .paper-kicker{letter-spacing:.04em;font-size:.56rem}.pic .paper-title{font-size:.76rem}.pic .paper-auth{display:none}.pic .paper-metrics{gap:.35rem .7rem;padding-right:4.4rem;font-size:.74rem}}
+@media (max-width:560px) and (orientation:portrait){
+  /* pop-ups: title and close on one row, the link on its own */
+  .pv .cv-bar{flex-wrap:wrap;gap:.6rem .75rem;padding:.8rem 1rem}
+  .pv .cv-bar h2{flex:1 1 0;min-width:0}.pv .cv-bar small{display:block;margin:.15rem 0 0}
+  .pv .cv-acts{display:contents}.pv .cv-x{order:1;flex:none;width:44px;height:44px;margin:0}
+  .pv .cv-btn{order:2;flex:1 0 100%;justify-content:center;min-height:44px;white-space:nowrap}
+  .pv .pv-note{padding-inline:1rem}
+}
 </style>
 <noscript><style>.stage{display:grid!important;gap:1.5rem;overflow:visible!important}.stage>.art{grid-area:auto!important;opacity:1!important;visibility:visible!important;transform:none!important}.rail-col{display:none!important}.archive{grid-template-columns:minmax(0,1fr)!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
