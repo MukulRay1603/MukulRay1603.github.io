@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+  <!-- viewport-fit=cover: the game may use the whole screen, notch side included; it reads the safe areas itself. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <!-- Added to an iPhone or iPad home screen, the page opens without Safari's bars. -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Nemesis | A boss driven by a PPO policy</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="A Unity boss fight where every boss move is chosen by a PPO policy running live through Unity Sentis. Watch it fight a co-trained RL hunter, or fight it yourself.">
@@ -43,7 +48,9 @@
     #toolbar button:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
     #rotate { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; text-align: center;
       background: rgba(5,6,10,0.92); color: var(--muted); padding: 24px; font-size: 15px; }
-    @media (orientation: portrait) and (max-width: 820px) { #rotate.mobile { display: flex; } }
+    @media (orientation: portrait) and (max-width: 700px) { #rotate.mobile { display: flex; } }
+    #go-full { display: none; background: var(--card); color: var(--text); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px; padding: 12px 24px; font: inherit; font-size: 15px; }
     #banner { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); max-width: 90%; }
     #banner div { background: rgba(20,22,30,0.95); border: 1px solid var(--edge); border-radius: 10px; padding: 8px 14px;
       font-size: 13px; color: var(--muted); margin-bottom: 6px; }
@@ -71,14 +78,27 @@
     tr.hl td { color: var(--text); }
     .note { font-size: 14px; color: var(--faint); margin-top: 12px; }
     footer { border-top: 1px solid var(--edge); color: var(--faint); font-size: 13px; text-align: center; padding: 28px 16px; }
-    /* Phones and tablets: the game takes the whole screen; the page scrolls below it. */
+    /* Phones and tablets. Held sideways: the game is the whole screen, in the screen's own shape,
+       and nothing scrolls or zooms under the thumbs. Held upright: the game sits on top (phones ask
+       to be turned) and the page scrolls below it. */
     body.mobile header { display: none; }
     body.mobile #stage { padding: 0; }
-    body.mobile #frame { width: min(100vw, calc(100dvh * 16 / 9)); border-radius: 0; box-shadow: none; }
+    body.mobile #frame { width: 100vw; min-width: 0; border-radius: 0; box-shadow: none; }
     body.mobile #toolbar { padding-top: 10px; }
+    body.mobile #frame, body.mobile #frame * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent; }
+    body.mobile #unity-canvas { touch-action: none; }
+    @media (orientation: portrait) and (min-width: 701px) { body.mobile #frame { aspect-ratio: 4 / 3; } }
+    @media (orientation: landscape) {
+      html.mobile, html.mobile body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+      body.mobile #frame { position: fixed; left: 0; top: 0; height: 100vh; height: 100dvh; aspect-ratio: auto; z-index: 20; }
+      body.mobile #toolbar, body.mobile main, body.mobile footer { display: none; }
+      body.mobile.can-full #go-full { display: block; }
+    }
+    #frame:fullscreen { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; }
     /* Phones: keep the page short and tidy. Keyboard keys and the long explainer are desktop only. */
     body.mobile .desktop-only { display: none; }
-    body.mobile main { padding: 8px 16px 48px; }
+    body.mobile main { padding: 8px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left)); }
     body.mobile section { margin-top: 36px; }
     body.mobile .lead { font-size: 16px; }
     body.mobile .card { padding: 16px; }
@@ -105,6 +125,7 @@
         <div class="title">NEMESIS</div>
         <div id="bar"><div></div></div>
         <div class="hint" id="loading-text">Loading, about 14 MB</div>
+        <button id="go-full">Play full screen</button>
       </div>
       <div id="rotate">Turn your phone sideways to play.</div>
       <div id="banner"></div>
@@ -129,7 +150,7 @@
           <h3>Fight</h3>
           <p>You control the hunter. Read the boss's wind-up, dash out of range, and punish it while it recovers.</p>
           <div class="keys desktop-only"><span class="key">WASD</span><span class="key">move</span><span class="key">SPACE / CLICK</span><span class="key">attack</span><span class="key">SHIFT</span><span class="key">dash</span></div>
-          <p class="note mobile-only">Joystick on the left, Attack and Dash on the right. Menu sits top right.</p>
+          <p class="note mobile-only">Put your left thumb anywhere on the lower left to move. Attack and Dash are bottom right, pause is top left.</p>
         </div>
       </div>
     </section>
@@ -222,10 +243,30 @@
     var bar = document.querySelector("#bar > div");
     var banner = document.querySelector("#banner");
     var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+    var isPhone = isMobile && Math.min(screen.width, screen.height) < 600;
+    var frame = document.querySelector("#frame");
+    var canFullscreen = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    if (!canFullscreen) document.querySelector("#fullscreen").style.display = "none";   // iPhones: no fullscreen for pages
     if (isMobile) {
+      document.documentElement.classList.add("mobile");
       document.body.classList.add("mobile");
       document.querySelector("#rotate").classList.add("mobile");
-      document.querySelector("#device-hint").textContent = "Touch controls: joystick left, Attack and Dash right";
+      document.querySelector("#device-hint").textContent = canFullscreen ? "Turn it sideways to play"
+        : "For full screen: Share, then Add to Home Screen";
+      // Android hides its address bar in full screen. iPads show a close button over the pause button
+      // there and leave on a downward swipe, so they are not offered it.
+      if (canFullscreen && /Android/i.test(navigator.userAgent)) {
+        document.body.classList.add("can-full");
+        document.querySelector("#go-full").onclick = function () { frame.requestFullscreen().catch(function () {}); };
+      }
+      // Safari ignores parts of touch-action: cancel its swipe-back, scroll, magnifier and pinch on the
+      // game itself. The game still gets every touch.
+      ["touchstart", "touchmove"].forEach(function (t) {
+        canvas.addEventListener(t, function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
+      });
+      ["gesturestart", "gesturechange", "contextmenu"].forEach(function (t) {
+        frame.addEventListener(t, function (e) { e.preventDefault(); });
+      });
     }
 
     function unityShowBanner(msg, type) {
@@ -245,8 +286,9 @@
       productName: "Nemesis-ai",
       productVersion: "0.1.0",
       showBanner: unityShowBanner,
-      // Cap the render resolution on high-DPI screens to keep phones and laptops smooth.
-      devicePixelRatio: Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2),
+      // Cap the render resolution on high-DPI screens to keep tablets and laptops smooth. Phones have
+      // small screens and small text: 2 keeps it sharp (the 3D view is drawn at a lower scale there).
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, isMobile && !isPhone ? 1.5 : 2),
     };
 
     var script = document.createElement("script");
