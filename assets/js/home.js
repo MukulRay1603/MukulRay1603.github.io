@@ -616,7 +616,7 @@ document.documentElement.classList.add('ready');
   var still = function () { return matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('lite'); };
   figs.forEach(function (f) {
     var v = f.querySelector('video'), lines = f.querySelectorAll('.wb-b i'), seen = false;
-    function light() { var t = v.currentTime, b = t < 3.9 ? 0 : t < 6.98 ? 1 : 2; [].forEach.call(lines, function (l, i) { l.classList.toggle('on', i === b); }); }
+    function light() { var t = v.currentTime, b = t < 2.69 ? -1 : t < 5.33 ? 0 : t < 8.17 ? 1 : 2; [].forEach.call(lines, function (l, i) { l.classList.toggle('on', i === b); }); }
     function sync() {
       var go = seen && !still() && !document.hidden && !f.closest('[inert]') && !document.querySelector('dialog[open]');
       if (go) {
