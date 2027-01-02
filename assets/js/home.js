@@ -249,8 +249,8 @@ document.documentElement.classList.add('ready');
       d.innerHTML = '<b></b><span></span>';
       d.firstChild.textContent = String(j + 1).padStart(2, '0'); d.lastChild.textContent = t.querySelector('.rail-name').textContent;
       d.setAttribute('aria-label', t.querySelector('.rail-name').textContent);
-      /* rows of three; the names in a first row of two get more width. n = projects, k = how many stand in rows of two at the top */
-      var n = tabs.length, k = [0, 4, 2][n - 3 * Math.floor(n / 3)], two = j < k, at = two ? j - 2 * Math.floor(j / 2) : (j - k) - 3 * Math.floor((j - k) / 3), name = d.lastChild;
+      /* rows of three; the names in the first rows of two get more width. n = projects, k = how many stand in rows of two at the top */
+      var n = tabs.length, k = [6, 4, 2][n - 3 * Math.floor(n / 3)], two = j < k, at = two ? j - 2 * Math.floor(j / 2) : (j - k) - 3 * Math.floor((j - k) / 3), name = d.lastChild;
       name.className = 'nm'; if (two) d.classList.add('w'); if (at === 0) d.classList.add('s'); if (at === (two ? 1 : 2)) d.classList.add('e'); if (name.textContent.length > 11) d.classList.add('l');
       d.style.setProperty('--i', j);
       var seal = document.createElement('span'), art = panels[j].querySelector('.vision svg.mi'); seal.className = 'seal'; seal.setAttribute('aria-hidden', 'true');

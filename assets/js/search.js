@@ -2,7 +2,7 @@
    Type a skill, or paste a job description. Everything runs in the browser; nothing is sent. */
 (function () {
   var onHome = !!document.getElementById('projects');
-  var SLUG = ['pharmachain', 'irminsul', 'recon', 'nemesis', 'panoramic-vr', 'docpilot', 'empathrag', 'promise-ledger', 'eldervale', 'witness', 'roboticparry'];
+  var SLUG = ['pharmachain', 'irminsul', 'recon', 'nemesis', 'panoramic-vr', 'docpilot', 'empathrag', 'promise-ledger', 'eldervale', 'witness', 'roboticparry', 'emotion-npcs'];
   /* [label, how people write it, what proves it on the page (when that differs), options]
      options: j = stricter spellings for a pasted job description, x = pattern used there instead, rel = lines that are related but do not name it */
   var TERMS = [
@@ -15,7 +15,7 @@
     ['Hybrid search and reranking', ['hybrid search', 'reranking', 'reranker', 'bm25'], ['hybrid search', 'bm25', 're-ranker']],
     ['Pinecone', ['pinecone']], ['FAISS', ['faiss']], ['pgvector', ['pgvector']], ['ChromaDB', ['chromadb', 'chroma']],
     ['LLMs', ['llm', 'llms', 'large language model', 'large language models'], ['llm providers', 'use an llm', 'llama 3.1', 'gemini', 'gpt-oss', 'local llm']],
-    ['Local LLMs', ['local llm', 'local llms', 'local language model', 'on-device llm'], ['local llm', 'local ollama', 'language model that runs on the pc']], ['Ollama', ['ollama']],
+    ['Local LLMs', ['local llm', 'local llms', 'local language model', 'on-device llm'], ['local llm', 'local ollama', 'language model that runs on the pc', 'runs on the player\'s own pc']], ['llama.cpp', ['llama.cpp', 'llama cpp']], ['Qwen', ['qwen'], ['qwen3.5']], ['Ollama', ['ollama']],
     ['Robotics', ['robotics', 'robot', 'robot arm', 'robot learning', 'manipulation'], ['robot arm']], ['MuJoCo', ['mujoco'], ['mujoco']],
     ['NPC and game AI', ['npc', 'npcs', 'npc ai', 'game ai'], ['npc ai', 'unity boss']], ['Game development', ['game development', 'game dev', 'game developer', 'gamedev', 'gameplay'], ['game dev', 'unity boss'], { j: ['game development', 'game developer'] }],
     ['LLM evaluation', ['llm evaluation', 'rag evaluation', 'model evaluation', 'evaluation', 'evals', 'eval', 'benchmarking', 'benchmark'], ['every question scored', '130-question benchmark', 'right source in top'],
@@ -35,9 +35,9 @@
     ['PyTorch', ['pytorch']], ['TensorFlow', ['tensorflow']], ['Scikit-learn', ['scikit-learn', 'sklearn']], ['NumPy', ['numpy']], ['Pandas', ['pandas'], null, { x: /\b(?:Pandas\b|pandas\b(?=\s*[,;)]))/ }], ['CUDA', ['cuda']], ['Pydantic', ['pydantic']], ['Supabase', ['supabase']],
     ['Transformers', ['transformers', 'transformer'], ['transformer-based']],
     ['Generative AI', ['generative ai', 'genai', 'gen ai', 'diffusion', 'stable diffusion', 'image generation'], ['stable diffusion', 'generative ai']],
-    ['Speech recognition', ['speech recognition', 'speech-to-text', 'speech', 'whisper', 'voice ai', 'asr'], ['whisper'], { j: ['speech recognition', 'speech-to-text', 'whisper', 'voice ai', 'asr'] }],
+    ['Whisper', ['whisper']], ['Speech recognition', ['speech recognition', 'speech-to-text', 'speech', 'voice ai', 'asr'], ['whisper', 'by typing or by voice'], { j: ['speech recognition', 'speech-to-text', 'voice ai', 'asr'] }],
     ['NLP', ['nlp', 'natural language processing', 'question answering'], ['question-answering', 'nlp']],
-    ['Computer vision', ['computer vision']], ['Deep learning', ['deep learning']],
+    ['Computer vision', ['computer vision'], ['computer vision', 'face models']], ['Deep learning', ['deep learning']],
     ['Guardrails and AI safety', ['guardrails', 'guardrail', 'ai safety', 'llm safety', 'responsible ai', 'safety'], ['safety checks run first', 'leak and safety probes', 'grounding check'],
       { j: ['guardrails', 'guardrail', 'ai safety', 'llm safety', 'responsible ai'] }],
     ['Prompt-injection defence', ['prompt injection', 'red teaming', 'adversarial testing', 'adversarial'], ['prompt-injection', 'planted attacks', 'leak and safety probes'], { j: ['prompt injection', 'red teaming', 'adversarial testing'] }],

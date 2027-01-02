@@ -920,6 +920,8 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
   .pv .cv-btn{order:2;flex:1 0 100%;justify-content:center;min-height:44px;white-space:nowrap}
   .pv .pv-note{padding-inline:1rem}
 }
+@media (min-width:861px){.rail-col .rail-item{padding-block:.4rem}.rail-col .rail-sub{margin-top:0}}
+#proj-11 .demo-loop{width:calc(100% + 1px);height:calc(100% + 1px)}
 
 /* both arms of light leave the left point together and meet on the right */
 @keyframes emDraw{
@@ -1157,7 +1159,7 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
     <div class="sec-head">
       <div>
         <h2 class="sec-title" id="projects-title">Projects</h2>
-        <p class="sec-note">Eleven builds. Each one opens with its result.</p>
+        <p class="sec-note">Twelve builds. Each one opens with its result.</p>
       </div>
       <button class="finder" type="button" data-search><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></svg><span>Search a skill, or paste a job description</span><kbd>Ctrl K</kbd></button>
     </div>
@@ -1171,11 +1173,12 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
         <button class="rail-item" type="button" role="tab" id="tab-3" aria-controls="proj-3" aria-selected="false" tabindex="-1" style="--c:var(--electro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">04</span><span class="rail-name">Nemesis</span><span class="rail-sub">RL · Unity Sentis</span></span></button>
         <button class="rail-item" type="button" role="tab" id="tab-9" aria-controls="proj-9" aria-selected="false" tabindex="-1" style="--c:var(--pyro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">05</span><span class="rail-name">Witness</span><span class="rail-sub">NPC AI · In development</span></span></button>
         <button class="rail-item" type="button" role="tab" id="tab-10" aria-controls="proj-10" aria-selected="false" tabindex="-1" style="--c:var(--dendro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">06</span><span class="rail-name">RoboticParry</span><span class="rail-sub">PPO · MuJoCo</span></span></button>
-        <button class="rail-item" type="button" role="tab" id="tab-8" aria-controls="proj-8" aria-selected="false" tabindex="-1" style="--c:var(--hydro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">07</span><span class="rail-name">Eldervale</span><span class="rail-sub">Three.js · WebRTC</span></span></button>
-        <button class="rail-item" type="button" role="tab" id="tab-2" aria-controls="proj-2" aria-selected="false" tabindex="-1" style="--c:var(--cryo)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">08</span><span class="rail-name">RECON</span><span class="rail-sub">LangGraph · Agentic</span></span></button>
-        <button class="rail-item" type="button" role="tab" id="tab-4" aria-controls="proj-4" aria-selected="false" tabindex="-1" style="--c:var(--pyro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">09</span><span class="rail-name">VR Generation</span><span class="rail-sub">IEEE · Stable Diffusion</span></span></button>
-        <button class="rail-item" type="button" role="tab" id="tab-6" aria-controls="proj-6" aria-selected="false" tabindex="-1" style="--c:var(--hydro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">10</span><span class="rail-name">EmpathRAG</span><span class="rail-sub">In-browser · Safety</span></span></button>
-        <button class="rail-item" type="button" role="tab" id="tab-5" aria-controls="proj-5" aria-selected="false" tabindex="-1" style="--c:var(--geo)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">11</span><span class="rail-name">DocPilot</span><span class="rail-sub">RoBERTa · ONNX</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-11" aria-controls="proj-11" aria-selected="false" tabindex="-1" style="--c:var(--anemo)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">07</span><span class="rail-name">Emotion NPCs</span><span class="rail-sub">NPC AI · Runs locally</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-8" aria-controls="proj-8" aria-selected="false" tabindex="-1" style="--c:var(--hydro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">08</span><span class="rail-name">Eldervale</span><span class="rail-sub">Three.js · WebRTC</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-2" aria-controls="proj-2" aria-selected="false" tabindex="-1" style="--c:var(--cryo)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">09</span><span class="rail-name">RECON</span><span class="rail-sub">LangGraph · Agentic</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-4" aria-controls="proj-4" aria-selected="false" tabindex="-1" style="--c:var(--pyro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">10</span><span class="rail-name">VR Generation</span><span class="rail-sub">IEEE · Stable Diffusion</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-6" aria-controls="proj-6" aria-selected="false" tabindex="-1" style="--c:var(--hydro)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">11</span><span class="rail-name">EmpathRAG</span><span class="rail-sub">In-browser · Safety</span></span></button>
+        <button class="rail-item" type="button" role="tab" id="tab-5" aria-controls="proj-5" aria-selected="false" tabindex="-1" style="--c:var(--geo)"><span class="rail-dot" aria-hidden="true"></span><span class="rail-text"><span class="rail-num">12</span><span class="rail-name">DocPilot</span><span class="rail-sub">RoBERTa · ONNX</span></span></button>
       </div>
       </div>
       <div class="stage">
@@ -1352,6 +1355,27 @@ button.chip:is(:hover,:focus-visible){transform:translateY(-2px);color:var(--tit
             <li><span>Trained arm, average of 8 training runs</span><b class="nw">49%</b></li>
             <li><span>Best fixed move</span><b class="nw">15%</b></li>
             <li><span>Same training, never shown the blade</span><b class="nw">13%</b></li>
+          </ul></div></div></details>
+      </div>
+
+      <!-- Emotion-Aware NPCs -->
+      <div class="panel corners art px" role="tabpanel" id="proj-11" aria-labelledby="tab-11" style="--c:var(--anemo)">
+        <div class="px-l"><div class="pic"><div class="demos" data-title="Emotion-Aware NPCs"><button class="demo-tile" type="button" data-open="demo" data-hd="assets/video/emotion-npc-demo-hd" data-kind="A walk with Limi" data-note="Filmed in the running game. The moods were picked by hand, not read from a webcam. Turn the sound on to hear Limi." aria-label="Watch the Emotion-Aware NPCs clip">
+              <video class="demo-loop" muted loop playsinline preload="none" data-poster="assets/images/emotion-npc-poster.webp" width="960" height="540">
+                <source src="assets/video/emotion-npc-loop.mp4" type="video/mp4">
+                <source src="assets/video/emotion-npc-loop.webm" type="video/webm">
+              </video>
+              <span class="demo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Clip</span>
+            </button></div><span class="vision" aria-hidden="true"><svg class="mi" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-9 -12C-20 -24 -32 -40 -44 -46C-44 -28 -36 -8 -24 2"/><path d="M9 -12C20 -24 32 -40 44 -46C44 -28 36 -8 24 2"/><path d="M-18 -14C-25 -23 -31 -31 -37 -36" stroke-opacity=".55"/><path d="M18 -14C25 -23 31 -31 37 -36" stroke-opacity=".55"/><circle cy="14" r="27"/><path d="M0 28C-9 21 -14 16 -14 10A7 7 0 0 1 0 7A7 7 0 0 1 14 10C14 16 9 21 0 28Z" fill="currentColor" fill-opacity=".4" class="mi-pulse"/></g></svg></span></div><div class="main-stat"><b>78.7%</b><span>of 1,794 test photos read as the right mood: calm, happy or low</span></div></div>
+        <div class="px-r"><div class="art-top"><span class="el el-anemo">NPC AI · Game dev</span><span class="wip">In testing</span></div><h3>Emotion-Aware NPCs</h3><p class="art-sub">A game companion that reacts to how you feel.</p><p class="hook"><b>What it does</b> Your mood changes how she walks, what she says and which music plays. A webcam can guess the mood, or you pick it yourself.</p><div class="art-links">
+              <a class="text-link cta" href="assets/video/emotion-npc-demo-hd.mp4" data-watch="assets/video/emotion-npc-demo-hd"><svg class="pi" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Watch the clip</a>
+              <a class="text-link" href="https://github.com/MukulRay1603/EmotionAwareNPCs" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+            </div></div>
+        <details class="older story"><summary>How it works, and every number</summary><div class="story-in"><div><div class="why"><p><b>What it is</b>A short walk with Limi, a companion in a small Unity scene. She leads the way when you are calm, runs ahead when you are happy and stays beside you when you are low.</p><p><b>How it works</b>Three public face models together read the webcam picture as calm, happy or low (sad, angry, afraid or disgusted). A small language model writes her answers in a tone that fits the mood. She speaks them aloud, and you can answer by typing or by voice. Everything runs on the player’s own&nbsp;PC.</p><p><b>Where it stands</b>Version 2.0 is playable and in final testing. Version 1.0 was a four-person course project in 2025.</p></div><p class="flow"><span>Unity 6</span><span>C#</span><span>Python</span><span>llama.cpp</span><span>ONNX</span></p><p class="demo-credit">Filmed in the running game, January 2027, with the moods picked by hand. Scenery and some animations are purchased asset packs. Characters, music and Limi’s voice are AI-generated (Rodin, ACE-Step 1.5, KittenTTS 2).</p></div><div><ul class="subs">
+            <li><span>Calm, happy and low faces read right, video of 20 actors</span><b class="nw">90%, 85%, 49%</b></li>
+            <li><span>First written word, in game, on an RTX 3080</span><b class="nw">0.1 to 0.3 s</b></li>
+            <li><span>Language model</span><b class="nw">Qwen3.5 2B</b></li>
+            <li><span>Automated tests</span><b class="nw">165 Python, 61 Unity</b></li>
           </ul></div></div></details>
       </div>
 

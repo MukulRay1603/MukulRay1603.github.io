@@ -220,7 +220,7 @@
     else location.href = href;
   }; };
   var open = function (url) { return function () { window.open(url, '_blank', 'noopener'); }; };
-  var projects = ['PharmaChain', 'Irminsul', 'RECON', 'Nemesis', 'VR Generation', 'DocPilot', 'EmpathRAG', 'Promise Ledger', 'Eldervale', 'Witness', 'RoboticParry'];
+  var projects = ['PharmaChain', 'Irminsul', 'RECON', 'Nemesis', 'VR Generation', 'DocPilot', 'EmpathRAG', 'Promise Ledger', 'Eldervale', 'Witness', 'RoboticParry', 'Emotion-Aware NPCs'];
   var items = [
     { g: 'Navigate', t: 'Projects', run: go(home('#projects')) },
     { g: 'Navigate', t: 'Experience', run: go(home('#experience')) },
@@ -232,7 +232,7 @@
   ];
   if (!onHome) items.unshift({ g: 'Navigate', t: 'Home', run: go('index.html') });
   projects.forEach(function (name, i) {
-    items.push({ g: 'Projects', t: name, hint: 'project', run: function () {
+    items.push({ g: 'Projects', t: name, k: i === 11 ? 'Emotion NPCs' : '', hint: 'project', run: function () {
       if (!onHome) { location.href = 'index.html#' + (finder ? finder.slug(i) : 'projects'); return; }
       var tab = document.getElementById('tab-' + i);
       (matchMedia('(max-width: 700px) and (orientation: portrait)').matches ? document.querySelector('.stage') : document.getElementById('projects')).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
@@ -275,7 +275,7 @@
   function render() {
     var raw = input.value.trim(), q = raw.toLowerCase(), found = raw && finder ? finder.find(raw) : [], long = finder && finder.isJob(raw);
     tries.hidden = !!raw;
-    shown = (found || []).concat(long ? [] : items.filter(function (it) { return !q || plain(it.t + ' ' + it.g).indexOf(plain(q)) > -1; }));
+    shown = (found || []).concat(long ? [] : items.filter(function (it) { return !q || plain(it.t + ' ' + (it.k || '') + ' ' + it.g).indexOf(plain(q)) > -1; }));
     active = Math.min(active, Math.max(0, shown.length - 1));
     var html = '', last = '';
     shown.forEach(function (it, i) {
